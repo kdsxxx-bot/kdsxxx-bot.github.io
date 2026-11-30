@@ -10,18 +10,18 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Intonation</title>
-    <script type="module" crossorigin src="./assets/intonation-CLAKUm90.js"></script>
+    <script type="module" crossorigin src="./assets/intonation-BCTlsjhz.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-xXFOKr2m.js">
     <link rel="modulepreload" crossorigin href="./assets/tessere-DCb9m6Ef.js">
-    <link rel="modulepreload" crossorigin href="./assets/audio-ESWxxZjq.js">
-    <link rel="modulepreload" crossorigin href="./assets/icons-CtA3O0G7.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-qYevTIdj.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-UVioU7Rj.js">
     <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
     <link rel="modulepreload" crossorigin href="./assets/theme-Bh1cUvIW.js">
-    <link rel="modulepreload" crossorigin href="./assets/meter-CseW2uOd.js">
+    <link rel="modulepreload" crossorigin href="./assets/meter-B2ZTEciG.js">
     <link rel="modulepreload" crossorigin href="./assets/theremin-D1nVnPMW.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-Dh_Sq7Yd.css">
     <link rel="stylesheet" crossorigin href="./assets/theremin-K9lS7bXt.css">
-    <link rel="stylesheet" crossorigin href="./assets/intonation-D_qEUuTv.css">
+    <link rel="stylesheet" crossorigin href="./assets/intonation-IoLAvLBP.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -46,17 +46,23 @@
         </div>
       </section>
 
-      <!-- Prova libera sul bordone (Sandro, 26 nov., 09:05): dalla striscia degli strumenti, fuori dal percorso, senza voto.
-           Non salta Percepire: nel percorso lo strumento si usa quando l'app arriva ad Accorda. -->
+      <!-- Esercitazione, il «livello zero» (Sandro, 30 nov. 2026; prima «Prova libera sul bordone» del 26 nov.): dalla sfera 0
+           e dalla striscia degli strumenti, fuori dal percorso, senza voto. Note al pianoforte su due ottave, bordone sulla
+           tonica; tre aiuti che si spengono dallo schermo, senza passare dal menu. Non salta Percepire nel percorso. -->
       <section id="iFree" class="screen" hidden>
         <h2 id="iFreeTitle" class="serif-title into-free-title"></h2>
-        <p class="into-free-sub">Prova libera sul bordone · senza voto</p>
+        <p class="into-free-sub">Centra la nota · senza voto</p>
+        <div id="iFreeStage" class="into-stage into-free-stage"></div>
         <div id="iFreeHost" class="ipad-host" data-noswipe></div>
         <div id="iFreeKnob" class="knob" hidden>
-          <input id="iFreeKnobRange" type="range" min="-100" max="100" step="0.5" value="0" aria-label="Manopola" />
+          <div id="iFreeDial" class="dial-host"></div>
+          <div class="row-btns"><button id="iFreeCheck" class="primary">Fatto</button></div>
+        </div>
+        <div id="iHelps" class="seg into-helps" role="group" aria-label="Aiuti">
+          <button data-help="circles" aria-pressed="true">Cerchi</button><button data-help="note" aria-pressed="true">Nota</button><button data-help="drone" aria-pressed="true">Bordone</button>
         </div>
         <div class="row-btns into-free-btns">
-          <button id="iFreeDrone" aria-pressed="true">Bordone</button>
+          <button id="iFreeHear">▶ Nota</button>
           <button id="iFreeNew" class="primary">Altra nota</button>
         </div>
       </section>
@@ -131,7 +137,8 @@
         </div>
         <div id="iAnswer" class="answer"></div>
         <div id="iKnob" class="knob" hidden>
-          <input id="iKnobRange" type="range" min="-100" max="100" step="0.5" value="0" aria-label="Manopola d'accordatura" />
+          <!-- Manopola rotonda (Sandro, 30 nov.): al posto del cursore orizzontale, fine quando si gira piano -->
+          <div id="iKnobDial" class="dial-host"></div>
           <div class="row-btns"><button id="iKnobDone" class="primary">Fatto</button></div>
         </div>
         <!-- Modi a dito per Riprodurre: glissato, theremin, monocordo -->
