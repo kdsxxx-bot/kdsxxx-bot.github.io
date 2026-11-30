@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Intonation</title>
-    <script type="module" crossorigin src="./assets/intonation-C2kNnju3.js"></script>
+    <script type="module" crossorigin src="./assets/intonation-BqHEOLIm.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-xXFOKr2m.js">
     <link rel="modulepreload" crossorigin href="./assets/tessere-DCb9m6Ef.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-qYevTIdj.js">
@@ -21,7 +21,7 @@
     <link rel="modulepreload" crossorigin href="./assets/theremin-D1nVnPMW.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-Dh_Sq7Yd.css">
     <link rel="stylesheet" crossorigin href="./assets/theremin-K9lS7bXt.css">
-    <link rel="stylesheet" crossorigin href="./assets/intonation-nRADHRtU.css">
+    <link rel="stylesheet" crossorigin href="./assets/intonation-BKd9sIAe.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -56,10 +56,16 @@
         <div id="iFreeTools" class="into-free-tools"></div>
         <div id="iFreeStage" class="into-stage into-free-stage"></div>
         <div id="iFreeHost" class="ipad-host" data-noswipe></div>
+        <!-- Voce nell'Esercitazione (Sandro, 30 nov., 22:59): i cerchi seguono la voce mentre si canta -->
+        <div id="iFreeSing" class="into-free-sing" hidden>
+          <button id="iFreeSingHold" class="hold sing" data-noswipe>Tieni premuto e canta</button>
+        </div>
         <div id="iFreeKnob" class="knob" hidden>
           <div id="iFreeDial" class="dial-host"></div>
           <div class="row-btns"><button id="iFreeCheck" class="primary">Fatto</button></div>
         </div>
+        <!-- Potenziometro della tolleranza (Sandro, 30 nov., 22:57): elasticità per chi è stonato -->
+        <label class="into-tol"><span>Tolleranza</span><input id="iFreeTol" type="range" min="5" max="50" step="1" value="20" /><span id="iFreeTolVal">±20 cents</span></label>
         <div id="iHelps" class="seg into-helps" role="group" aria-label="Aiuti">
           <button data-help="circles" aria-pressed="true">Cerchi</button><button data-help="note" aria-pressed="true">Nota</button><button data-help="drone" aria-pressed="true">Bordone</button>
         </div>
