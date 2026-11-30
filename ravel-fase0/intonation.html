@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Intonation</title>
-    <script type="module" crossorigin src="./assets/intonation-DEcHcQ24.js"></script>
+    <script type="module" crossorigin src="./assets/intonation-C2kNnju3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-xXFOKr2m.js">
     <link rel="modulepreload" crossorigin href="./assets/tessere-DCb9m6Ef.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-qYevTIdj.js">
@@ -21,7 +21,7 @@
     <link rel="modulepreload" crossorigin href="./assets/theremin-D1nVnPMW.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-Dh_Sq7Yd.css">
     <link rel="stylesheet" crossorigin href="./assets/theremin-K9lS7bXt.css">
-    <link rel="stylesheet" crossorigin href="./assets/intonation-IoLAvLBP.css">
+    <link rel="stylesheet" crossorigin href="./assets/intonation-nRADHRtU.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -52,6 +52,8 @@
       <section id="iFree" class="screen" hidden>
         <h2 id="iFreeTitle" class="serif-title into-free-title"></h2>
         <p class="into-free-sub">Centra la nota · senza voto</p>
+        <!-- Strumenti dentro l'Esercitazione (Sandro, 30 nov., 22:34): si cambia strumento senza uscire -->
+        <div id="iFreeTools" class="into-free-tools"></div>
         <div id="iFreeStage" class="into-stage into-free-stage"></div>
         <div id="iFreeHost" class="ipad-host" data-noswipe></div>
         <div id="iFreeKnob" class="knob" hidden>
@@ -63,6 +65,8 @@
         </div>
         <div class="row-btns into-free-btns">
           <button id="iFreeHear">▶ Nota</button>
+          <!-- Suono acceso o spento dello strumento che si pilota (Sandro, 30 nov., 22:34: «non si ha controllo») -->
+          <button id="iFreeSound" aria-pressed="true" aria-label="Suono dello strumento: acceso">❚❚ Suono</button>
           <button id="iFreeNew" class="primary">Altra nota</button>
         </div>
       </section>
