@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it" data-subject="rhythm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f3ebdd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <title>Parnassum M∂ster</title>
+    <script type="module" crossorigin src="./assets/rhythm-BSnZlu2k.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/subjects-BocUdASs.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-C5Ldurzi.js">
+    <link rel="modulepreload" crossorigin href="./assets/tessere-aP1uQSeo.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-BDE0SfKC.js">
+    <link rel="modulepreload" crossorigin href="./assets/icons-YfBlVdrw.js">
+    <link rel="modulepreload" crossorigin href="./assets/frame-C-3Q1wnL.js">
+    <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
+    <link rel="modulepreload" crossorigin href="./assets/auditionLadder-D5klCxbK.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CYR9ATfg.css">
+    <link rel="stylesheet" crossorigin href="./assets/frame-B-jNXZHr.css">
+    <link rel="stylesheet" crossorigin href="./assets/rhythm-DnKtcH-l.css">
+  </head>
+  <body>
+    <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
+    <main id="app" class="into rhy">
+      <!-- Intestazione (‹ con mini-spirale, titolo, pallino), menu e foglio delle impostazioni vengono dal telaio comune
+           (src/platform/frame.ts, questione 101): qui solo i contenuti di Rhythm, Gyrus I. -->
+
+      <!-- Home della materia: nome, spirale a tessere, i dieci gradus su un filo, «Inizia» -->
+      <section id="rHome" class="screen">
+        <div class="into-hero">
+          <h1 id="rTitle" class="into-title"></h1>
+          <p class="into-sub">Sentire il battito, dividerlo, tenerlo dentro di te.</p>
+          <div id="rHeroHost" class="into-spiral rhy-spiral"></div>
+        </div>
+        <ol id="rGradi" class="into-levels rhy-gradi"></ol>
+        <!-- Strumenti in vista (regola 10): come fai sentire il ritmo; il tocco apre la prova libera -->
+        <div id="rTools"></div>
+        <div class="home-bottom">
+          <button id="rGo" class="primary ascend">Inizia</button>
+          <button id="rAudition" class="invite">Sai già il ritmo? Fai l’Audition</button>
+          <p id="rNext" class="next-step"></p>
+        </div>
+      </section>
+
+      <!-- Taratura del ritardo dell'audio (decisione 5 dell'8 dic.): cuffie Bluetooth comprese -->
+      <section id="rCalib" class="screen" hidden>
+        <header class="top">
+          <span class="steps-label">Taratura</span>
+          <button id="rCalibClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <h2 class="serif-title">Taratura</h2>
+        <div id="rCalibLead" class="into-lead">Con le cuffie senza filo il suono arriva in ritardo. Quattro colpi per prendere il tempo, poi otto: tocca il cerchio insieme a ognuno. L’app misura il ritardo e lo toglie dai tuoi tocchi.</div>
+        <button id="rCalibPad" class="pad" aria-label="Tocca a tempo"></button>
+        <p id="rCalibMsg" class="msg"></p>
+        <div class="row-btns">
+          <button id="rCalibStart" class="primary">Avvia</button>
+          <button id="rCalibNext" class="primary" hidden>Continua</button>
+        </div>
+      </section>
+
+      <!-- Schede delle lezioni: stesso schema della Guida del Core (regola 9) -->
+      <section id="rCards" class="screen" hidden>
+        <header class="top">
+          <span id="rCardCount" class="steps-label"></span>
+          <button id="rCardsClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <div class="row-btns intro-nav">
+          <button id="rCardPrev">← Indietro</button>
+          <span id="rCardDots" class="intro-dots" aria-hidden="true"></span>
+          <button id="rCardNext" class="primary">Avanti →</button>
+        </div>
+        <div class="intro-card">
+          <h2 id="rCardTitle"></h2>
+          <div id="rCardText" class="intro-text"></div>
+          <div id="rCardStrip" class="rhy-strip" aria-hidden="true"></div>
+          <p id="rCardCaption" class="rhy-caption"></p>
+          <p id="rCardLoop" class="rhy-loop" hidden></p>
+          <div class="play-row"><button id="rCardPlay" class="play play-word">▶ <span>Ascolta</span></button></div>
+          <p id="rCardPending" class="rhy-pending" hidden></p>
+          <button id="rCardPad" class="pad rhy-pad" aria-label="Fai sentire qui il battito" hidden></button>
+        </div>
+        <button id="rCardSkip" class="skip-lesson" hidden>Salta la lezione →</button>
+      </section>
+
+      <!-- Esercizio: un solo pulsante Ascolta → ■ Stop → ↻ Riascolta → Avanti (decisione 25) -->
+      <section id="rEx" class="screen" hidden>
+        <div id="rModeSeg" class="seg mode-seg" role="group" aria-label="Tipo di prova">
+          <button data-v="perceive">Percepire</button><button data-v="reproduce">Riprodurre</button><button data-v="anticipate">Anticipare</button>
+        </div>
+        <div id="rDots" class="ladder-row run-dots" aria-hidden="true"></div>
+        <p id="rPrompt" class="into-prompt"></p>
+        <div id="rStrip" class="rhy-strip" aria-hidden="true"></div>
+        <div id="rChoices" class="row-btns q-choices rhy-choices"></div>
+        <button id="rPad" class="pad rhy-pad" aria-label="Tocca qui, o barra spaziatrice" hidden></button>
+        <div id="rLane" class="rhy-lane" hidden></div>
+        <p id="rFeedback" class="rhy-feedback"></p>
+        <div class="controls into-controls">
+          <button id="rMain" class="primary play-word">▶ <span>Ascolta</span></button>
+        </div>
+      </section>
+
+      <!-- Fine di una prova, del gradus, dell'esame o dell'Audition -->
+      <section id="rEnd" class="screen" hidden>
+        <div class="into-end">
+          <div id="rEndEmblem" class="into-sigla" aria-hidden="true"></div>
+          <h2 id="rEndTitle" class="serif-title"></h2>
+          <div id="rEndText" class="into-lead"></div>
+        </div>
+        <div class="row-btns col">
+          <button id="rEndAgain" hidden>Riprova</button>
+          <button id="rEndNext" class="primary">Avanti</button>
+        </div>
+      </section>
+
+      <!-- Il metodo nel dettaglio -->
+      <section id="rMethod" class="screen" hidden>
+        <header class="top">
+          <span class="steps-label">Il metodo nel dettaglio</span>
+          <button id="rMethodClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <article id="rMethodText" class="method-text"></article>
+      </section>
+
+      <!-- Scelte proprie di Rhythm: il telaio le mette nel foglio comune delle impostazioni. -->
+      <div id="rSetBody" hidden>
+        <div class="opt"><span>Fai sentire il ritmo con</span>
+          <div class="seg" id="rSegVia"><button data-v="tap">Tocco</button><button data-v="mic">Mani o voce</button></div></div>
+        <div class="opt"><span>Ritardo dell’audio</span>
+          <div class="rhy-lat"><span id="rLatVal"></span><button id="rRecalib">Ripeti la taratura</button></div></div>
+        <div class="opt"><span>Contatti</span>
+          <div data-contacts></div></div>
+        <details class="adv"><summary>Per il collaudo</summary>
+          <button class="item" id="rReset">Ricomincia Rhythm da capo</button>
+          <button class="item" id="rCopy">Copia rapporto</button>
+          <textarea id="rReport" readonly hidden></textarea>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
