@@ -210,7 +210,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&R.listening){e.prev
 const B={i:0,ok:0,ans:0};dots($('#b-dots'),8);
 const MET=JSON.parse(document.getElementById('MET').textContent);
 const INC=JSON.parse(document.getElementById('INC').textContent),INCB={};
-const INCNAME={'3':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Minuetto, battute 1–8','2':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Finale, battute 1–6'};
+const INCNAME={'3':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Minuetto, battute 1–8','2':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Finale, inizio'};
 async function incBuf(k){if(INCB[k])return INCB[k];const bin=atob(INC[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);INCB[k]=await new Promise(r=>ctx.decodeAudioData(u.buffer,r,()=>r(null)));return INCB[k]}
 async function bRound(again){ac();await loadPiano();hush();B.state='playing';$('#b-go').textContent='■ Stop';if(!again)$('#b-fb').textContent='';
  if(!again)B.inc=(B.i===1||B.i===4||B.i===6)?rnd(['2','3']):null;
