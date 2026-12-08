@@ -94,17 +94,17 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
  <div class="kick">Rhythm · Gyrus I · Gradus 2 · Percepire</div>
  <h2>Binario o ternario?</h2>
  <p class="ask">Ascolta: il battito che pesa torna ogni <em>due</em> o ogni <em>tre</em>?</p>
- <div class="bar"><button class="btn full" id="b-go">Ascolta</button><button class="btn" id="b-again" disabled>Di nuovo</button><button class="btn" id="b-stop" disabled>Ferma</button><span class="score" id="b-score">0 di 8</span></div>
+ <div class="bar"><button class="btn full" id="b-go">Ascolta</button><span class="score" id="b-score">0 di 8</span></div>
  <div class="dots" id="b-dots"></div>
  <div class="choices two"><button data-v="2" disabled>Binario</button><button data-v="3" disabled>Ternario</button></div>
  <div class="fb" id="b-fb"></div>
- <p class="note">Frasi vere: canti popolari in 2/4 e in 3/4 (raccolta Essen, corpus di music21), quattro battute senza anacrusi, suonate dalla partitura con le loro dinamiche. Puoi riascoltare («Di nuovo»), interrompere («Ferma») e rispondere dopo le prime tre note: alla risposta la musica si ferma. Senza metronomo: il raggruppamento si sente dalle dinamiche (la tua osservazione sul click). Tempo tra 80 e 120.</p>
+ <p class="note">Frasi vere: canti popolari in 2/4 e in 3/4 (raccolta Essen, corpus di music21), quattro battute senza anacrusi, suonate dalla partitura con le loro dinamiche. Mentre suona, «Stop e riascolta» la riprende dall'inizio; finita, «Riascolta». Puoi rispondere dopo le prime tre note: alla risposta la musica si ferma. Senza metronomo: il raggruppamento si sente dalle dinamiche (la tua osservazione sul click). Tempo tra 80 e 120.</p>
 </section>
 <section class="ex core" id="ex3">
  <div class="kick">Core · Gyrus II · Lezione 1 · Prova</div>
  <h2>Tocca la tonica</h2>
  <p class="ask">Ascolta la frase. Poi tre suoni: tocca <em>la tonica</em>. Puoi riascoltarli.</p>
- <div class="bar"><button class="btn full" id="t-go">Ascolta</button><button class="btn" id="t-again" disabled>Di nuovo</button><button class="btn" id="t-stop">Ferma</button><span class="score" id="t-score">0 di 8</span></div>
+ <div class="bar"><button class="btn full" id="t-go">Ascolta</button><span class="score" id="t-score">0 di 8</span></div>
  <div class="dots" id="t-dots"></div>
  <div class="aid" id="t-aid"></div>
  <div class="choices" id="t-ch"></div>
@@ -208,19 +208,20 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&R.listening){e.prev
 /* ---------- 2 · Binario o ternario ---------- */
 const B={i:0,ok:0,ans:0};dots($('#b-dots'),8);
 const MET=JSON.parse(document.getElementById('MET').textContent);
-async function bRound(again){ac();$('#b-go').disabled=true;await loadPiano();hush();if(!again)$('#b-fb').textContent='';
- const g=again?B.ans:rnd([2,3]),f=again?B.f:rnd(MET[String(g)]);B.ans=g;B.f=f;$('#b-again').disabled=false;$('#b-stop').disabled=false;const tempo=g===2?96:108,q=60/tempo;
+async function bRound(again){ac();await loadPiano();hush();B.state='playing';$('#b-go').textContent='↻ Stop e riascolta';if(!again)$('#b-fb').textContent='';
+ const g=again?B.ans:rnd([2,3]),f=again?B.f:rnd(MET[String(g)]);B.ans=g;B.f=f;const run=B.run=(B.run||0)+1;const tempo=g===2?96:108,q=60/tempo;
  let t0=ctx.currentTime+.3;
  // suonato con le dinamiche della musica: l'uno pesa, gli altri tempi più leggeri, piccolo respiro di frase
  f.n.forEach(([m,d,off],i)=>{if(!m)return;const pos=off%g,down=Math.abs(pos)<1e-6,on=Math.abs(pos-Math.round(pos))<1e-6;
   const shape=.92+.08*Math.sin(Math.PI*Math.min(1,off/(4*g)));const v=(down?.88:on?.58:.5)*shape;
   piano(m,t0+off*q+(down?0:.006),d*q*(down?.98:.9),v)});
- at(t0+3*q,()=>{$$('#ex2 .choices button').forEach(b=>{b.disabled=false;b.className=''})})}
+ const tot=Math.max(...f.n.map(([m,d,off])=>off+d));at(t0+tot*q,()=>{if(B.run===run&&B.state==='playing'){B.state='heard';$('#b-go').textContent='↻ Riascolta'}});
+ if(!again)at(t0+3*q,()=>{$$('#ex2 .choices button').forEach(b=>{b.disabled=false;b.className=''})})}
 $$('#ex2 .choices button').forEach(b=>b.onclick=()=>{hush();const ok=+b.dataset.v===B.ans;b.className=ok?'ok':'ko';$$('#ex2 .choices button').forEach(x=>x.disabled=true);
  $('#b-fb').innerHTML=(ok?'<span class="ok">Giusto.</span>':`<span class="ko">Era ${B.ans===2?'binario':'ternario'}.</span>`)+` Canto popolare tedesco «${B.f.t}», raccolta Essen.`;
  mark($('#b-dots'),B.i,ok);B.i++;if(ok)B.ok++;$('#b-score').textContent=`${B.ok} di ${B.i}`+(B.i>=8?(B.ok>=7?' · superato':' · da ripetere'):'');if(B.i>=8){B.i=0;B.ok=0;setTimeout(()=>dots($('#b-dots'),8),4000)}
- $('#b-go').disabled=false;$('#b-go').textContent='Avanti';$('#b-again').disabled=true;$('#b-stop').disabled=true});
-$('#b-go').onclick=()=>bRound(false);$('#b-again').onclick=()=>bRound(true);$('#b-stop').onclick=()=>{hush();$('#b-stop').disabled=true};
+ B.state='answered';$('#b-go').textContent='Avanti'});
+$('#b-go').onclick=()=>bRound(B.state==='playing'||B.state==='heard');
 
 /* ---------- frasi della tonica (gradi, ultima nota lunga) ---------- */
 const MAJ={1:0,2:2,3:4,4:5,5:7,6:9,7:11};
@@ -233,21 +234,20 @@ async function playPhrase(P,tempo=100,aid=null){const q=60/tempo;let t=ctx.curre
 const credit=P=>`Era il canto popolare tedesco «${P.f.t.replace(/\b\w/g,c=>c.toUpperCase())}», dalla raccolta di canti popolari Essen (corpus di music21).`;
 /* ---------- 3 · Tocca la tonica ---------- */
 const TT={i:0,ok:0,cur:null};dots($('#t-dots'),8);
-async function tRound(again){ac();$('#t-go').disabled=true;await loadPiano();hush();if(!again){TT.cur=phrase();$('#t-fb').textContent=''}
+async function tRound(again){ac();await loadPiano();hush();TT.state='playing';$('#t-go').textContent='↻ Stop e riascolta';const run=TT.run=(TT.run||0)+1;if(!again){TT.cur=phrase();$('#t-fb').textContent='';$('#t-ch').innerHTML=''}
  const P=TT.cur,lastDeg=P.ph[P.ph.length-1];let opts=[1,lastDeg];const pool=[2,4,5,3].filter(d=>!opts.includes(d));opts.push(rnd(pool));opts.sort(()=>Math.random()-.5);
  const aid=TT.i<2?$('#t-aid'):null;if(aid)aid.textContent='Aiuto acceso: segui i suoni che tirano.';const end=await playPhrase(P,100,aid);
- at(end,()=>{$('#t-ch').innerHTML=opts.map((d,k)=>`<button data-d="${d}">▶ Suono ${k+1}</button>`).join('');
+ at(end,()=>{if(TT.run!==run)return;TT.state='heard';$('#t-go').textContent='↻ Riascolta';if($('#t-ch').children.length)return;$('#t-ch').innerHTML=opts.map((d,k)=>`<button data-d="${d}">▶ Suono ${k+1}</button>`).join('');
   $$('#t-ch button').forEach(b=>{const m=P.tonic+MAJ[+b.dataset.d]+(+b.dataset.d===7?0:0);
    b.onclick=()=>{if(b.dataset.ready){tAnswer(b)}else{piano(m,ctx.currentTime+.02,1.1,.55);$$('#t-ch button').forEach((x,j)=>{x.dataset.ready='';x.classList.remove('arm');x.innerHTML=`▶ Suono ${j+1}`});b.dataset.ready='1';b.classList.add('arm');b.innerHTML='✓ Scegli<br><small>tocca per rispondere</small>';$('#t-fb').textContent='Tocca di nuovo «Scegli» per rispondere, o ascolta un altro suono.'}}});
   $('#t-fb').textContent='La frase è finita. ▶ ascolta un suono; quando diventa «Scegli», toccalo di nuovo per rispondere.';
-  $('#t-again').disabled=false})}
+  })}
 function tAnswer(b){const ok=+b.dataset.d===1;$$('#t-ch button').forEach((x,j)=>{x.classList.remove('arm');x.innerHTML=`Suono ${j+1}`});b.className=ok?'ok':'ko';$$('#t-ch button').forEach(x=>{x.disabled=true;if(+x.dataset.d===1)x.className='ok'});
  piano(TT.cur.tonic,ctx.currentTime+.05,1.4,.55);
  $('#t-fb').innerHTML=(ok?'<span class="ok">Giusto: è la tonica.</span>':'<span class="ko">La tonica era l\'altro suono, ora acceso.</span>')+` La frase si fermava sul ${TT.cur.ph.at(-1)}. `+credit(TT.cur);
  mark($('#t-dots'),TT.i,ok);TT.i++;if(ok)TT.ok++;$('#t-score').textContent=`${TT.ok} di ${TT.i}`+(TT.i>=8?(TT.ok>=7?' · superato':' · da ripetere'):'');if(TT.i>=8){TT.i=0;TT.ok=0;setTimeout(()=>dots($('#t-dots'),8),4000)}
- $('#t-go').disabled=false;$('#t-go').textContent='Avanti';$('#t-again').disabled=true}
-$('#t-stop').onclick=()=>hush();
-$('#t-go').onclick=()=>tRound(false);$('#t-again').onclick=()=>tRound(true);
+ TT.state='answered';$('#t-go').textContent='Avanti'}
+$('#t-go').onclick=()=>tRound(TT.state==='playing'||TT.state==='heard');
 
 
 /* ---------- 5 · Entra tu per primo ---------- */
