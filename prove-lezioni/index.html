@@ -228,8 +228,7 @@ async function tRound(again){ac();$('#t-go').disabled=true;await loadPiano();if(
  at(end,()=>{$('#t-ch').innerHTML=opts.map((d,k)=>`<button data-d="${d}">Suono ${k+1}</button>`).join('');
   $$('#t-ch button').forEach(b=>{const m=P.tonic+MAJ[+b.dataset.d]+(+b.dataset.d===7?0:0);
    b.onpointerenter=null;b.onclick=()=>{if(b.dataset.ready){tAnswer(b)}else{piano(m,ctx.currentTime+.02,1.1,.8);$$('#t-ch button').forEach(x=>x.dataset.ready='');b.dataset.ready='1';$('#t-fb').textContent='Tocca di nuovo lo stesso suono per sceglierlo, o ascolta gli altri.'}}});
-  // i tre suoni in fila
-  let t=ctx.currentTime+.2;opts.forEach((d,k)=>{piano(P.tonic+MAJ[d],t,.9,.8);at(t,()=>$$('#t-ch button').forEach((x,j)=>x.style.borderColor=j===k?'var(--s)':''));t+=1.1});at(t,()=>$$('#t-ch button').forEach(x=>x.style.borderColor=''));
+  $('#t-fb').textContent='La frase è finita. Tocca un suono per sentirlo; toccalo di nuovo per sceglierlo.';
   $('#t-again').disabled=false})}
 function tAnswer(b){const ok=+b.dataset.d===1;b.className=ok?'ok':'ko';$$('#t-ch button').forEach(x=>{x.disabled=true;if(+x.dataset.d===1)x.className='ok'});
  piano(TT.cur.tonic,ctx.currentTime+.05,1.4,.8);
