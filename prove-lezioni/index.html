@@ -314,5 +314,16 @@ function sDone(ok,info){$('#s-fb').innerHTML=(ok?'<span class="ok">Giusto.</span
 $('#s-go').onclick=()=>{if(SG.state==='playing'){hush();SG.run++;SG.state='stopped';$('#s-go').textContent='↻ Riascolta';return}sRound(SG.state==='stopped')};
 }
 </script>
+
+<script>
+/* indirizzi propri: ogni esercizio si apre da solo con #nome */
+(function(){const R={'rifai-la-frase':'ex1','binario-ternario':'ex2','tocca-la-tonica':'ex3','canta-la-tonica':'ex4','entra-tu':'ex5'};
+ const back=document.createElement('p');back.innerHTML='<a href="#">← Tutti gli esercizi</a>';back.style.cssText='margin:0 0 12px';back.hidden=true;
+ const first=document.getElementById('ex1');first.parentNode.insertBefore(back,first);
+ Object.entries(R).forEach(([k,id])=>{const h=document.querySelector('#'+id+' h2');const a=document.createElement('a');a.href='#'+k;a.textContent=' 🔗';a.title='Indirizzo di questo esercizio';a.style.cssText='text-decoration:none;font-size:.7em';h.appendChild(a)});
+ function go(){const k=location.hash.slice(1),id=R[k];document.querySelectorAll('section.ex').forEach(x=>x.hidden=!!id&&x.id!==id);back.hidden=!id;
+  document.querySelectorAll('body > *:not(section):not(script)').forEach(x=>{if(x!==back&&x.dataset.intro!=='no')x.style.display=id&&!x.contains(first)&&x.tagName!=='HEADER'?'':''});window.scrollTo(0,0)}
+ addEventListener('hashchange',go);go()})();
+</script>
 </body>
 </html>
