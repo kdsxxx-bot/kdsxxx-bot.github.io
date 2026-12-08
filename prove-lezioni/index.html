@@ -98,7 +98,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
  <div class="dots" id="b-dots"></div>
  <div class="choices two"><button data-v="2" disabled>Binario</button><button data-v="3" disabled>Ternario</button></div>
  <div class="fb" id="b-fb"></div>
- <p class="note">Tre domande su otto sono incisioni vere: Haydn, «L'allodola», Musopen String Quartet. Le altre: canti popolari in 2/4 e in 3/4 (raccolta Essen, corpus di music21), quattro battute senza anacrusi, suonate dalla partitura con le loro dinamiche. Mentre suona, «Stop e riascolta» la riprende dall'inizio; finita, «Riascolta». Puoi rispondere dopo le prime tre note: alla risposta la musica si ferma. Senza metronomo: il raggruppamento si sente dalle dinamiche (la tua osservazione sul click). Tempo tra 80 e 120.</p>
+ <p class="note">Tre domande su otto sono incisioni vere: Haydn, «L'allodola», Musopen String Quartet. Le altre: canti popolari in 2/4 e in 3/4 (raccolta Essen, corpus di music21), quattro battute senza anacrusi, suonate dalla partitura con le loro dinamiche. Lo stesso pulsante: mentre suona dice «Stop», poi «Riascolta». Puoi rispondere dopo le prime tre note: alla risposta la musica si ferma. Senza metronomo: il raggruppamento si sente dalle dinamiche (la tua osservazione sul click). Tempo tra 80 e 120.</p>
 </section>
 <section class="ex core" id="ex3">
  <div class="kick">Core · Gyrus II · Lezione 1 · Prova</div>
@@ -212,7 +212,7 @@ const MET=JSON.parse(document.getElementById('MET').textContent);
 const INC=JSON.parse(document.getElementById('INC').textContent),INCB={};
 const INCNAME={'3':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Minuetto, battute 1–8','2':'Haydn, Quartetto op. 64 n. 5 «L\'allodola», Finale, battute 1–6'};
 async function incBuf(k){if(INCB[k])return INCB[k];const bin=atob(INC[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);INCB[k]=await new Promise(r=>ctx.decodeAudioData(u.buffer,r,()=>r(null)));return INCB[k]}
-async function bRound(again){ac();await loadPiano();hush();B.state='playing';$('#b-go').textContent='↻ Stop e riascolta';if(!again)$('#b-fb').textContent='';
+async function bRound(again){ac();await loadPiano();hush();B.state='playing';$('#b-go').textContent='■ Stop';if(!again)$('#b-fb').textContent='';
  if(!again)B.inc=(B.i===1||B.i===4||B.i===6)?rnd(['2','3']):null;
  if(B.inc){const k=B.inc;B.ans=+k;B.f={t:null,inc:INCNAME[k]};const run=B.run=(B.run||0)+1;const buf=await incBuf(k);const src=ctx.createBufferSource();src.buffer=buf;src.connect(master);const t0=ctx.currentTime+.15;src.start(t0);
   $('#b-fb').textContent='Ora un\'incisione.';
@@ -230,7 +230,7 @@ $$('#ex2 .choices button').forEach(b=>b.onclick=()=>{hush();const ok=+b.dataset.
  $('#b-fb').innerHTML=(ok?'<span class="ok">Giusto.</span>':`<span class="ko">Era ${B.ans===2?'binario':'ternario'}.</span>`)+(B.f.inc?` Incisione: ${B.f.inc} · Musopen String Quartet (2012), pubblico dominio.`:` Canto popolare tedesco «${B.f.t}», raccolta Essen.`);
  mark($('#b-dots'),B.i,ok);B.i++;if(ok)B.ok++;$('#b-score').textContent=`${B.ok} di ${B.i}`+(B.i>=8?(B.ok>=7?' · superato':' · da ripetere'):'');if(B.i>=8){B.i=0;B.ok=0;setTimeout(()=>dots($('#b-dots'),8),4000)}
  B.state='answered';$('#b-go').textContent='Avanti'});
-$('#b-go').onclick=()=>bRound(B.state==='playing'||B.state==='heard');
+$('#b-go').onclick=()=>{if(B.state==='playing'){hush();B.run=(B.run||0)+1;B.state='heard';$('#b-go').textContent='↻ Riascolta';return}bRound(B.state==='heard')};
 
 /* ---------- frasi della tonica (gradi, ultima nota lunga) ---------- */
 const MAJ={1:0,2:2,3:4,4:5,5:7,6:9,7:11};
@@ -243,7 +243,7 @@ async function playPhrase(P,tempo=100,aid=null){const q=60/tempo;let t=ctx.curre
 const credit=P=>`Era il canto popolare tedesco «${P.f.t.replace(/\b\w/g,c=>c.toUpperCase())}», dalla raccolta di canti popolari Essen (corpus di music21).`;
 /* ---------- 3 · Tocca la tonica ---------- */
 const TT={i:0,ok:0,cur:null};dots($('#t-dots'),8);
-async function tRound(again){ac();await loadPiano();hush();TT.state='playing';$('#t-go').textContent='↻ Stop e riascolta';const run=TT.run=(TT.run||0)+1;if(!again){TT.cur=phrase();$('#t-fb').textContent='';$('#t-ch').innerHTML=''}
+async function tRound(again){ac();await loadPiano();hush();TT.state='playing';$('#t-go').textContent='■ Stop';const run=TT.run=(TT.run||0)+1;if(!again){TT.cur=phrase();$('#t-fb').textContent='';$('#t-ch').innerHTML=''}
  const P=TT.cur,lastDeg=P.ph[P.ph.length-1];let opts=[1,lastDeg];const pool=[2,4,5,3].filter(d=>!opts.includes(d));opts.push(rnd(pool));opts.sort(()=>Math.random()-.5);
  const aid=TT.i<2?$('#t-aid'):null;if(aid)aid.textContent='Aiuto acceso: segui i suoni che tirano.';const end=await playPhrase(P,100,aid);
  at(end,()=>{if(TT.run!==run)return;TT.state='heard';$('#t-go').textContent='↻ Riascolta';if($('#t-ch').children.length)return;$('#t-ch').innerHTML=opts.map((d,k)=>`<button data-d="${d}">▶ Suono ${k+1}</button>`).join('');
@@ -256,7 +256,7 @@ function tAnswer(b){const ok=+b.dataset.d===1;$$('#t-ch button').forEach((x,j)=>
  $('#t-fb').innerHTML=(ok?'<span class="ok">Giusto: è la tonica.</span>':'<span class="ko">La tonica era l\'altro suono, ora acceso.</span>')+` La frase si fermava sul ${TT.cur.ph.at(-1)}. `+credit(TT.cur);
  mark($('#t-dots'),TT.i,ok);TT.i++;if(ok)TT.ok++;$('#t-score').textContent=`${TT.ok} di ${TT.i}`+(TT.i>=8?(TT.ok>=7?' · superato':' · da ripetere'):'');if(TT.i>=8){TT.i=0;TT.ok=0;setTimeout(()=>dots($('#t-dots'),8),4000)}
  TT.state='answered';$('#t-go').textContent='Avanti'}
-$('#t-go').onclick=()=>tRound(TT.state==='playing'||TT.state==='heard');
+$('#t-go').onclick=()=>{if(TT.state==='playing'){hush();TT.run=(TT.run||0)+1;TT.state='heard';$('#t-go').textContent='↻ Riascolta';return}tRound(TT.state==='heard')};
 
 
 /* ---------- 5 · Entra tu per primo ---------- */
