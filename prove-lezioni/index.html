@@ -25,7 +25,7 @@ header{max-width:560px;margin:0 auto;padding:28px 18px 6px}
 .brand{font-family:'Marcellus',serif;letter-spacing:.32em;font-size:12px;color:var(--mut)}
 h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,6vw,40px);line-height:1.08;margin:8px 0}
 header p{margin:0;color:var(--mut)}
-.mic{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.mic a{color:var(--rh);font-weight:600}.mic{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 main{max-width:560px;margin:0 auto;padding:6px 14px 60px;display:grid;gap:18px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px 18px 18px;--s:var(--rh)}
 .ex.core{--s:var(--core)}
@@ -71,6 +71,7 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
  <h1>Prove a campione</h1>
  <p>Quattro esercizi veri, con il giudizio e il punteggio dell'esamino. Le cuffie aiutano.</p>
  <div class="mic" id="micbox">Microfono: si chiede al primo esercizio che lo usa.</div>
+ <div class="mic" id="micgo" hidden>Qui, dentro Claude, il microfono è bloccato. Per cantare con il giudizio del microfono apri la stessa pagina sul sito di prova: <a href="https://kdsxxx-bot.github.io/prove-lezioni/" target="_blank" rel="noopener">kdsxxx-bot.github.io/prove-lezioni</a> (meglio su Safari o Chrome, con le cuffie).</div>
 </header>
 <main>
 <section class="ex" id="ex1">
@@ -136,6 +137,7 @@ function dots(el,n){el.innerHTML='<i></i>'.repeat(n)}
 function mark(el,i,ok){el.children[i].className=ok?'ok':'ko'}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
+if(location.hostname!=='kdsxxx-bot.github.io'){$('#micgo').hidden=false}
 /* ---------- 1 · Rifai la frase ---------- */
 const LAT={v:0};try{LAT.v=+localStorage.getItem('pm-lat')||0}catch(e){}
 const R={i:0,ok:0,taps:[],exp:[],listening:false,t0:0,beat:0};dots($('#r-dots'),8);
