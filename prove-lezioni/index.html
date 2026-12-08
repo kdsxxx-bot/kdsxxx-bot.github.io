@@ -48,7 +48,7 @@ main{max-width:560px;margin:0 auto;padding:6px 14px 60px;display:grid;gap:18px}
 .beat .sy b{font-weight:400}.beat .sy b.on{color:var(--s);font-weight:700}
 .beat.bar1 .t{box-shadow:inset 3px 0 0 light-dark(#1d2230,#f1e9da)}
 .tap{width:100%;height:140px;border-radius:22px;border:2px solid var(--s);background:light-dark(#f6eadb,#2c3346);font-family:'Marcellus',serif;font-size:22px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .05s}
-.tap.count{font-size:56px;color:var(--s)}
+.tap{font-size:22px}.tap.count{font-size:56px;color:var(--s)}
 .tap.hit{transform:scale(.985);background:light-dark(#efd9c2,#39425a)}
 .fb{min-height:28px;margin-top:10px;font-size:15px}
 .fb .ok{color:var(--ok);font-weight:600}.fb .ko{color:var(--ko);font-weight:600}
@@ -121,12 +121,12 @@ footer{max-width:560px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-s
 <section class="ex" id="ex5">
  <div class="kick">Rhythm · Gyrus I · Gradus 7 · Anticipare</div>
  <h2>Entra tu per primo</h2>
- <p class="ask">Prima ascolta le due battute. Poi, nel silenzio, fai sentire <em>l'anacrusi</em>, <em>l'uno</em> e il battito dopo, al tempo che vuoi: la musica riparte con te.</p>
+ <p class="ask">Ascolta la frase: comincia con un'<em>anacrusi</em>, un suono che viene prima dell'<em>uno</em>. Poi, nel silenzio, fai sentire tu i primi tre suoni, al tempo che vuoi: la frase continua con te.</p>
  <div class="bar"><button class="btn full" id="a-go">Ascolta</button><button class="btn" id="a-try" disabled>Ora tu</button><span class="score" id="a-score">0 di 4</span></div>
  <div class="dots" id="a-dots"></div>
  <button class="tap" id="a-tap" aria-label="Tocca: anacrusi, uno, battito dopo">Tocca qui · o barra spaziatrice</button>
  <div class="fb" id="a-fb"></div>
- <p class="note">Giudizio: tre tocchi regolari (i due intervalli differiscono al massimo del 12%) a un tempo tra 80 e 120; la musica riparte sull'uno seguente, al tuo tempo. Supera: 3 su 4. Usa la taratura del ritardo dell'esercizio «Rifai la frase».</p>
+ <p class="note">Giudizio: tre tocchi regolari (i due intervalli differiscono al massimo del 12%) a un tempo tra 80 e 120; la frase continua dall'uno seguente, al tuo tempo. Il pulsante mostra «anacrusi» e «uno» mentre suonano. Supera: 3 su 4. Usa la taratura del ritardo dell'esercizio «Rifai la frase».</p>
 </section>
 </main>
 <footer>Pianoforte: campioni «tonejs-instrument-piano-mp3» (licenza MIT). Le sillabe Takadimi qui suonano come percussioni finché non arrivano i file della voce Luna.</footer>
@@ -240,23 +240,25 @@ $('#t-go').onclick=()=>tRound(false);$('#t-again').onclick=()=>tRound(true);
 
 
 /* ---------- 5 · Entra tu per primo ---------- */
+// frase con anacrusi (gradus 7): sol | do5 sol | la sol | fa re | do
 const A={i:0,ok:0,taps:[],on:false};dots($('#a-dots'),4);
-const TWO=[[60,64],[67,64]];
-function aPlay(t,beat,times,withMetro){for(let r=0;r<times;r++){TWO.flat().forEach((m,k)=>{const tt=t+(r*4+k)*beat;piano(m,tt,beat*.9,k%2===0?.85:.6);if(withMetro)metro(tt,k%2===0)})}return t+times*4*beat}
-$('#a-go').onclick=async()=>{ac();$('#a-go').disabled=true;await loadPiano();$('#a-fb').textContent='Le due battute, due volte, a 100.';
- const beat=.6;const end=aPlay(ctx.currentTime+.3,beat,2,true);await wait((end-ctx.currentTime)*1000+300);$('#a-fb').textContent='Ora tocca «Ora tu», poi entra quando vuoi.';$('#a-try').disabled=false;$('#a-go').disabled=false;$('#a-go').textContent='Riascolta'};
-$('#a-try').onclick=()=>{A.taps=[];A.on=true;$('#a-try').disabled=true;$('#a-tap').textContent='Silenzio… entra tu';$('#a-fb').textContent='Tre tocchi: anacrusi, uno, battito dopo.'};
-function aTap(){if(!A.on||!ctx)return;$('#a-tap').classList.add('hit');setTimeout(()=>$('#a-tap').classList.remove('hit'),80);A.taps.push(ctx.currentTime-LAT.v);$('#a-tap').textContent=['anacrusi','uno','e…'][A.taps.length-1]||'';if(A.taps.length===3){A.on=false;aJudge()}}
+const PH=[[67,'anacrusi'],[72,'uno'],[67,''],[69,'uno'],[67,''],[65,'uno'],[62,''],[60,'uno']];
+const show=(txt)=>{$('#a-tap').textContent=txt||'·'};
+function aPlay(t,beat,from,withMetro,label){for(let k=from;k<PH.length;k++){const tt=t+(k-from)*beat,[m,l]=PH[k];piano(m,tt,beat*(k===PH.length-1?1.8:.9),l==='uno'?.9:.6);if(withMetro)metro(tt,l==='uno');if(label)at(tt,()=>show(l))}return t+(PH.length-from)*beat}
+$('#a-go').onclick=async()=>{ac();$('#a-go').disabled=true;await loadPiano();$('#a-fb').textContent='La frase comincia con un\'anacrusi: il primo suono viene prima dell\'uno. Due volte, a 100.';
+ const beat=.6;let t=ctx.currentTime+.4;metro(t,true);at(t,()=>show('1'));t+=beat;t=aPlay(t,beat,0,true,true)+beat;metro(t,true);at(t,()=>show('1'));t+=beat;t=aPlay(t,beat,0,true,true);
+ await wait((t-ctx.currentTime)*1000+500);show('Tocca qui · o barra spaziatrice');$('#a-fb').textContent='Ora tu: tocca «Ora tu», poi nel silenzio fai sentire i primi tre suoni (anacrusi, uno, battito dopo). La frase continua con te.';$('#a-try').disabled=false;$('#a-go').disabled=false;$('#a-go').textContent='Riascolta'};
+$('#a-try').onclick=()=>{A.taps=[];A.on=true;$('#a-try').disabled=true;show('Silenzio… entra tu');$('#a-fb').textContent='Tre tocchi: anacrusi, uno, battito dopo.'};
+function aTap(){if(!A.on||!ctx)return;$('#a-tap').classList.add('hit');setTimeout(()=>$('#a-tap').classList.remove('hit'),80);A.taps.push(ctx.currentTime-LAT.v);show(['anacrusi','uno','e…'][A.taps.length-1]);if(A.taps.length===3){A.on=false;aJudge()}}
 $('#a-tap').addEventListener('pointerdown',e=>{e.preventDefault();aTap()});document.addEventListener('keydown',e=>{if(e.code==='Space'&&A.on){e.preventDefault();aTap()}});
 function aJudge(){const [t1,t2,t3]=A.taps,i1=t2-t1,i2=t3-t2,b=(i1+i2)/2,bpm=60/b,irr=Math.abs(i1-i2)/b;
  const ok=irr<=.12&&bpm>=80&&bpm<=120;
- // la musica riparte sull'uno seguente, al tempo dato
- const start=t3+b-LAT.v;aPlay(Math.max(ctx.currentTime+.02,start),b,1,false);
+ const start=t3+b-LAT.v;aPlay(Math.max(ctx.currentTime+.02,start),b,3,false,true);
  let msg=ok?'<span class="ok">Giusto.</span>':'<span class="ko">Non ancora.</span>';
  msg+=` Tempo ${Math.round(bpm)}; scarto tra i due battiti ${Math.round(irr*100)}%.`;if(bpm<80||bpm>120)msg+=' Il tempo va tra 80 e 120.';else if(irr>.12)msg+=' I tre tocchi devono essere più regolari.';
- $('#a-fb').innerHTML=msg+' La musica è ripartita con te.';$('#a-tap').textContent='Tocca qui · o barra spaziatrice';
+ $('#a-fb').innerHTML=msg+' La frase ha continuato al tuo tempo.';
  mark($('#a-dots'),A.i,ok);A.i++;if(ok)A.ok++;$('#a-score').textContent=`${A.ok} di ${A.i}`+(A.i>=4?(A.ok>=3?' · superato':' · da ripetere'):'');if(A.i>=4){A.i=0;A.ok=0;setTimeout(()=>dots($('#a-dots'),4),4000)}
- setTimeout(()=>{$('#a-try').disabled=false},4*b*1000+400)}
+ setTimeout(()=>{$('#a-try').disabled=false;show('Tocca qui · o barra spaziatrice')},6*b*1000+400)}
 
 /* ---------- 4 · Canta la tonica (microfono) ---------- */
 const SG={i:0,ok:0,mic:null,an:null};dots($('#s-dots'),4);
