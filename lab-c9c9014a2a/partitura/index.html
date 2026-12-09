@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partitura · esempi ed esercizi (prova)</title>
+<meta name="claude:search" content="Prova del laboratorio di Parnassum: esempi ed esercizi del Core e di Sight-Singing con musica vera di Bach (Ishizaka) e partitura che compare dopo il suono, con il cursore che segue l'incisione: gradi nelle caselle, cambio d'accordo con TAP, riduzione ad accordi, lettura cantata, «È quella scritta?».">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Marcellus&display=swap" rel="stylesheet">
+<script src="osmd.min.js"></script>
+<script src="pitchy.min.js"></script>
+<style>
+/* Grafica D. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ebdd,#1d2230);--card:light-dark(#fbf7ef,#262c3d);--ink:light-dark(#1d2230,#f3ebdd);
+--muted:light-dark(#5a5f6e,#c9c1b3);--line:light-dark(#857c6e,#8697b6);--sep:light-dark(#d9c9b0,#3e4866);
+--acc:light-dark(#a0472a,#e0896a);--off:light-dark(#e3d6c1,#3e4866);--lit:#d9845a;--sun:#e07a2e;
+--onacc:light-dark(#fff8ee,#1d2230);--ok:light-dark(#2f7349,#5fa57a);--bad:light-dark(#b23b3b,#e06060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.scr{max-width:430px;min-height:100dvh;margin:0 auto;padding:18px 20px 22px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;position:relative}
+.ic{width:44px;height:44px;border:0;background:transparent;font-size:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.ic i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+.dots{display:flex;margin:0 -6px}
+.dots button{width:40px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center}
+.dots button span{width:24px;height:12px;border-radius:6px;background:var(--off)}
+.dots button.done span{background:var(--lit)}
+.dots button[aria-current=true] span{background:var(--card);box-shadow:0 0 0 2px var(--acc)}
+h1{margin:0;font-family:Marcellus,serif;font-weight:400;font-size:26px;letter-spacing:.05em;line-height:1.1}
+.tx{margin:6px 0 0;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.25}
+.tx i,.res i{color:var(--acc)}
+.sub{margin:4px 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted)}
+.box{cursor:pointer;background:var(--card);border-radius:22px;padding:14px 12px;display:flex;flex-direction:column;gap:12px;min-height:200px;justify-content:center}
+/* caselle del ritmo (gradi) */
+.boxes{display:flex;gap:4px;align-items:stretch;height:56px}
+.boxes b{cursor:pointer;border-radius:8px;background:var(--off);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;transition:background .15s}
+.boxes b.sel{box-shadow:0 0 0 2px var(--acc)}
+.boxes b.now{background:var(--lit);color:#fff8ee}
+.boxes b.ok{background:var(--ok);color:#fff}
+.boxes b.ko{background:transparent;box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad)}
+.boxes b small{font-size:11px;font-weight:400;margin-left:2px;opacity:.85}
+.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.keys button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:19px;font-weight:600}
+.keys button.wide{grid-column:span 2;font-size:15px;font-weight:400}
+/* segni del cambio d'accordo */
+.marks{display:flex;justify-content:space-around;height:44px;align-items:center}
+.marks b{width:36px;height:36px;border-radius:50%;background:var(--off)}
+.marks b.on{background:var(--lit)}
+.marks b.ok{background:var(--ok)}
+.marks b.ko{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}
+.taps{position:relative;height:16px;border-radius:8px;background:var(--off)}
+.taps i{position:absolute;top:2px;width:4px;height:12px;border-radius:2px;background:var(--line)}
+.taps i.ok{background:var(--ok)}.taps i.ko{background:var(--bad)}
+/* partitura */
+.wave{position:relative;height:44px;display:flex;align-items:center;gap:1px;cursor:pointer;touch-action:none}
+.wave i{flex:1;border-radius:3px;background:var(--off);min-height:3px}
+.wave i.p{background:var(--acc)}
+.wave .cur{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--sun);pointer-events:none}
+.score{background:#fbf7ef;border-radius:14px;padding:4px;min-height:90px;position:relative}
+.scw{position:relative}
+.ntaps{position:absolute;inset:0}
+.ntaps button{position:absolute;border:0;background:transparent;border-radius:10px;padding:0}
+.ntaps button:not(:disabled){cursor:pointer}
+.ntaps button.pick{background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
+.ntaps button.ok{background:color-mix(in srgb,var(--ok) 22%,transparent);box-shadow:inset 0 0 0 2px var(--ok)}
+.ntaps button.now{background:color-mix(in srgb,var(--sun) 22%,transparent)}
+.ntaps button.ko{box-shadow:inset 0 0 0 2px var(--bad)}
+.score[hidden]{display:none}
+.wait{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;text-align:center;color:var(--muted)}
+.sung{display:flex;justify-content:center;gap:6px;min-height:44px}
+.sung b{min-width:52px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--off);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px}
+.sung b.ok{background:var(--ok);color:#fff}.sung b.ko{background:transparent;box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad)}
+.ntiles{display:grid;grid-template-columns:repeat(7,44px);justify-content:center;gap:4px}
+.ntiles button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.ntiles button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ntiles button.ko{border-color:var(--bad);color:var(--bad)}
+.res{margin:0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:19px;height:72px;overflow:hidden}
+.sp{flex:1}
+.bar{display:flex;gap:12px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding-top:6px}
+.alt{flex:1 1 100%;min-height:56px;border-radius:22px;border:2px solid var(--acc);background:var(--card);font-size:19px;font-weight:600;color:var(--acc);touch-action:manipulation}
+.alt:disabled{opacity:.35}
+.play{flex:1;min-height:60px;border-radius:22px;border:0;background:var(--acc);color:var(--onacc);font-size:26px;font-weight:600;white-space:nowrap}
+.sec.back{min-width:60px;font-size:22px}
+.sec:disabled{opacity:.35}
+.sec{min-width:88px;min-height:60px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.cap{margin:0;font-size:13px;color:var(--muted);text-align:center;min-height:52px}
+.menu{position:absolute;right:0;top:48px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgb(0 0 0 / .15)}
+.menu[hidden]{display:none}
+.menu button{min-height:44px;border:0;background:transparent;text-align:left;padding:0 14px;border-radius:10px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="scr">
+  <header class="hd">
+    <button class="ic" id="back" aria-label="Scheda precedente">‹</button>
+    <nav class="dots" id="dots" aria-label="Esempi ed esercizi"></nav>
+    <button class="ic" id="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    <div class="menu" id="menuBox" hidden><button id="theme">Chiaro o scuro</button></div>
+  </header>
+  <div>
+    <h1 id="title"></h1>
+    <p class="tx" id="text"></p>
+    <p class="sub" id="sub"></p>
+  </div>
+  <section class="box" id="box"></section>
+  <p class="res" id="res" aria-live="polite"></p>
+  <div class="sp"></div>
+  <div class="bar">
+    <button class="alt" id="alt" disabled>TAP</button>
+    <button class="sec back" id="prev" aria-label="Scheda precedente">←</button>
+    <button class="play" id="play" aria-label="Ascolta">▶</button>
+    <button class="sec back" id="next" aria-label="Scheda successiva">→</button>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const WTC = (n, extra) => `J. S. Bach, Il clavicembalo ben temperato I, ${n}${extra}. Kimiko Ishizaka, pianoforte; pubblicata da Kimiko Ishizaka e Robert Douglass su Wikimedia Commons, licenza CC0.`;
+// Attacchi misurati sulle incisioni (librosa), in secondi dall'inizio del taglio.
+const CARDS = [
+ { id: 'C1', kind: 'boxes', where: 'Core · Gyrus II · lezione 9 · scheda', title: 'Un motivo vero',
+   text: 'Ora i gradi di una musica vera, nella sua tonalità. Il ritmo è già nelle caselle: a te i numeri. Prima trova la <i>tonica</i>, poi ricanta il motivo, poi scrivi.',
+   aware: 'Hai messo i numeri su una musica vera. È ciò che fa chi trascrive a orecchio: prima la tonica, poi i gradi.',
+   file: 'bwv846-fuga-soggetto-7.mp3', key: 0, mode: 'maj', on: [0.2, 0.7, 1.228, 1.756, 2.647, 2.743, 2.871], dur: [1, 1, 1, 1.5, .25, .25, 1], deg: [1, 2, 3, 4, 5, 4, 3], guided: true,
+   cap: WTC('Fuga n. 1 in do maggiore, BWV 846', ', batt. 1, il soggetto') },
+ { id: 'E1', kind: 'boxes', where: 'Core · Gyrus II · lezione 9 · Prova', title: 'Scrivi i gradi del motivo',
+   text: 'Scrivi i <i>gradi</i> del motivo. Prima la cadenza ti dà la tonica; poi ascolta quante volte vuoi.',
+   aware: 'Hai scritto i gradi di un motivo vero ascoltato da un pianista: la stessa strada di un dettato, su musica vera.',
+   file: 'bwv862-fuga-soggetto-7.mp3', key: 8, mode: 'maj', on: [0.145, 0.601, 1.007, 1.428, 1.855, 2.273, 2.734], dur: [1, 1, 1, 1, 1, 1, 2], deg: [1, 5, 3, 1, 6, 4, 5],
+   cap: WTC('Fuga n. 17 in la♭ maggiore, BWV 862', ', batt. 1–2, il soggetto') },
+ { id: 'E2a', kind: 'change', where: 'Core · Gyrus II · lezione 3 · Prova', title: 'Quando cambia l’accordo',
+   text: 'Tocca <i>TAP</i> ogni volta che cambia l’accordo. Le note corrono sempre uguali: ascolta che cosa cambia sotto.',
+   aware: 'Hai sentito dove cambia l’armonia sotto note che corrono uguali: il passo dell’armonia è diverso da quello delle note.',
+   file: 'bwv846-preludio-b1-4.mp3', changes: [4.50, 8.73, 13.05], starts: [0.2, 4.5, 8.73, 13.05],
+   cap: WTC('Preludio n. 1 in do maggiore, BWV 846', ', batt. 1–4') },
+ { id: 'C2', kind: 'chords', where: 'Core · Gyrus III (da scrivere) · scheda', title: 'Due suoni che tirano',
+   text: 'Riascolta l’inizio del Preludio. Al terzo accordo il basso scende a <i>ti</i> e in alto resta il <i>fa</i>: due suoni che tirano, insieme. Al quarto si sciolgono: <i>ti</i> sale a <i>do</i>, <i>fa</i> scende a <i>mi</i>.',
+   aware: 'Hai seguito due suoni che tirano dentro un accordo. Quando li senti insieme, sai già dove andrà la musica.',
+   file: 'bwv846-preludio-b1-4.mp3', xml: 'bwv846-b1-4-accordi.musicxml', starts: [0.2, 4.5, 8.73, 13.05], key: 0,
+   note: 'Qui ogni accordo è scritto tutto insieme.', cap: WTC('Preludio n. 1 in do maggiore, BWV 846', ', batt. 1–4; riduzione ad accordi') },
+ { id: 'E4', kind: 'read', where: 'Sight-Singing · Gyrus I (proposto) · esercizio', title: 'Leggi e canta',
+   text: '<i>Leggi e canta.</i> Prima la cadenza, poi quattro secondi per sentire dentro le note. Poi canta. Dopo, un’incisione te le fa sentire.',
+   aware: 'Hai letto, sentito dentro e cantato prima di ascoltare. Così si legge la musica: l’occhio chiama il suono.',
+   file: 'bwv846-preludio-b1.mp3', xml: 's1.musicxml', key: 0, want: [0, 4, 7, 0, 4], on: [0.18, 0.493, 0.772, 1.01, 1.268], after: 'Bach comincia proprio così.',
+   cap: WTC('Preludio n. 1 in do maggiore, BWV 846', ', batt. 1') },
+ { id: 'E5', kind: 'same', where: 'Sight-Singing · Gyrus II (proposto) · Percepire', title: 'È quella scritta?',
+   text: 'Leggi la melodia. Poi l’app la suona: è <i>uguale</i> a quella scritta? Se no, tocca sulla partitura la nota diversa.',
+   aware: 'Hai confrontato ciò che vedi con ciò che senti: è il controllo che fa ogni musicista mentre legge.',
+   file: 'bwv860-fuga-soggetto-13.mp3', xml: 's2.musicxml', key: 7, midi: [67, 69, 67, 66, 67, 69, 71, 69, 67, 69, 71, 69, 67],
+   on: [0.165, 0.508, 0.659, 0.789, 0.906, 1.054, 1.35, 1.474, 1.611, 1.724, 1.855, 2.122, 2.415],
+   cap: WTC('Fuga n. 15 in sol maggiore, BWV 860', ', batt. 1–2, il soggetto') },
+];
+let cur = 0, ctx = null, bufs = {}, nodes = [], raf = 0, st = {}, seen = new Set();
+// Pulsante principale solo con simboli universali (Sandro, 9 dic.); il nome resta per VoiceOver.
+const BTN = { play: ['▶', 'Ascolta'], here: ['▶', 'Ascolta da qui'], stop: ['■', 'Ferma'], again: ['↻', 'Riascolta'], retry: ['↻', 'Riprova'] };
+function btn(k) { const b = $('play'); b.textContent = BTN[k][0]; b.setAttribute('aria-label', BTN[k][1]); b.dataset.k = k; }
+const ctxGet = () => { if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} ctx = new AudioContext(); } return ctx; };
+const ring = (pct) => `<svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Preparo i suoni" style="vertical-align:middle"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${pct * 0.691} 69.1" transform="rotate(-90 14 14)"/></svg>`;
+async function load(f) { if (!bufs[f]) { const a = await (await fetch(f)).arrayBuffer(); bufs[f] = await new Promise((ok, ko) => ctxGet().decodeAudioData(a, ok, ko)); } return bufs[f]; }
+function stopAll() { nodes.forEach((n) => { try { n.stop(); } catch (e) {} }); nodes = []; cancelAnimationFrame(raf); }
+// Cadenza dell'app (I–IV–V–I) per dare la tonica: suono sintetico morbido, come nel Core.
+// Suoni sintetici su un bus con limitatore: niente salti d'inviluppo (il «clip» del 9 dic.) e niente somme oltre lo 0 dB quando due accordi si toccano.
+let toneBus = null;
+function bus(c) { if (toneBus && toneBus.context === c) return toneBus; const g = c.createGain(), lp = c.createBiquadFilter(), k = c.createDynamicsCompressor(); g.gain.value = 0.8; lp.type = 'lowpass'; lp.frequency.value = 3200; k.threshold.value = -12; k.knee.value = 8; k.ratio.value = 6; k.attack.value = 0.003; k.release.value = 0.2; g.connect(lp).connect(k).connect(c.destination); return (toneBus = g); }
+function tone(m, t, d, v = 0.18) {
+  const c = ctxGet(), f = 440 * 2 ** ((m - 69) / 12), out = bus(c), end = t + d;
+  for (const [k, a] of [[1, 1], [2, 0.3], [3, 0.1]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * k; o.connect(g).connect(out); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.02); g.gain.setTargetAtTime(v * a * 0.45, t + 0.02, 0.4); g.gain.setTargetAtTime(0, end, 0.09); o.start(t); o.stop(end + 0.6); nodes.push(o); }
+}
+// Suono di pianoforte sintetico (Sandro, 9 dic.): attacco netto, parziali che si spengono prima delle basse, coda dolce.
+function piano(m, t, d, v = 0.16) {
+  const c = ctxGet(), f = 440 * 2 ** ((m - 69) / 12), out = bus(c), end = t + d;
+  [[1, 1, 1.1], [2, 0.5, 0.7], [3, 0.25, 0.45], [4, 0.12, 0.3], [5, 0.06, 0.2]].forEach(([k, a, tau]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * k * (1 + 0.0004 * k * k); o.connect(g).connect(out); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + 0.006); g.gain.setTargetAtTime(0, t + 0.006, tau); g.gain.setTargetAtTime(0, end, 0.1); o.start(t); o.stop(end + 0.7); nodes.push(o); });
+}
+function cadence(key, t) {
+  const b = 60 + key - (key > 6 ? 12 : 0), I = [0, 4, 7, 12], IV = [5, 9, 12, 17], V = [7, 11, 14, 19];
+  // Accordi legati, 0,6 s l'uno: ognuno si spegne dolcemente mentre entra il seguente (Sandro, 9 dic.: «mozzata», «troppo lenta», «si sente un clip»).
+  [[I, 0], [IV, 0.6], [V, 1.2], [I, 1.8]].forEach(([ch, dt], i) => { const d = i === 3 ? 1.7 : 0.62; piano(b - 12 + (ch === V ? 7 : ch === IV ? 5 : 0), t + dt, d + 0.3, 0.14); ch.slice(1).forEach((s) => piano(b + s, t + dt, d + 0.3, 0.1)); });
+  return t + 3.3;
+}
+// Suona dal punto scelto sulla traccia (st.seek, in secondi) e ricorda dove sta lo zero del file (st.base), per cursore e traccia.
+function playBuf(f, t) { const off = Math.min(st.seek || 0, bufs[f].duration - 0.2); st.seek = 0; const s = ctx.createBufferSource(); s.buffer = bufs[f]; s.connect(ctx.destination); s.start(t, off); nodes.push(s); st.base = t - off; st.pbFile = f; waveRun(); return t + bufs[f].duration - off; }
+function every(fn, until) { const tick = () => { fn(ctx.currentTime); if (ctx.currentTime < until) raf = requestAnimationFrame(tick); else st.playing = false; }; raf = requestAnimationFrame(tick); }
+
+// ---------- partitura (OpenSheetMusicDisplay, BSD) ----------
+const XML = {"bwv846-b1-4-accordi.musicxml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE score-partwise  PUBLIC \"-//Recordare//DTD MusicXML 4.0 Partwise//EN\" \"http://www.musicxml.org/dtds/partwise.dtd\">\n<score-partwise version=\"4.0\">\n  <work>\n    <work-title>Preludio 1 BWV 846, batt. 1-4: riduzione ad accordi (i cinque suoni di ogni battuta)</work-title>\n  </work>\n  <movement-title>Preludio 1 BWV 846, batt. 1-4: riduzione ad accordi (i cinque suoni di ogni battuta)</movement-title>\n  <identification>\n    <creator type=\"composer\">J. S. Bach</creator>\n    <encoding>\n      <encoding-date>2026-12-09</encoding-date>\n      <software>music21 v.10.5.2</software>\n      <supports element=\"beam\" type=\"yes\" />\n      <supports element=\"stem\" type=\"yes\" />\n      <supports element=\"accidental\" type=\"yes\" />\n    </encoding>\n  </identification>\n  <defaults>\n    <scaling>\n      <millimeters>7</millimeters>\n      <tenths>40</tenths>\n    </scaling>\n  </defaults>\n  <part-list>\n    <score-part id=\"Pbcb57c371dee79e21d7497d5da2ab7b8\">\n      <part-name />\n    </score-part>\n  </part-list>\n  <!--=========================== Part 1 ===========================-->\n  <part id=\"Pbcb57c371dee79e21d7497d5da2ab7b8\">\n    <!--========================= Measure 1 ==========================-->\n    <measure implicit=\"no\" number=\"1\">\n      <attributes>\n        <divisions>10080</divisions>\n        <key>\n          <fifths>0</fifths>\n          <mode>major</mode>\n        </key>\n        <time>\n          <beats>4</beats>\n          <beat-type>4</beat-type>\n        </time>\n        <clef>\n          <sign>G</sign>\n          <line>2</line>\n        </clef>\n      </attributes>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>C</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>E</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n    </measure>\n    <!--========================= Measure 2 ==========================-->\n    <measure implicit=\"no\" number=\"2\">\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>D</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>F</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n    </measure>\n    <!--========================= Measure 3 ==========================-->\n    <measure implicit=\"no\" number=\"3\">\n      <note>\n        <pitch>\n          <step>B</step>\n          <octave>3</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>D</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>D</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>F</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n    </measure>\n    <!--========================= Measure 4 ==========================-->\n    <measure implicit=\"no\" number=\"4\">\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>C</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <note>\n        <chord />\n        <pitch>\n          <step>E</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>whole</type>\n      </note>\n      <barline location=\"right\">\n        <bar-style>light-heavy</bar-style>\n      </barline>\n    </measure>\n  </part>\n</score-partwise>", "s1.musicxml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE score-partwise  PUBLIC \"-//Recordare//DTD MusicXML 4.0 Partwise//EN\" \"http://www.musicxml.org/dtds/partwise.dtd\">\n<score-partwise version=\"4.0\">\n  \n  \n  <defaults>\n    <scaling>\n      <millimeters>7</millimeters>\n      <tenths>40</tenths>\n    </scaling>\n  </defaults>\n  <part-list>\n    <score-part id=\"P90eeda27fc9ac6b11da3a292e92b0563\">\n      <part-name />\n    </score-part>\n  </part-list>\n  <!--=========================== Part 1 ===========================-->\n  <part id=\"P90eeda27fc9ac6b11da3a292e92b0563\">\n    <!--========================= Measure 1 ==========================-->\n    <measure implicit=\"no\" number=\"1\">\n      <attributes>\n        <divisions>10080</divisions>\n        <key>\n          <fifths>0</fifths>\n        </key>\n        <time print-object=\"no\">\n          <beats>5</beats>\n          <beat-type>4</beat-type>\n        </time>\n        <clef>\n          <sign>G</sign>\n          <line>2</line>\n        </clef>\n      </attributes>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>10080</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>10080</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>10080</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>C</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>10080</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>E</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>10080</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <barline location=\"right\">\n        <bar-style>light-heavy</bar-style>\n      </barline>\n    </measure>\n  </part>\n</score-partwise>", "s2.musicxml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE score-partwise  PUBLIC \"-//Recordare//DTD MusicXML 4.0 Partwise//EN\" \"http://www.musicxml.org/dtds/partwise.dtd\">\n<score-partwise version=\"4.0\">\n  \n  \n  <defaults>\n    <scaling>\n      <millimeters>7</millimeters>\n      <tenths>40</tenths>\n    </scaling>\n  </defaults>\n  <part-list>\n    <score-part id=\"Pc0dd67c40ff2705818febc8b43328248\">\n      <part-name />\n    </score-part>\n  </part-list>\n  <!--=========================== Part 1 ===========================-->\n  <part id=\"Pc0dd67c40ff2705818febc8b43328248\">\n    <!--========================= Measure 1 ==========================-->\n                <measure implicit=\"no\" number=\"1\">\n      <attributes>\n        <divisions>10080</divisions>\n        <key>\n          <fifths>1</fifths>\n        </key>\n        <time print-object=\"no\">\n          <beats>28</beats>\n          <beat-type>4</beat-type>\n        </time>\n        <clef>\n          <sign>G</sign>\n          <line>2</line>\n        </clef>\n      </attributes>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>F</step>\n          <alter>1</alter>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>B</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n    </measure>\n    <measure implicit=\"no\" number=\"2\">\n      <print new-system=\"yes\"/>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>B</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>A</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <note>\n        <pitch>\n          <step>G</step>\n          <octave>4</octave>\n        </pitch>\n        <duration>40320</duration>\n        <type>quarter</type>\n        <stem>none</stem>\n      </note>\n      <barline location=\"right\"><bar-style>light-heavy</bar-style></barline>\n    </measure>\n  </part>\n</score-partwise>"};
+let osmd = null;
+async function showScore(host, xml) {
+  host.hidden = false; host.innerHTML = '';
+  osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(host, { autoResize: true, drawTitle: false, drawSubtitle: false, drawComposer: false, drawPartNames: false, drawMeasureNumbers: false, drawTimeSignatures: false, followCursor: false, cursorsOptions: [{ type: 0, color: '#e07a2e', alpha: 0.45, follow: false }] });
+  osmd.setLogLevel('error');
+  if (xml === 's2.musicxml') { }
+  await osmd.load(XML[xml]); // dentro la pagina: il visore di claude.ai non serve i file .musicxml
+  osmd.zoom = xml.includes('accordi') ? 0.62 : xml === 's2.musicxml' ? 1.1 : 0.8;  osmd.render(); return osmd;
+}
+function cursorAt(k) { if (st.mel) { document.querySelectorAll('#nt button').forEach((b) => b.classList.toggle('now', +b.dataset.k === k)); return; } if (!osmd) return; const c = osmd.cursor; c.reset(); c.show(); for (let i = 0; i < k; i++) c.next(); }
+
+// ---------- traccia (timeline): tocca per scegliere il punto, doppio tocco avvia o ferma (come nel player) ----------
+const NW = 60; const peaks = {};
+function peaksOf(f) { if (peaks[f] || !bufs[f]) return peaks[f]; const d = bufs[f].getChannelData(0), step = Math.floor(d.length / NW), p = []; for (let k = 0; k < NW; k++) { let m = 0; for (let j = k * step; j < (k + 1) * step; j += 64) m = Math.max(m, Math.abs(d[j])); p.push(m); } const mx = Math.max(...p) || 1; return (peaks[f] = p.map((v) => Math.max(0.08, v / mx))); }
+function waveDraw(pos) {
+  const w = $('wv'); if (!w) return; const c = CARDS[cur], f = c.file, pk = peaksOf(f) || Array(NW).fill(0.12), dur = bufs[f]?.duration || 1;
+  w.innerHTML = pk.map((v, k) => `<i style="height:${Math.round(v * 100)}%" class="${pos !== null && (k + 0.5) / NW * dur <= pos ? 'p' : ''}"></i>`).join('');
+  const mark = st.seek ? st.seek : pos; if (mark !== null) { const cu = document.createElement('div'); cu.className = 'cur'; cu.style.left = `${mark / dur * 100}%`; w.append(cu); }
+}
+function waveRun() { const f = st.pbFile; const tick = () => { if (!st.playing || !ctx) return waveDraw(null); waveDraw(ctx.currentTime - st.base); st.wraf = requestAnimationFrame(tick); }; cancelAnimationFrame(st.wraf); st.wraf = requestAnimationFrame(tick); }
+function waveMount() {
+  const w = $('wv'); let lastUp = 0;
+  const at = (e) => { const r = w.getBoundingClientRect(); return Math.max(0, (e.clientX - r.left) / r.width) * (bufs[CARDS[cur].file]?.duration || 0); };
+  w.addEventListener('pointerup', (e) => {
+    const now = performance.now(), dbl = now - lastUp < 320; lastUp = now; const pos = at(e);
+    if (dbl) { if (st.playing) $('play').click(); else { st.seek = pos; $('play').click(); } return; }
+    if (st.playing) { stopAll(); st.playing = false; st.seek = pos; $('play').click(); return; }
+    st.seek = pos; waveDraw(null); btn('here');
+  });
+}
+
+// ---------- schede ----------
+function render() {
+  stopAll(); st = {}; osmd = null;
+  const c = CARDS[cur];
+  $('dots').innerHTML = CARDS.map((d, i) => `<button aria-label="${d.title}" aria-current="${i === cur}" class="${seen.has(i) && i !== cur ? 'done' : ''}" data-i="${i}"><span></span></button>`).join('');
+  $('title').textContent = c.title; $('text').innerHTML = c.text; $('sub').textContent = c.where;
+  $('res').textContent = ''; $('cap').textContent = c.kind === 'boxes' && !c.guided || c.kind === 'same' || c.kind === 'change' || c.kind === 'read' ? '' : c.cap; // negli esercizi la citazione arriva dopo la risposta
+  btn('play'); $('next').disabled = false; $('prev').disabled = cur === 0;
+  $('alt').disabled = true; $('alt').textContent = 'TAP'; $('alt').onclick = null;
+  const box = $('box'); box.innerHTML = '';
+  if (c.kind === 'boxes') {
+    const total = c.dur.reduce((a, b) => a + b, 0);
+    box.innerHTML = `<div class="boxes" id="bx">${c.dur.map((d, k) => `<b data-k="${k}" style="flex:${d / total}"></b>`).join('')}</div>` + (c.guided ? '' : `<div class="keys" id="keys">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button data-n="${n}">${n}</button>`).join('')}<button class="wide" data-n="0">⌫</button><button class="wide" data-n="ok" style="grid-column:span 5">✓ Fatto</button></div>`);
+    st.ans = []; st.sel = 0; st.heard = 0;
+    // Toccare una casella la sceglie, per cambiare il numero (Sandro, 9 dic.).
+    if (!c.guided) $('bx').onclick = (e) => { const b = e.target.closest('b'); if (b && !st.done) { st.sel = +b.dataset.k; selBox(); } };
+    if (!c.guided) { selBox(); $('keys').onclick = (e) => { const b = e.target.closest('button'); if (b) keyIn(b.dataset.n); }; }
+  } else if (c.kind === 'change') {
+    box.innerHTML = `<div class="marks" id="mk">${c.starts.map(() => '<b></b>').join('')}</div><div class="taps" id="tp"></div>`;
+    $('alt').disabled = false; st.taps = [];
+    $('alt').onclick = () => tapChange();
+  } else if (c.kind === 'chords') {
+    box.innerHTML = `<div class="wait" id="wt">▶ Ascolta: la partitura arriva dopo.</div><div class="score" id="sc" hidden></div>`;
+  } else if (c.kind === 'read') {
+    box.innerHTML = `<div class="score" id="sc"></div><div class="wait" id="wt"></div><div class="sung" id="sg">${c.want.map(() => '<b></b>').join('')}</div>`;
+    showScore($('sc'), c.xml);
+    btn('play');
+  } else if (c.kind === 'same') {
+    // Si risponde toccando la nota sulla partitura (Maestro e Fable, 9 dic.): la risposta sta dove sta lo sguardo.
+    box.innerHTML = `<div class="scw" id="scw"><div class="score" id="sc"></div></div>`;
+    showScore($('sc'), c.xml).then(() => setTimeout(() => noteTaps(c), 60)).catch((e) => console.error(e));
+    st.pick = -1; $('alt').textContent = '= Uguale'; btn('play');
+    $('alt').onclick = () => judgeSame(st.pick);
+  }
+  box.insertAdjacentHTML('afterbegin', '<div class="wave" id="wv" aria-label="Traccia: tocca per scegliere da dove partire"></div>'); waveMount(); waveDraw(null);
+  Promise.all([c.file].map(load)).then(() => waveDraw(null)).catch(() => {});
+}
+
+// C1 / E1: caselle
+function selBox() { document.querySelectorAll('#bx b').forEach((b, k) => b.classList.toggle('sel', k === st.sel && !st.done)); }
+function keyIn(n) {
+  const c = CARDS[cur]; if (st.done) return;
+  if (n === 'ok') return judgeBoxes();
+  const bx = [...document.querySelectorAll('#bx b')];
+  if (n === '0') { st.sel = Math.max(0, st.sel - (st.ans[st.sel] ? 0 : 1)); st.ans[st.sel] = undefined; bx[st.sel].textContent = ''; return selBox(); }
+  st.ans[st.sel] = +n; bx[st.sel].textContent = n; st.sel = Math.min(c.deg.length - 1, st.sel + 1); selBox();
+}
+function judgeBoxes() {
+  const c = CARDS[cur], bx = [...document.querySelectorAll('#bx b')]; st.done = true; selBox();
+  let ok = 0; c.deg.forEach((d, k) => { const good = st.ans[k] === d; if (good) ok++; bx[k].className = good ? 'ok' : 'ko'; bx[k].innerHTML = good ? `${d}` : `${d}<small>(${st.ans[k] ?? '–'})</small>`; });
+  $('res').innerHTML = ok === c.deg.length ? '<i>Tutti giusti.</i> Riascolta: il cursore li accende.' : `${ok} su ${c.deg.length}. Dove era diverso vedi il numero giusto. Riascolta.`;
+  $('cap').textContent = c.cap; btn('again');
+}
+async function playBoxes() {
+  const c = CARDS[cur], t0 = ctx.currentTime + 0.15, guided = c.guided;
+  let t = st.heard === 0 && !st.seek ? cadence(c.key, t0) : t0;
+  const end = playBuf(c.file, t); t = st.base; const bx = [...document.querySelectorAll('#bx b')];
+  const showNums = guided ? st.heard >= 1 : st.done;
+  st.heard++;
+  every((now) => { const k = c.on.findLastIndex((o) => now >= t + o); bx.forEach((b, i) => { b.classList.toggle('now', i === k && now < end); if (showNums && guided && i <= k) b.textContent = c.deg[i]; }); if (now >= end) done(); }, end);
+  function done() { btn('again'); if (guided && st.heard >= 2) { $('res').textContent = c.aware; seen.add(cur); } else if (guided) $('res').innerHTML = 'Riascolta: ora il cursore accende le caselle e i <i>numeri</i> compaiono.'; else if (st.done) { $('res').textContent = c.aware; seen.add(cur); } }
+}
+
+// E2a: cambio d'accordo con TAP
+function tapChange() {
+  if (!st.t0) return; const t = ctx.currentTime - st.t0; st.taps.push(t);
+  const i = document.createElement('i'); i.style.left = `${Math.min(99, t / bufs[CARDS[cur].file].duration * 100)}%`; $('tp').append(i);
+}
+async function playChange() {
+  const c = CARDS[cur]; let t = ctx.currentTime + 0.2; const end = playBuf(c.file, t); t = st.base; st.t0 = t; st.taps = []; $('tp').innerHTML = '';
+  const mk = [...document.querySelectorAll('#mk b')]; mk.forEach((b) => (b.className = ''));
+  every((now) => { if (st.round > 0) mk.forEach((b, k) => b.classList.toggle('on', now >= t + c.starts[k])); if (now >= end) fin(); }, end);
+  st.round = (st.round || 0) + 1;
+  function fin() {
+    btn('again');
+    if (st.round > 1 && !st.taps.length) return;
+    // Finestra proposta da Fable: da 0,3 s prima a 0,8 s dopo il cambio (da tarare con Sandro).
+    const used = new Set(); let hit = 0;
+    c.changes.forEach((ch, k) => { const j = st.taps.findIndex((tp, n) => !used.has(n) && tp >= ch - 0.3 && tp <= ch + 0.8); if (j >= 0) { used.add(j); hit++; } mk[k + 1].className = j >= 0 ? 'ok' : 'ko'; });
+    mk[0].className = 'ok';
+    [...$('tp').children].forEach((el, n) => el.classList.add(used.has(n) ? 'ok' : 'ko'));
+    const extra = st.taps.length - used.size;
+    $('res').innerHTML = hit === 3 && !extra ? `<i>Tre cambi, tutti presi.</i> ${c.aware}` : `${hit} cambi su 3${extra ? `, ${extra} tocchi in più` : ''}. Riascolta: i segni si accendono a ogni cambio.`;
+    $('cap').textContent = c.cap; seen.add(cur);
+  }
+}
+
+// C2: riduzione ad accordi dopo l'ascolto
+async function playChords() {
+  const c = CARDS[cur]; let t = ctx.currentTime + 0.15; st.heard = (st.heard || 0) + 1; st.k = -2;
+  const end = playBuf(c.file, t); t = st.base;
+  // Il numero dell'accordo che suona, sempre in vista, così «il terzo» è quello giusto (Sandro, 9 dic.).
+  every((now) => { const k = c.starts.findLastIndex((s) => now >= t + s); if (k !== st.k) { st.k = k; if (st.heard >= 2) cursorAt(Math.max(0, k)); if (k >= 0 && now < end) $('res').innerHTML = `Accordo <i>${k + 1}</i> di 4`; } if (now >= end) { btn('again'); if (st.heard === 1) { $('res').innerHTML = 'Ecco la <i>partitura</i>, un accordo per colonna. Riascolta: il cursore segue la musica.'; $('wt').textContent = c.note; showScore($('sc'), c.xml); } else { $('res').textContent = c.aware; seen.add(cur); } } }, end);
+}
+
+// E4: leggi e canta (il canto lo giudica l'app col microfono; qui si simula)
+async function playRead() {
+  const c = CARDS[cur];
+  if (!st.step) {
+    st.step = 1; const t = cadence(c.key, ctx.currentTime + 0.15); let left = 4;
+    $('wt').textContent = '';
+    st.timers = st.timers || [];
+    st.timers.push(setTimeout(() => { const iv = setInterval(() => { $('wt').textContent = left > 0 ? `Sentile dentro… ${left}` : 'Ora canta.'; if (left-- < 0) { clearInterval(iv); st.playing = false; st.step = 0; btn('play'); singNow(c); } }, 1000); st.timers.push(iv); }, (t - ctx.currentTime) * 1000));
+    btn('stop'); return;
+  }
+  if (st.step >= 2) {
+    let t = ctx.currentTime + 0.15; const end = playBuf(c.file, t); t = st.base;
+    every((now) => { const k = c.on.findLastIndex((o) => now >= t + o); if (k !== st.k && k >= 0 && k < 5) { st.k = k; cursorAt(k); } if (now >= end) { btn('again'); $('res').innerHTML = `${c.after} ${c.aware}`; $('cap').textContent = c.cap; seen.add(cur); } }, end);
+  }
+}
+
+// Canto giudicato dal microfono (metodo McLeod, libreria pitchy come nell'app): una nota alla volta, ottava libera.
+const SYL = ['do', 'di', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti'];
+async function singNow(c) {
+  const fallback = (why) => { $('wt').textContent = why; $('alt').disabled = false; $('alt').textContent = '✓ Ho cantato'; $('alt').onclick = () => { $('alt').disabled = true; toIncisione(); }; };
+  let stream;
+  try {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) { return fallback('Il microfono qui non si apre (il visore lo blocca o il permesso è negato): canta e tocca ✓.'); }
+  const src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 2048; src.connect(an);
+  const buf = new Float32Array(an.fftSize), det = PitchDetector.forFloat32Array(an.fftSize);
+  const tiles = [...document.querySelectorAll('#sg b')]; tiles.forEach((b) => { b.className = ''; b.textContent = ''; });
+  const sung = []; let curM = null, run = 0, quiet = 0, t0 = performance.now(), lastNote = 0;
+  $('wt').textContent = 'Canta: ti ascolto.'; $('alt').disabled = false; $('alt').textContent = '■ Ho finito'; $('alt').onclick = () => end();
+  const tick = () => {
+    an.getFloatTimeDomainData(buf);
+    let rms = 0; for (const v of buf) rms += v * v; rms = Math.sqrt(rms / buf.length);
+    const [hz, clar] = det.findPitch(buf, ctx.sampleRate);
+    const m = clar > 0.9 && rms > 0.01 && hz > 70 && hz < 1200 ? 69 + 12 * Math.log2(hz / 440) : null;
+    if (m === null) { quiet++; run = 0; curM = null; }
+    else { quiet = 0; if (curM !== null && Math.abs(m - curM) < 0.6) run++; else { curM = m; run = 1; } }
+    // una nota vale quando resta ferma per circa 120 ms e non è la stessa di prima senza una pausa o un cambio
+    if (run === 9) { const r = Math.round(curM); if (!sung.length || r !== sung[sung.length - 1].r || performance.now() - lastNote > 600) { sung.push({ r, m: curM }); lastNote = performance.now(); } }
+    $('wt').textContent = sung.length ? `Ti sento: ${sung.map((x) => SYL[((x.r - 60 - c.key) % 12 + 12) % 12]).join(' ')}` : 'Canta: ti ascolto.';
+    if (sung.length >= c.want.length + 3 || (sung.length >= c.want.length && quiet > 40) || (sung.length && quiet > 90) || performance.now() - t0 > 12000) return end();
+    st.raf2 = requestAnimationFrame(tick);
+  };
+  st.raf2 = requestAnimationFrame(tick);
+  function end() {
+    cancelAnimationFrame(st.raf2); stream.getTracks().forEach((t) => t.stop()); src.disconnect();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    // Allineamento: i suoni voluti si cercano in ordine fra quelli cantati; un suono in più (un respiro, un'esitazione) non sposta gli altri.
+    const pcs = sung.map((x) => ((x.r - 60 - c.key) % 12 + 12) % 12); let ok = 0, j = 0;
+    c.want.forEach((w, k) => {
+      let f = -1; for (let q = j; q < pcs.length && q <= j + 2; q++) if (pcs[q] === w) { f = q; break; }
+      if (f >= 0) { ok++; j = f + 1; tiles[k].className = 'ok'; tiles[k].textContent = SYL[w]; }
+      else { const got = pcs[j]; tiles[k].className = 'ko'; tiles[k].textContent = got === undefined ? '–' : SYL[got]; if (got !== undefined) j++; }
+    });
+    $('res').innerHTML = ok === c.want.length ? '<i>Tutte giuste.</i>' : `${ok} su ${c.want.length}. Dove è rosso hai cantato un altro suono.`;
+    toIncisione();
+  }
+}
+function toIncisione() { $('alt').disabled = true; $('alt').textContent = 'TAP'; $('wt').textContent = 'Ora l’incisione.'; btn('play'); st.step = 2; }
+
+// E5: è quella scritta? l'app suona la melodia, uguale o con un suono cambiato
+async function playSame() {
+  const c = CARDS[cur];
+  if (st.answered) { let t = ctx.currentTime + 0.15; const end = playBuf(c.file, t); t = st.base; every((now) => { const k = c.on.findLastIndex((o) => now >= t + o); if (k !== st.k && k >= 0) { st.k = k; cursorAt(k); } if (now >= end) btn('again'); }, end); return; }
+  if (st.diff === undefined) { st.diff = Math.random() < 0.5 ? -1 : 2 + Math.floor(Math.random() * 10); st.alt = Math.random() < 0.5 ? 1 : -1; }
+  // Solo alterazioni dentro la tonalità (Maestro e Fable, 9 dic.): la nota diventa il grado vicino della scala, sopra o sotto.
+  const scale = [0, 2, 4, 5, 7, 9, 11].map((x) => (x + c.key) % 12), stepTo = (m, dir) => { let n = m + dir; while (!scale.includes(((n % 12) + 12) % 12)) n += dir; return n; };
+  let t = cadence(c.key, ctx.currentTime + 0.15) + 0.3;
+  const NOTE = 0.62; c.midi.forEach((m, k) => { piano(k === st.diff ? stepTo(m, st.alt) : m, t + k * NOTE, NOTE + 0.25, 0.17); });
+  st.timers = [setTimeout(() => { st.playing = false; $('alt').disabled = false; document.querySelectorAll('#nt button').forEach((b) => (b.disabled = false)); btn('again'); }, (t - ctx.currentTime + c.midi.length * NOTE) * 1000)];
+}
+// Partitura del confronto ridisegnata a spaziatura larga: OSMD stringe le note (20 px), qui ogni nota ha la sua colonna da 44 px e più.
+// Chiave e armatura si copiano dal disegno di OSMD; le teste delle note restano le sue, spostate in colonne uguali.
+function noteTaps(c) {
+  const sc = $('sc'), w = $('scw'); if (!w) return; $('nt')?.remove();
+  const svg = sc.querySelector('svg'); if (!svg) return;
+  const vb = svg.viewBox.baseVal, sk = vb && vb.width ? svg.clientWidth / vb.width : 1;
+  const rowTop = [...new Set([...svg.querySelectorAll('.staffline path')].map((p) => /^M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)$/.exec(p.getAttribute('d') || '')).filter((m) => m && m[2] === m[4] && m[3] - m[1] > 60).map((m) => +m[2]))].sort((x, y) => x - y);
+  const gap = (rowTop[4] - rowTop[0]) / 4, top0 = rowTop[0];
+  const heads = [...svg.querySelectorAll('.vf-stavenote')].map((g) => { const h = g.querySelector('.vf-notehead') || g; const bb = h.getBBox(); const rows = rowTop.filter((_, i) => i % 5 === 0); const r = rows.filter((y) => y <= bb.y + bb.height / 2 + gap * 3).pop() ?? rows[0]; return { node: h, x: bb.x, y: bb.y, dy: bb.y - r, w: bb.width }; });
+  const clef = svg.querySelector('.vf-clef'), key = svg.querySelector('.vf-keysignature'), kb = key.getBBox(), cb = clef.getBBox();
+  const W = (sc.clientWidth - 8) / sk, sh = cb.x - 6, left = kb.x + kb.width + 10 - sh, rowsN = 3, per = Math.ceil(heads.length / rowsN), split = [0, 5, 9, 13], step = (W - left - 14) / 5, rowH = gap * 4 + 48;
+  const ns = 'http://www.w3.org/2000/svg', out = document.createElementNS(ns, 'svg'); out.setAttribute('viewBox', `0 0 ${W} ${rowsN * rowH}`); out.setAttribute('width', W * sk); out.setAttribute('height', rowsN * rowH * sk); out.setAttribute('class', 'mel');
+  const pos = [];
+  for (let r = 0; r < rowsN; r++) {
+    const g = document.createElementNS(ns, 'g'), oy = 26 + r * rowH - top0; g.setAttribute('transform', `translate(0 ${oy})`);
+    for (let i = 0; i < 5; i++) { const l = document.createElementNS(ns, 'line'); Object.entries({ x1: 2, x2: W - 6, y1: top0 + i * gap, y2: top0 + i * gap, stroke: '#000', 'stroke-width': 1 }).forEach(([k, v]) => l.setAttribute(k, v)); g.append(l); }
+    const ck = document.createElementNS(ns, 'g'); ck.setAttribute('transform', `translate(${-sh} 0)`); ck.append(clef.cloneNode(true), key.cloneNode(true)); g.append(ck);
+    heads.slice(split[r], split[r + 1]).forEach((h, i) => { const k = split[r] + i, x = left + step * (i + 0.5); const n = h.node.cloneNode(true); n.setAttribute('transform', `translate(${x - h.w / 2 - h.x} ${top0 + h.dy - h.y})`); g.append(n); pos.push({ k, x, y: oy + top0 }); });
+    if (r === rowsN - 1) [[W - 12, 1.2], [W - 7, 4]].forEach(([x, sw]) => { const l = document.createElementNS(ns, 'line'); Object.entries({ x1: x, x2: x, y1: top0, y2: top0 + 4 * gap, stroke: '#000', 'stroke-width': sw }).forEach(([k, v]) => l.setAttribute(k, v)); g.append(l); });
+    out.append(g);
+  }
+  svg.style.display = 'none'; sc.querySelector('.mel')?.remove(); sc.append(out);
+  const o = w.getBoundingClientRect(), so = out.getBoundingClientRect();
+  const host = document.createElement('div'); host.className = 'ntaps'; host.id = 'nt';
+  pos.forEach(({ k, x, y }) => { const b = document.createElement('button'); b.dataset.k = k; b.disabled = !$('alt') || $('alt').disabled; b.setAttribute('aria-label', `Nota ${k + 1}`); Object.assign(b.style, { left: `${so.left - o.left + (x - step / 2 + 0.5) * sk}px`, width: `${(step - 1) * sk}px`, top: `${so.top - o.top + (y - 18) * sk}px`, height: `${(gap * 4 + 36) * sk}px` }); host.append(b); });
+  host.onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; const k = +b.dataset.k; st.pick = st.pick === k ? -1 : k; host.querySelectorAll('button').forEach((x) => x.classList.toggle('pick', +x.dataset.k === st.pick)); $('alt').textContent = st.pick < 0 ? '= Uguale' : '✓ Conferma'; };
+  w.append(host); st.mel = true;
+}
+function judgeSame(k) {
+  const c = CARDS[cur]; st.answered = true; $('alt').disabled = true;
+  const btns = [...document.querySelectorAll('#nt button')]; btns.forEach((b) => { b.disabled = true; b.classList.remove('pick'); });
+  const right = k === st.diff;
+  if (st.diff >= 0) btns[st.diff].classList.add('ok'); if (k >= 0 && !right) btns[k].classList.add('ko');
+  $('res').innerHTML = (right ? '<i>Giusto.</i> ' : st.diff < 0 ? 'Era <i>uguale</i>. ' : 'Era diversa la nota segnata in verde. ') + 'Ora l’incisione: tocca ▶.'; btn('play');
+  $('cap').textContent = c.cap; seen.add(cur);
+}
+
+$('play').addEventListener('click', async () => {
+  const c = CARDS[cur];
+  // ■ ferma davvero (Sandro, 9 dic.): suoni, cursore e conto alla rovescia; poi ▶ riparte da capo.
+  if (st.playing) {
+    stopAll(); (st.timers || []).forEach((x) => { clearTimeout(x); clearInterval(x); }); st.timers = []; st.playing = false;
+    if (c.kind === 'read' && st.step === 1) { st.step = 0; $('wt').textContent = ''; btn('play'); return; }
+    btn('again'); return;
+  }
+  ctxGet(); await ctx.resume();
+  if (!bufs[c.file]) { $('play').innerHTML = ring(30); try { await load(c.file); } catch (e) { btn('retry'); return; } }
+  stopAll(); st.playing = true; btn('stop');
+  ({ boxes: playBoxes, change: playChange, chords: playChords, read: playRead, same: playSame })[c.kind]();
+});
+addEventListener('keydown', (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey) return;
+  if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  else if (/^Digit[1-7]$/.test(e.code) && CARDS[cur].kind === 'boxes') keyIn(e.code.slice(5));
+  else if (e.code === 'Backspace' && CARDS[cur].kind === 'boxes') keyIn('0');
+  else if ((e.code === 'Enter' || /^Key[A-Z]$/.test(e.code)) && CARDS[cur].kind === 'change') tapChange();
+});
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.blur(); });
+$('next').addEventListener('click', () => { seen.add(cur); cur = (cur + 1) % CARDS.length; render(); });
+$('back').addEventListener('click', () => { if (cur > 0) { cur--; render(); } });
+$('prev').addEventListener('click', () => { if (cur > 0) { cur--; render(); } });
+$('dots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; render(); } });
+$('menu').addEventListener('click', () => ($('menuBox').hidden = !$('menuBox').hidden));
+$('theme').addEventListener('click', () => { $('menuBox').hidden = true; const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; });
+// Il riquadro fa anche da ▶ (Sandro, 9 dic.): un tocco dove non ci sono altri comandi avvia, come il pulsante grande (si ferma col pulsante, così un tocco sbagliato non interrompe).
+$('box').addEventListener('click', (e) => { if (st.playing || e.target.closest('button, .boxes b, .ntiles, .keys, .wave')) return; $('play').click(); });
+// Link specifico per ogni esercizio (regola del laboratorio): l'indirizzo con #E4 apre proprio quella scheda.
+{ const h = decodeURIComponent(location.hash.slice(1)), k = CARDS.findIndex((x) => x.id === h); if (k >= 0) cur = k; }
+window.addEventListener('hashchange', () => { const k = CARDS.findIndex((x) => x.id === location.hash.slice(1)); if (k >= 0 && k !== cur) { cur = k; render(); } });
+render();
+}
+</script>
+</body>
+</html>
