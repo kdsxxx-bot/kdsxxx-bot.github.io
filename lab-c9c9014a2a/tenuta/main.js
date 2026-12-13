@@ -3,9 +3,9 @@
 //   B1 · un solo file lungo (riserva: dice se il lettore regge quando non c'è da cambiare blocco)
 //   A  · motore dal vivo (Web Audio con sessione di riproduzione), come suona oggi l'app
 // Fuori dall'app: non usa il motore audio né il guardiano di src/. Vedi «proposta-iter», sezione 8.
-import { SR, planTest, renderBlock, wavFromFloat } from './score.js';
+import { SR, planTest, renderBlock, wavFromFloat } from './score.js?v=2';
 
-const VERSIONE = '13 dic. 2026, 20:50';
+const VERSIONE = '13 dic. 2026, 21:45';
 const CODA = 20; // secondi di silenzio vero in fondo a ogni blocco: il lettore non arriva mai alla fine da solo
 const CHIAVE = 'parnassum-tenuta-rapporto';
 const $ = (id) => document.getElementById(id);
