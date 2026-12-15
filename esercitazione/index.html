@@ -999,7 +999,7 @@ export {
   <h1>Esercitazione</h1>
   <p>Ascolta la nota e centrala con il dito sulla banda. Il cerchio è la tua nota: quando resta nella fascia, si accende.</p>
   <button class="primary go" id="go"><span class="bar" id="goBar"></span><span id="goTxt">Inizia</span></button>
-  <p class="ver">Prova del 15 dic. 2026 · versione 23</p>
+  <p class="ver">Prova del 15 dic. 2026 · versione 24</p>
 </div>
 
 <dialog id="menu" aria-label="Menu">
@@ -1150,7 +1150,8 @@ function vOff(v, rel = 0.25) {
 }
 
 let targetVoice = null, targetTimer = 0;
-function stopTarget(fade = 0.25) { if (!ctx) return; clearTimeout(targetTimer); targetVoice = null; vOff(voices.target, fade); }
+let targetOffAt = 0;
+function stopTarget(fade = 0.25) { if (!ctx) return; clearTimeout(targetTimer); if (targetVoice) targetOffAt = performance.now(); targetVoice = null; vOff(voices.target, fade); }
 function playTarget() {
   if (!ctx) return;
   clearTimeout(targetTimer);
@@ -1562,6 +1563,9 @@ async function voiceOn() {
       if (!mic || gen !== micGen) return;
       mic.an.getFloatTimeDomainData(mic.buf);
       const [hz, clar] = mic.det.findPitch(mic.buf, ctx.sampleRate), now = performance.now();
+      // Il microfono non deve sentire la nota da trovare (Sandro, 15 dic.: con la nota tenuta il cerchio si colorava):
+      // finché la nota suona, e per 0,7 s dopo che si è spenta (coda e riverbero), le letture non contano.
+      if (targetVoice || now - targetOffAt < 700) { S.filt = NaN; requestAnimationFrame(loop); return; }
       if (clar > 0.88 && hz > 65 && hz < 1400) { feed(fold(69 + 12 * Math.log2(hz / 440))); mic.last = now; }
       else if (now - mic.last > 160) { S.filt = NaN; }       // nessuna voce: il giudizio si ferma
       requestAnimationFrame(loop);
