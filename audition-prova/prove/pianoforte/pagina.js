@@ -31,13 +31,36 @@
     { id: 'scala', label: 'Scala veloce', ev: () => SCALE.map((m, i) => ({ t: i * 0.09, notes: [m], dur: i === SCALE.length - 1 ? 0.7 : 0.085 })), len: 3 },
     { id: 'pedale', label: 'Nota tenuta, pedale', ev: (kind) => (kind === 'oggi' ? [{ t: 0.05, notes: [48], dur: 4.45 }] : [{ pedal: true, t: 0 }, { t: 0.05, notes: [48], dur: 0.8 }, { pedal: false, t: 4.5 }]), len: 6.5 },
   ];
-  window.PIANOFORTE = { PIANOS, DEMOS, VEL };
+  // Decifrare i suoni insieme (Sandro, 15 dic., 21:06: «si distinguono meglio, ma sono difficili da decifrare. Non so se
+  // dipende dal suono, dall'esercizio o dal mio orecchio»; 21:28, decisione provvisoria: niente 7 note, si resta su 4 voci,
+  // 5 al massimo, e si risponde in ordine dal basso). Lo stesso accordo, una causa per volta.
+  const FOUR = [48, 55, 64, 71], FIVE = [48, 55, 64, 71, 74], SEVEN = [36, 43, 52, 59, 62, 66, 69];
+  const GAPS = [0.22, 0.11, 0.055, 0.025, 0];              // arpeggio dal basso che si stringe fino al blocco
+  const tighten = (ch) => GAPS.flatMap((g, k) => ch.map((m, i) => ({ t: k * 3.2 + i * g, one: m, n: ch.length, dur: 2.4 - i * g })));
+  const lead = (ch) => [{ t: 0, one: ch[ch.length - 1], n: ch.length, dur: 2.43 }, ...ch.slice(0, -1).map((m) => ({ t: 0.03, one: m, n: ch.length, dur: 2.4 }))];
+  const DEMOS2 = [
+    { id: 'd-4', label: '4 note, blocco', ev: () => [{ t: 0, notes: FOUR, dur: 2.4 }], len: 4 },
+    { id: 'd-5', label: '5 note, blocco', ev: () => [{ t: 0, notes: FIVE, dur: 2.4 }], len: 4 },
+    { id: 'd-stringe4', label: 'Arpeggio che si stringe · 4', ev: () => tighten(FOUR), len: 17 },
+    { id: 'd-stringe5', label: 'Arpeggio che si stringe · 5', ev: () => tighten(FIVE), len: 17 },
+    { id: 'd-acuta4', label: 'Acuta 30 ms prima · 4', ev: () => lead(FOUR), len: 4 },
+    { id: 'd-acuta5', label: 'Acuta 30 ms prima · 5', ev: () => lead(FIVE), len: 4 },
+    { id: 'd-una', label: 'Dal basso una per volta, poi blocco · 4', ev: () => [...FOUR.map((m, i) => ({ t: i * 0.7, one: m, n: 4, dur: 0.62 })), { t: 3.4, notes: FOUR, dur: 2.4 }], len: 7.5 },
+    { id: 'd-45', label: '4 note, poi 5', ev: () => [{ t: 0, notes: FOUR, dur: 2.4 }, { t: 3.2, notes: FIVE, dur: 2.4 }], len: 7.5 },
+    { id: 'd-47', label: '4 note, poi 7 (solo per il suono)', ev: () => [{ t: 0, notes: FOUR, dur: 2.4 }, { t: 3.2, notes: SEVEN, dur: 2.4 }], len: 7.5 },
+  ];
+  let CHORALE = null;
+  fetch(HERE + 'corale/nun-komm.json').then((r) => r.json()).then((c) => { CHORALE = c; }).catch(() => {});
+  const DEMOS3 = [{ id: 'corale', label: 'Corale di Bach', own: true, ev: () => (CHORALE ? CHORALE.note.map((x) => ({ t: x.t, one: x.m, vel: x.v, n: x.n, dur: x.d })) : []), len: 36 }];
+  const ALL = [...DEMOS, ...DEMOS2, ...DEMOS3];
+  window.PIANOFORTE = { PIANOS, DEMOS, DEMOS2, VEL };
 
   /** Programma un esempio su un pianoforte (vero o di misura) a partire da t0. */
   function schedule(piano, kind, demo, dyn, t0) {
     const vel = VEL[kind][dyn];
     for (const e of demo.ev(kind)) {
       if ('pedal' in e) piano.pedal(e.pedal, t0 + e.t);
+      else if ('one' in e) piano.one(e.one, e.vel == null ? (kind === 'oggi' ? 0.65 * vel / 0.7 : vel) : e.vel, t0 + e.t, e.dur, e.n || 1);
       else piano.chord(e.notes, vel, t0 + e.t, e.dur);
     }
   }
@@ -231,7 +254,7 @@
     document.querySelectorAll('[data-demo]').forEach((b) => b.classList.toggle('on', b.dataset.demo === demoId));
     if (!slot || !slot.ready) return;
     stopAll();
-    const P = PIANOS[id], e = slot.engine, demo = DEMOS.find((d) => d.id === demoId);
+    const P = PIANOS[id], e = slot.engine, demo = ALL.find((d) => d.id === demoId);
     meter.pre = meter.post = 0; meter.red = 0; meter.on = true;
     if (P.kind === 'oggi') { if (window.__toneCtx.state !== 'running') window.__toneCtx.resume(); schedule(e, 'oggi', demo, state.dyn, e.now() + 0.12); }
     else { context(); Object.assign(e.o, { crossfade: state.xfade, width: state.width, chordVel: state.chords ? 0.12 : 0, chordGain: state.chords ? 0.25 : 0 }); e.setRoom(state.room); schedule(e, 'nuovo', demo, state.dyn, ctx.currentTime + 0.12); }
@@ -307,6 +330,15 @@
     b.addEventListener('click', () => { if (!state.piano) return choose('A').then(() => play(d.id)); play(d.id); });
     demos.append(b);
   }
+  for (const [host, list] of [['#demos2', DEMOS2], ['#demos3', DEMOS3]]) {
+    for (const d of list) {
+      const b = document.createElement('button');
+      b.textContent = '▶ ' + d.label; b.dataset.demo = d.id;
+      b.addEventListener('click', () => { if (!state.piano) return choose(host === '#demos3' ? 'C' : 'A').then(() => play(d.id)); play(d.id); });
+      $(host).append(b);
+    }
+  }
+  document.querySelectorAll('.stop').forEach((b) => b.addEventListener('click', () => $('#stop').click()));
   $('#stop').addEventListener('click', () => { stopAll(); state.last = null; document.querySelectorAll('[data-demo]').forEach((b) => b.classList.remove('on')); });
 
   // Tastiera: due ottave, più dita insieme. La forza è quella scelta sopra.

@@ -1,0 +1,79 @@
+{
+ "brano": "Bach, corale «Nun komm, der Heiden Heiland»",
+ "tempo_per_battito": [
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  59.4,
+  56.3,
+  45.7,
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  59.4,
+  56.3,
+  45.7,
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  63.0,
+  59.4,
+  56.3,
+  45.7,
+  63.0,
+  63.0,
+  61.2,
+  58.9,
+  56.3,
+  52.5,
+  43.4,
+  33.2
+ ],
+ "controlli": [
+  {
+   "controllo": "note della partitura",
+   "esito": "a posto",
+   "misura": "147 note, 4 voci"
+  },
+  {
+   "controllo": "passo fermo fuori dalle corone",
+   "esito": "a posto",
+   "misura": "17 battiti su 32 a 63"
+  },
+  {
+   "controllo": "ogni corona dura più del suo valore, l’ultima più di tutte",
+   "esito": "a posto",
+   "misura": "2.38 s · 2.38 s · 2.38 s · 3.19 s (valore scritto 1.90 s)"
+  },
+  {
+   "controllo": "respiro dopo le prime tre corone",
+   "esito": "a posto",
+   "misura": "330 ms · 330 ms · 330 ms"
+  },
+  {
+   "controllo": "il soprano sta sopra le altre voci",
+   "esito": "a posto",
+   "misura": "scarto minimo 5, medio 6.0 (unità MIDI)"
+  },
+  {
+   "controllo": "il basso sta sopra le voci interne",
+   "esito": "a posto",
+   "misura": "basso 49, interne 43"
+  },
+  {
+   "controllo": "contrasti piccoli",
+   "esito": "a posto",
+   "misura": "soprano da 46 a 62"
+  },
+  {
+   "controllo": "legato senza impasto: nessuna voce si sovrappone a sé stessa oltre 60 ms",
+   "esito": "a posto",
+   "misura": "0 casi"
+  }
+ ]
+}

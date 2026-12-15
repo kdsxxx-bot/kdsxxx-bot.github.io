@@ -13,7 +13,8 @@ button.on{background:#2b2520;color:#fffaf2;border-color:#2b2520}
 .piano{position:relative;overflow:hidden;min-height:56px;text-align:left;display:flex;gap:10px;align-items:center}
 .piano b{font-size:20px}.piano small{font-size:14px;line-height:1.15}
 .piano.loading{background:linear-gradient(90deg,#e7b66a var(--f,0%),#fffaf2 var(--f,0%));color:#2b2520;border-color:#b9ab98}
-#demos{display:grid;grid-template-columns:1fr 1fr;gap:8px}#demos button{text-align:left}
+#demos,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#demos button,.grid2 button{text-align:left}
+#curve svg{width:100%;height:auto;display:block;margin:10px 0 2px}#curve text{font-family:Georgia,serif;font-size:11px;fill:#6b6157}#curve h3{font-size:15px;margin:12px 0 0;font-weight:normal}
 #card{background:#fffaf2;border:1px solid #d8ccba;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}td,th{padding:3px 4px;border-bottom:1px solid #e6dccb;text-align:left}th{font-weight:normal;color:#6b6157}
 .bad{color:#a3271b}.live{min-height:2.6em;font-size:14px}
@@ -54,18 +55,30 @@ audio{width:100%;margin:4px 0}
 <p class="muted">«Accordi alleggeriti»: più note insieme, ogni nota un poco più leggera e più piano, come fa la mano. «Stereo costruito»: gravi a sinistra, acuti a destra, come li sente chi suona.</p>
 </details>
 
-<h2>5 · Un brano preparato: interpretazione scritta nota per nota</h2>
-<p class="muted">Chopin, Preludio op. 28 n. 7. Per i brani preparati prima (non per questo pianoforte in tempo reale). Qui è reso con il Salamander intero: il suono definitivo lo fa Pianoteq sul tuo server, dallo stesso MIDI.</p>
-<div class="row"><button data-clip="pianoforte/pianoteq/chopin-28-7-interpretato.mp3">▶ Interpretato</button><button data-clip="pianoforte/pianoteq/chopin-28-7-meccanico.mp3">▶ Meccanico (stesse note)</button><button id="clipstop">■</button></div>
-<p class="muted">Controlli superati: 12 su 12 (note della partitura, culmine alla battuta 12, canto sopra le altre voci, respiro a ogni gesto, pedali). <a href="pianoforte/pianoteq/chopin-28-7-interpretato.mid" download>MIDI per Pianoteq</a> · <a href="pianoforte/pianoteq/chopin-28-7-misure.json">misure</a></p>
+<h2>5 · Decifrare i suoni insieme: 4 voci, 5 al massimo</h2>
+<p class="muted">Lo stesso accordo, una causa per volta. Si risponde in ordine dal basso. Scegli la forza sopra; cambia pianoforte per risentire.</p>
+<div id="demos2" class="grid2"></div>
+<div class="row" style="margin-top:8px"><button class="stop">■ Ferma</button></div>
+<p class="muted"><b>Suono:</b> il blocco di 4 e di 5 su A, C e D (D è lo stereo vero); «4 note, poi 7» serve solo a capire se la difficoltà sta nel suono. <b>Esercizio:</b> «Arpeggio che si stringe» (cinque volte, sempre più stretto, l’ultima è il blocco) e «Acuta 30 ms prima». <b>Orecchio:</b> «Dal basso una per volta, poi blocco»: se dopo averle sentite una per una nel blocco le ritrovi, il suono basta e il resto è allenamento.</p>
 
+<h2>6 · Corale di Bach sul pianoforte dell’app</h2>
+<p class="muted">«Nun komm, der Heiden Heiland», interpretazione scritta nota per nota: soprano in fuori, corone, respiri. Suona in tempo reale sul pianoforte scelto (prova C, poi D e A).</p>
+<div id="demos3" class="grid2"></div>
+<div class="row" style="margin-top:8px"><button class="stop">■ Ferma</button></div>
+<p class="muted">8 controlli superati. <a href="pianoforte/corale/nun-komm.mid" download>MIDI per Pianoteq</a> · <a href="pianoforte/corale/nun-komm-misure.json">misure</a></p>
+
+<h2>7 · Chopin, Preludio op. 28 n. 7: calibrato su un’incisione vera</h2>
+<p class="muted">Ho misurato l’incisione Musopen (libera, CC0) e rifatto la lettura dentro quei limiti, con meno rubato e meno contrasti del pianista. Resa qui con il Salamander intero; il suono definitivo lo fa Pianoteq dallo stesso MIDI.</p>
+<div class="row"><button data-clip="pianoforte/pianoteq/chopin-28-7-calibrato.mp3">▶ Calibrato</button><button data-clip="pianoforte/pianoteq/chopin-28-7-interpretato.mp3">▶ Quello di prima</button><button data-clip="pianoforte/pianoteq/chopin-28-7-incisione.mp3">▶ Incisione vera</button><button data-clip="pianoforte/pianoteq/chopin-28-7-meccanico.mp3">▶ Meccanico</button><button id="clipstop">■</button></div>
+<div id="curve"></div>
+<p class="muted">Limiti: un solo pianista; da un’incisione non si misurano la sfasatura fra le note di un accordo né il pedale; 7 attacchi su 48 letti a mano, 3 non misurabili. <a href="pianoforte/pianoteq/chopin-28-7-calibrato.mid" download>MIDI calibrato per Pianoteq</a> · <a href="pianoforte/pianoteq/chopin-28-7-calibrato-misure.json">misure</a></p>
 
 <h2>Che cosa ti chiedo</h2>
-<p>1. Il 7 note in <i>mf</i> e in <i>f</i>: in A si impasta? In C e D le note si distinguono?<br>
-2. La cadenza in <i>pp</i>: in C è un vero pianissimo o un mezzoforte abbassato?<br>
-3. C o D: lo stereo vero vale il doppio del peso?<br>
-4. Sala: spenta, leggera o media?<br>
-5. Tastiera: il tasto risponde subito? Lo smorzatore è naturale?</p>
+<p>1. Punto 5: con 4 note, che cosa ti aiuta di più? Lo stereo di D, l’arpeggio che si stringe, l’acuta in anticipo? E con 5 regge ancora?<br>
+2. Punto 6: il corale sul pianoforte C regge, o serve Pianoteq (o un altro strumento)?<br>
+3. Punto 7: il «Calibrato» è più giusto di quello di prima? Il passo (84) va bene, o più lento?<br>
+4. C o D: lo stereo vero vale il doppio del peso?<br>
+5. Sala: spenta, leggera o media?</p>
 <p class="muted">Campioni: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0, tagliati, accordati e compressi. Documento: docs/tecnica/pianoforte-app.md.</p>
 <script src="pianoforte/tone.js"></script>
 <script src="pianoforte/motore.js"></script>
@@ -82,5 +95,26 @@ audio{width:100%;margin:4px 0}
   });
   document.getElementById('clipstop').addEventListener('click', stop);
 })();
+// Curve: l'incisione vera (grigio) accanto alla lettura calibrata (scuro).
+fetch('pianoforte/pianoteq/chopin-28-7-calibrato-misure.json').then((r) => r.json()).then((m) => {
+  const W = 640, H = 150, L = 34, R = 8, T = 10, B = 22;
+  const chart = (title, human, mine, x0, x1, y0, y1, unit, xl) => {
+    const X = (x) => L + ((x - x0) / (x1 - x0)) * (W - L - R), Y = (y) => T + (1 - (Math.min(y1, Math.max(y0, y)) - y0) / (y1 - y0)) * (H - T - B);
+    const path = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    let g = '';
+    for (const y of [y0, (y0 + y1) / 2, y1]) g += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#e0d5c3"/><text x="${L - 4}" y="${Y(y) + 4}" text-anchor="end">${Math.round(y)}</text>`;
+    for (const [x, t] of xl) g += `<text x="${X(x)}" y="${H - 6}" text-anchor="middle">${t}</text>`;
+    return `<h3>${title} <span class="muted">· <span style="color:#9a8f82">▬ pianista</span> · <b>▬ calibrato</b> · ${unit}</span></h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${g}<path d="${path(human)}" fill="none" stroke="#9a8f82" stroke-width="2"/><path d="${path(mine)}" fill="none" stroke="#2b2520" stroke-width="2"/></svg>`;
+  };
+  const hum = [];
+  for (const s of m.incisione.tempo_fra_attacchi) { hum.push([s.da, s.bpm], [s.a, s.bpm]); }
+  const mine = [];
+  m.tempo_per_battito.forEach((b, i) => mine.push([i + 1, b], [i + 2, b]));
+  const gest = Array.from({ length: 8 }, (_, g) => [6 * g + 4, 'gesto ' + (g + 1)]);
+  let h = chart('Tempo, battito per battito', hum, mine, 1, 49, 40, 140, 'semiminime al minuto', gest);
+  if (m.livello_per_gesto_db) h += chart('Livello di ogni gesto', m.incisione.livello_per_gesto_db.map((v, i) => [i + 1, v]), m.livello_per_gesto_db.map((v, i) => [i + 1, v]), 0.5, 8.5, -8, 8, 'dB rispetto alla media', gest.map(([x, t], i) => [i + 1, t]));
+  h += '<p class="muted">Forma del gesto (durata del battito rispetto alla mediana; pianista → qui): ' + Object.keys(m.forma_del_gesto).map((k) => `${k} ${String(m.incisione.forma_del_gesto[k]).replace('.', ',')} → ${String(m.forma_del_gesto[k]).replace('.', ',')}`).join(' · ') + '.</p>';
+  document.getElementById('curve').innerHTML = h;
+}).catch(() => {});
 </script>
 </body></html>

@@ -272,6 +272,9 @@
 
     note(midi, vel, when, dur) { this.chord([midi], vel, when, dur); }
 
+    /** Una nota di un'esecuzione scritta nota per nota: forza e durata sue; `n` = quante note partono con lei. */
+    one(midi, vel, when, dur, n) { this.noteOn(midi, vel, when, n); this.scheduleOff(midi, when + dur); }
+
     /** Rilascio programmato: l'inviluppo si scrive subito (serve alle misure e alle note lanciate in anticipo). */
     scheduleOff(midi, t) {
       const list = this.voices.get(midi);

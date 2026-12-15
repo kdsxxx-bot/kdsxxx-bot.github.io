@@ -63,6 +63,8 @@
       if (dur == null) this.sampler.triggerAttack(names, when, vel);
       else this.sampler.triggerAttackRelease(names, dur, when, vel);
     }
+    /** Una nota di un'esecuzione scritta: la forza del motore nuovo (0,65 = mf) portata sulla scala di oggi (0,7 = mf). */
+    one(midi, vel, when, dur) { this.sampler.triggerAttackRelease(toneName(midi), dur, when, Math.min(1, (vel / 0.65) * 0.7)); }
     noteOn(midi, vel) { this.sampler.triggerAttack(toneName(midi), global.Tone.now(), vel); }
     noteOff(midi) { this.sampler.triggerRelease(toneName(midi), global.Tone.now()); }
     pedal() { /* il pianoforte di oggi non ha pedale */ }

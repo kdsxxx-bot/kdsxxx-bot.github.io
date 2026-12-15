@@ -1,0 +1,905 @@
+{
+ "brano": "Chopin, Preludio op. 28 n. 7",
+ "fonte": "Mutopia, edizione Peters, pubblico dominio",
+ "secondi": 38.9,
+ "tempo_per_battito": [
+  73.0,
+  84.0,
+  90.3,
+  84.8,
+  84.0,
+  84.0,
+  77.8,
+  84.0,
+  90.3,
+  84.8,
+  84.0,
+  84.0,
+  77.8,
+  84.0,
+  90.3,
+  84.8,
+  84.0,
+  84.0,
+  73.0,
+  66.1,
+  82.4,
+  64.6,
+  70.0,
+  67.2,
+  77.8,
+  84.0,
+  90.3,
+  84.8,
+  84.0,
+  84.0,
+  76.4,
+  67.2,
+  84.8,
+  93.3,
+  52.5,
+  52.5,
+  82.4,
+  87.5,
+  88.4,
+  75.0,
+  75.0,
+  75.0,
+  75.0,
+  56.0,
+  70.0,
+  60.0,
+  52.5,
+  46.7
+ ],
+ "forza_del_canto": [
+  {
+   "battito": 1.0,
+   "gesto": 1,
+   "forza": 44
+  },
+  {
+   "battito": 2.0,
+   "gesto": 1,
+   "forza": 50
+  },
+  {
+   "battito": 2.75,
+   "gesto": 1,
+   "forza": 40
+  },
+  {
+   "battito": 3.0,
+   "gesto": 1,
+   "forza": 46
+  },
+  {
+   "battito": 4.0,
+   "gesto": 1,
+   "forza": 41
+  },
+  {
+   "battito": 5.0,
+   "gesto": 1,
+   "forza": 37
+  },
+  {
+   "battito": 7.0,
+   "gesto": 2,
+   "forza": 48
+  },
+  {
+   "battito": 8.0,
+   "gesto": 2,
+   "forza": 54
+  },
+  {
+   "battito": 8.75,
+   "gesto": 2,
+   "forza": 44
+  },
+  {
+   "battito": 9.0,
+   "gesto": 2,
+   "forza": 50
+  },
+  {
+   "battito": 10.0,
+   "gesto": 2,
+   "forza": 45
+  },
+  {
+   "battito": 11.0,
+   "gesto": 2,
+   "forza": 41
+  },
+  {
+   "battito": 13.0,
+   "gesto": 3,
+   "forza": 44
+  },
+  {
+   "battito": 14.0,
+   "gesto": 3,
+   "forza": 50
+  },
+  {
+   "battito": 14.75,
+   "gesto": 3,
+   "forza": 40
+  },
+  {
+   "battito": 15.0,
+   "gesto": 3,
+   "forza": 46
+  },
+  {
+   "battito": 16.0,
+   "gesto": 3,
+   "forza": 41
+  },
+  {
+   "battito": 17.0,
+   "gesto": 3,
+   "forza": 37
+  },
+  {
+   "battito": 19.0,
+   "gesto": 4,
+   "forza": 41
+  },
+  {
+   "battito": 20.0,
+   "gesto": 4,
+   "forza": 47
+  },
+  {
+   "battito": 20.75,
+   "gesto": 4,
+   "forza": 37
+  },
+  {
+   "battito": 21.0,
+   "gesto": 4,
+   "forza": 43
+  },
+  {
+   "battito": 22.0,
+   "gesto": 4,
+   "forza": 38
+  },
+  {
+   "battito": 23.0,
+   "gesto": 4,
+   "forza": 34
+  },
+  {
+   "battito": 25.0,
+   "gesto": 5,
+   "forza": 45
+  },
+  {
+   "battito": 26.0,
+   "gesto": 5,
+   "forza": 51
+  },
+  {
+   "battito": 26.75,
+   "gesto": 5,
+   "forza": 41
+  },
+  {
+   "battito": 27.0,
+   "gesto": 5,
+   "forza": 47
+  },
+  {
+   "battito": 28.0,
+   "gesto": 5,
+   "forza": 42
+  },
+  {
+   "battito": 29.0,
+   "gesto": 5,
+   "forza": 38
+  },
+  {
+   "battito": 31.0,
+   "gesto": 6,
+   "forza": 56
+  },
+  {
+   "battito": 32.0,
+   "gesto": 6,
+   "forza": 62
+  },
+  {
+   "battito": 32.75,
+   "gesto": 6,
+   "forza": 59
+  },
+  {
+   "battito": 33.0,
+   "gesto": 6,
+   "forza": 68
+  },
+  {
+   "battito": 34.0,
+   "gesto": 6,
+   "forza": 74
+  },
+  {
+   "battito": 35.0,
+   "gesto": 6,
+   "forza": 84
+  },
+  {
+   "battito": 37.0,
+   "gesto": 7,
+   "forza": 47
+  },
+  {
+   "battito": 38.0,
+   "gesto": 7,
+   "forza": 53
+  },
+  {
+   "battito": 38.75,
+   "gesto": 7,
+   "forza": 43
+  },
+  {
+   "battito": 39.0,
+   "gesto": 7,
+   "forza": 49
+  },
+  {
+   "battito": 40.0,
+   "gesto": 7,
+   "forza": 44
+  },
+  {
+   "battito": 41.0,
+   "gesto": 7,
+   "forza": 40
+  },
+  {
+   "battito": 43.0,
+   "gesto": 8,
+   "forza": 37
+  },
+  {
+   "battito": 44.0,
+   "gesto": 8,
+   "forza": 43
+  },
+  {
+   "battito": 44.75,
+   "gesto": 8,
+   "forza": 33
+  },
+  {
+   "battito": 45.0,
+   "gesto": 8,
+   "forza": 39
+  },
+  {
+   "battito": 46.0,
+   "gesto": 8,
+   "forza": 34
+  },
+  {
+   "battito": 47.0,
+   "gesto": 8,
+   "forza": 30
+  }
+ ],
+ "controlli": [
+  {
+   "controllo": "note della partitura",
+   "esito": "a posto",
+   "misura": "167 note"
+  },
+  {
+   "controllo": "attacchi nello stesso ordine della partitura",
+   "esito": "a posto",
+   "misura": "ogni gruppo di note comincia dopo il precedente"
+  },
+  {
+   "controllo": "tempo: il battito più lento è l’ultimo",
+   "esito": "a posto",
+   "misura": "minimo 47 al battito 48; massimo 93"
+  },
+  {
+   "controllo": "dinamica: il culmine è l’accordo della battuta 12",
+   "esito": "a posto",
+   "misura": "forza 84 al battito 34"
+  },
+  {
+   "controllo": "dinamica: l’accordo lungo è più piano della figura puntata (tranne il culmine)",
+   "esito": "a posto",
+   "misura": "sette gesti su sette"
+  },
+  {
+   "controllo": "dinamica: il secondo accordo dell’eco è più leggero del primo",
+   "esito": "a posto",
+   "misura": "sette gesti su sette"
+  },
+  {
+   "controllo": "voci: il canto sta sopra tutte le altre note",
+   "esito": "a posto",
+   "misura": "scarto minimo 6, medio 10.1 (unità MIDI)"
+  },
+  {
+   "controllo": "ultimo gesto il più piano",
+   "esito": "a posto",
+   "misura": "media 36"
+  },
+  {
+   "controllo": "attacchi: il canto anticipa di 8–20 ms",
+   "esito": "a posto",
+   "misura": "da 12 a 12 ms"
+  },
+  {
+   "controllo": "pedale: giù dopo il basso, su prima del levare seguente",
+   "esito": "a posto",
+   "misura": "otto cambi su otto"
+  },
+  {
+   "controllo": "sul suono: il livello dei gesti segue la forza scritta",
+   "esito": "a posto",
+   "misura": "correlazione 0.93; gesto più forte il 6, più piano l’8"
+  },
+  {
+   "controllo": "calibrazione: la forma del gesto sta dentro quella del pianista",
+   "esito": "a posto",
+   "misura": "durata del battito rispetto alla mediana · levare: pianista 1.13, qui 1.08 · figura puntata: pianista 1.00, qui 1.00 · eco 1: pianista 0.82, qui 0.93 · eco 2: pianista 0.97, qui 0.99 · accordo lungo: pianista 1.01, qui 1.00"
+  },
+  {
+   "controllo": "calibrazione: dove il pianista allarga (gesti 4, 6, 8) qui si allarga meno",
+   "esito": "a posto",
+   "misura": "battito 19: pianista 1.26, qui 1.15 · battito 20: pianista 1.46, qui 1.27 · battito 22: pianista 1.53, qui 1.25 · battito 31: pianista 1.16, qui 1.10 · battito 32: pianista 1.44, qui 1.25 · battito 35: pianista 2.12, qui 1.60 · battito 43: pianista 1.20, qui 1.12 · battito 44: pianista 2.23, qui 1.50"
+  },
+  {
+   "controllo": "calibrazione: meno rubato del pianista",
+   "esito": "a posto",
+   "misura": "scarto del tempo (deviazione dei logaritmi): pianista 0.254, qui 0.164 (64 %)"
+  },
+  {
+   "controllo": "calibrazione: meno contrasto fra i gesti del pianista",
+   "esito": "a posto",
+   "misura": "dal gesto più piano al più forte: pianista 11.9 dB, qui 7.2 dB (61 %)"
+  }
+ ],
+ "livello_per_gesto_rispetto_al_meccanico_db": [
+  -3.5,
+  -1.8,
+  -3.3,
+  -4.5,
+  -3.6,
+  0.8,
+  -3.7,
+  -6.4
+ ],
+ "forza_media_per_gesto": [
+  32.6,
+  37.9,
+  33.9,
+  29.8,
+  34.1,
+  63.4,
+  35.9,
+  26.7
+ ],
+ "incisione": {
+  "fonte": "Musopen, The Complete Chopin Collection, archive.org «musopen-chopin», CC0 (il file «Prelude Op. 28 no. 7» contiene anche il n. 8: misurati i primi secondi)",
+  "tempo_mediano": 103.6,
+  "attacchi": [
+   {
+    "battito": 1.0,
+    "secondi": 0.5,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 2.0,
+    "secondi": 1.32,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 2.75,
+    "secondi": 1.79,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 3.0,
+    "secondi": 1.9,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 4.0,
+    "secondi": 2.35,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 5.0,
+    "secondi": 2.9,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 7.0,
+    "secondi": 3.99,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 8.0,
+    "secondi": 4.54,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 8.75,
+    "secondi": 4.88,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 9.0,
+    "secondi": 5.04,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 10.0,
+    "secondi": 5.48,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 11.0,
+    "secondi": 6.05,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 13.0,
+    "secondi": 7.21,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 14.0,
+    "secondi": 7.85,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 14.75,
+    "secondi": 8.28,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 15.0,
+    "secondi": 8.43,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 16.0,
+    "secondi": 8.89,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 17.0,
+    "secondi": 9.45,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 19.0,
+    "secondi": 10.62,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 20.0,
+    "secondi": 11.35,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 20.75,
+    "secondi": 12.0,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 21.0,
+    "secondi": 12.2,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 22.0,
+    "secondi": 12.81,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 23.0,
+    "secondi": 13.6,
+    "stimato": true,
+    "a_mano": false
+   },
+   {
+    "battito": 25.0,
+    "secondi": 15.46,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 26.0,
+    "secondi": 15.92,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 26.75,
+    "secondi": 16.35,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 27.0,
+    "secondi": 16.5,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 28.0,
+    "secondi": 16.97,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 29.0,
+    "secondi": 17.5,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 31.0,
+    "secondi": 18.59,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 32.0,
+    "secondi": 19.26,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 32.75,
+    "secondi": 19.86,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 33.0,
+    "secondi": 20.1,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 34.0,
+    "secondi": 20.67,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 35.0,
+    "secondi": 21.11,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 37.0,
+    "secondi": 23.57,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 38.0,
+    "secondi": 24.16,
+    "stimato": false,
+    "a_mano": true
+   },
+   {
+    "battito": 38.75,
+    "secondi": 24.53,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 39.0,
+    "secondi": 24.68,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 40.0,
+    "secondi": 25.21,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 41.0,
+    "secondi": 25.93,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 43.0,
+    "secondi": 27.38,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 44.0,
+    "secondi": 28.07,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 44.75,
+    "secondi": 28.82,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 45.0,
+    "secondi": 29.36,
+    "stimato": false,
+    "a_mano": false
+   },
+   {
+    "battito": 46.0,
+    "secondi": 30.87,
+    "stimato": true,
+    "a_mano": false
+   },
+   {
+    "battito": 47.0,
+    "secondi": 30.87,
+    "stimato": true,
+    "a_mano": false
+   }
+  ],
+  "tempo_fra_attacchi": [
+   {
+    "da": 1.0,
+    "a": 2.0,
+    "bpm": 72.8
+   },
+   {
+    "da": 2.0,
+    "a": 3.0,
+    "bpm": 103.4
+   },
+   {
+    "da": 3.0,
+    "a": 4.0,
+    "bpm": 136.0
+   },
+   {
+    "da": 4.0,
+    "a": 5.0,
+    "bpm": 107.7
+   },
+   {
+    "da": 5.0,
+    "a": 7.0,
+    "bpm": 110.0
+   },
+   {
+    "da": 7.0,
+    "a": 8.0,
+    "bpm": 110.0
+   },
+   {
+    "da": 8.0,
+    "a": 9.0,
+    "bpm": 120.2
+   },
+   {
+    "da": 9.0,
+    "a": 10.0,
+    "bpm": 136.0
+   },
+   {
+    "da": 10.0,
+    "a": 11.0,
+    "bpm": 105.5
+   },
+   {
+    "da": 11.0,
+    "a": 13.0,
+    "bpm": 103.4
+   },
+   {
+    "da": 13.0,
+    "a": 14.0,
+    "bpm": 94.0
+   },
+   {
+    "da": 14.0,
+    "a": 15.0,
+    "bpm": 103.4
+   },
+   {
+    "da": 15.0,
+    "a": 16.0,
+    "bpm": 130.1
+   },
+   {
+    "da": 16.0,
+    "a": 17.0,
+    "bpm": 107.1
+   },
+   {
+    "da": 17.0,
+    "a": 19.0,
+    "bpm": 102.3
+   },
+   {
+    "da": 19.0,
+    "a": 20.0,
+    "bpm": 82.0
+   },
+   {
+    "da": 20.0,
+    "a": 21.0,
+    "bpm": 70.8
+   },
+   {
+    "da": 21.0,
+    "a": 22.0,
+    "bpm": 99.4
+   },
+   {
+    "da": 22.0,
+    "a": 25.0,
+    "bpm": 67.8
+   },
+   {
+    "da": 25.0,
+    "a": 26.0,
+    "bpm": 130.4
+   },
+   {
+    "da": 26.0,
+    "a": 27.0,
+    "bpm": 103.8
+   },
+   {
+    "da": 27.0,
+    "a": 28.0,
+    "bpm": 127.1
+   },
+   {
+    "da": 28.0,
+    "a": 29.0,
+    "bpm": 113.2
+   },
+   {
+    "da": 29.0,
+    "a": 31.0,
+    "bpm": 110.3
+   },
+   {
+    "da": 31.0,
+    "a": 32.0,
+    "bpm": 89.1
+   },
+   {
+    "da": 32.0,
+    "a": 33.0,
+    "bpm": 71.8
+   },
+   {
+    "da": 33.0,
+    "a": 34.0,
+    "bpm": 105.5
+   },
+   {
+    "da": 34.0,
+    "a": 35.0,
+    "bpm": 136.0
+   },
+   {
+    "da": 35.0,
+    "a": 37.0,
+    "bpm": 48.8
+   },
+   {
+    "da": 37.0,
+    "a": 38.0,
+    "bpm": 101.4
+   },
+   {
+    "da": 38.0,
+    "a": 39.0,
+    "bpm": 114.8
+   },
+   {
+    "da": 39.0,
+    "a": 40.0,
+    "bpm": 114.8
+   },
+   {
+    "da": 40.0,
+    "a": 41.0,
+    "bpm": 83.4
+   },
+   {
+    "da": 41.0,
+    "a": 43.0,
+    "bpm": 82.7
+   },
+   {
+    "da": 43.0,
+    "a": 44.0,
+    "bpm": 86.1
+   },
+   {
+    "da": 44.0,
+    "a": 45.0,
+    "bpm": 46.6
+   }
+  ],
+  "forma_del_gesto": {
+   "levare": 1.13,
+   "figura puntata": 1.0,
+   "eco 1": 0.82,
+   "eco 2": 0.97,
+   "accordo lungo": 1.01
+  },
+  "livello_per_gesto_db": [
+   -3.7,
+   2.1,
+   4.5,
+   1.2,
+   -4.7,
+   1.6,
+   5.5,
+   -6.4
+  ]
+ },
+ "forma_del_gesto": {
+  "levare": 1.08,
+  "figura puntata": 1.0,
+  "eco 1": 0.93,
+  "eco 2": 0.99,
+  "accordo lungo": 1.0
+ },
+ "livello_per_gesto_db": [
+  -0.3,
+  1.4,
+  -0.1,
+  -1.3,
+  -0.3,
+  4.1,
+  -0.4,
+  -3.1
+ ],
+ "limiti": "Un solo pianista. Da un’incisione mescolata non si misurano la sfasatura fra le note di un accordo né il pedale; 7 attacchi su 48 letti a mano, 3 non misurabili."
+}
