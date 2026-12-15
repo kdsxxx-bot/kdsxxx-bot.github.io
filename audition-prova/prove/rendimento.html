@@ -64,6 +64,7 @@ function card(p, v, today){
   else { r.append(btn('▶ Ascolta', (b) => play(v, 'all', b))); if (v.marker) r.append(btn('▶ Fermata prima dell’ultimo accordo', (b) => play(v, 'stop', b))); }
   if (!p.context) r.append(btn('La migliore', () => vote(p.id, v.file), 'pick' + (votes[p.id] === v.file ? ' on' : '')));
   d.append(r);
+  if (v.midi) { const l = document.createElement('a'); l.href = 'rendimento/' + v.midi; l.download = ''; l.textContent = 'MIDI dell’esecuzione'; l.className = 'small'; r.append(l); }
   if (v.guard) { const s = document.createElement('p'); s.className = 'small';
     s.textContent = 'Controllo: ' + v.guard.notes + ' note, tutte quelle della partitura · battito più mosso: ' + Math.round(v.guard.beatSpread * 100) + ' % · ' + v.beats.length + ' battiti e ' + v.bars.length + ' battute segnati nel file' + (v.cut ? ' · taglio a ' + v.cut.toFixed(3).replace('.', ',') + ' s' : '');
     d.append(s); }

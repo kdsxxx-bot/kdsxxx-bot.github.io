@@ -10,6 +10,7 @@
   },
   "variants": [
    {
+    "midi": "midi/chopin-a-suono.mid",
     "file": "chopin-a-suono.mp3",
     "label": "Nuovo A · solo il suono",
     "what": "Stessa esecuzione piatta di oggi, ma con il pianoforte intero (16 dinamiche, stereo, smorzatori) e la sala. Serve a sentire quanto vale il suono da solo.",
@@ -74,6 +75,7 @@
     }
    },
    {
+    "midi": "midi/chopin-b-regole.mid",
     "file": "chopin-b-regole.mp3",
     "label": "Nuovo B · interprete a regole",
     "what": "Arco di frase, canto in fuori, accompagnamento leggero, pedale della partitura con le corde che risuonano. Regole scritte da noi: nessun diritto di terzi.",
@@ -138,6 +140,7 @@
     }
    },
    {
+    "midi": "midi/chopin-c-modello.mid",
     "file": "chopin-c-modello.mp3",
     "label": "Nuovo C · interprete neurale",
     "what": "Tempi, dinamiche e pedale decisi dal modello Pianist Transformer (addestrato su esecuzioni umane), dentro i nostri limiti; stesso pianoforte e stessa sala.",
@@ -202,6 +205,7 @@
     }
    },
    {
+    "midi": "midi/chopin-d-modello.mid",
     "file": "chopin-d-modello.mp3",
     "label": "Nuovo D · interprete neurale (seconda lettura)",
     "what": "Lo stesso modello, un’altra lettura: ogni volta suona in modo un po’ diverso.",
@@ -268,30 +272,8 @@
    {
     "file": "chopin-e-incisione-vera.mp3",
     "label": "Per confronto · incisione vera",
-    "seconds": 18.23,
-    "bars": [
-     {
-      "bar": 0,
-      "t": 0.25
-     },
-     {
-      "bar": 1,
-      "t": 2.25
-     },
-     {
-      "bar": 2,
-      "t": 6.15
-     },
-     {
-      "bar": 3,
-      "t": 10.33
-     },
-     {
-      "bar": 4,
-      "t": 14.5
-     }
-    ],
-    "what": "Lo stesso passo suonato da un pianista: Musopen, «The Complete Chopin Collection», licenza CC0 (archive.org). Allineata alla partitura in automatico e tagliata alla battuta 5; più lenta delle rese, che seguono il metronomo di Chopin (116)."
+    "seconds": 19.79,
+    "what": "Lo stesso passo suonato da un pianista: Musopen, «The Complete Chopin Collection», licenza CC0 (archive.org). Più lenta delle rese, che seguono il metronomo di Chopin (116). È il termine di paragone: un’incisione vera, dove esiste, resta la scelta migliore."
    }
   ]
  },
@@ -306,6 +288,7 @@
   },
   "variants": [
    {
+    "midi": "midi/brahms-a-regole-rhythm.mid",
     "file": "brahms-a-regole-rhythm.mp3",
     "label": "Nuovo A · regole, battito fermo",
     "what": "Profilo Rhythm: il battito non si sposta di più del 3 %; l’espressione sta nel canto, negli accenti del valzer e nel pedale.",
@@ -386,6 +369,7 @@
     }
    },
    {
+    "midi": "midi/brahms-b-modello-rhythm.mid",
     "file": "brahms-b-modello-rhythm.mp3",
     "label": "Nuovo B · modello, battito fermo",
     "what": "Dinamiche, tocco e pedale del modello neurale; il suo rubato è ridotto entro il 3 % (profilo Rhythm).",
@@ -466,6 +450,7 @@
     }
    },
    {
+    "midi": "midi/brahms-c-modello-libero.mid",
     "file": "brahms-c-modello-libero.mp3",
     "label": "Nuovo C · modello, rubato libero",
     "what": "Lo stesso modello senza il freno: così suonerebbe nel Core. Per Rhythm è troppo? Il «battito» qui segue l’esecuzione.",
@@ -554,6 +539,7 @@
   "context": true,
   "variants": [
    {
+    "midi": "midi/contesto-brahms-1-16.mid",
     "file": "contesto-brahms-1-16.mp3",
     "label": "Contesto e parte, un’esecuzione sola",
     "what": "Battute 1–8 come contesto, 9–16 come parte da riconoscere. Un file solo, reso di seguito: il pedale e la frase passano il taglio senza scalino. Il taglio è il tempo esatto della battuta 9.",
@@ -697,6 +683,7 @@
   },
   "variants": [
    {
+    "midi": "midi/bach-a-archi.mid",
     "file": "bach-a-archi.mp3",
     "label": "Nuovo A · orchestra d’archi",
     "what": "Quattro leggii, ognuno con la sua voce della partitura (oggi: tre fasce per registro). Due dinamiche sfumate, legato fra le note, arcata che respira, fraseggio dei due versi del corale, ritardando sull’ultima cadenza, sala.",
@@ -746,6 +733,7 @@
     "marker": 14.395
    },
    {
+    "midi": "midi/bach-b-violino-solo.mid",
     "file": "bach-b-violino-solo.mp3",
     "label": "Nuovo B · violino solo sul canto",
     "what": "Come A, ma il soprano è un violino solo: più vicino a un quartetto. I campioni liberi non hanno viola e violoncello soli.",
@@ -795,6 +783,7 @@
     "marker": 14.395
    },
    {
+    "midi": "midi/bach-c-pianoforte.mid",
     "file": "bach-c-pianoforte.mp3",
     "label": "Nuovo C · lo stesso al pianoforte",
     "what": "La stessa interpretazione sul pianoforte nuovo, senza pedale: per confrontare i due organici della prova «La musica riposa qui?».",
