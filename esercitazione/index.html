@@ -70,10 +70,16 @@ button:focus-visible { outline: 2px solid var(--subject-text); outline-offset: 2
 .instr button { flex: 1; min-height: 44px; padding: 0 4px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
 .instr svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .instr button[aria-pressed='true'] { background: var(--subject-text); border-color: var(--subject-text); color: var(--on-accent); }
-.camgo { position: absolute; left: 12px; right: 12px; top: 45%; min-height: 52px; overflow: hidden; }
-.camgo[hidden] { display: none; }
-#cam { position: absolute; left: 0; bottom: 0; width: 96px; height: 128px; object-fit: cover; border-radius: 14px; transform: scaleX(-1); opacity: 0.85; z-index: 4; }
-#cam[hidden] { display: none; }
+/* Al posto della banda, con gli altri strumenti (Sandro, 15 dic.): il pulsante del canto o la fotocamera. */
+.pad { position: absolute; z-index: 4; display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: center; }
+.pad[hidden], .pad [hidden] { display: none !important; }
+.sing { flex: 1; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 16px; padding: 12px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sing svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sing.on { background: var(--subject-text); color: var(--on-accent); border-color: var(--subject-text); }
+.camgo { position: relative; min-height: 56px; overflow: hidden; }
+#cam { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 18px; transform: scaleX(-1); }
+.padnote { margin: 0; font-size: 13px; line-height: 1.35; color: var(--muted); text-align: center; }
+.padnote a { color: var(--subject-text); }
 .tools { gap: 4px; }
 .gbtn { padding: 4px 2px; font-size: 11px; }
 .gbtn b { font-size: 13px; }
@@ -210,8 +216,12 @@ dialog .row { margin-top: 12px; }
   <section class="stage" id="stage" aria-label="Banda: trascina il dito per suonare">
     <canvas id="cv"></canvas>
     <div class="old" id="old" hidden></div>
-    <button class="primary camgo" id="camGo" hidden><span class="bar" id="camBar"></span><span id="camTxt">Accendi la fotocamera</span></button>
-    <video id="cam" playsinline muted hidden></video>
+    <div class="pad" id="pad" hidden>
+      <button class="sing" id="singBtn" hidden><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg><span id="singTxt">Tieni premuto e canta</span></button>
+      <video id="cam" playsinline muted hidden></video>
+      <button class="primary camgo" id="camGo" hidden><span class="bar" id="camBar"></span><span id="camTxt">Accendi la fotocamera</span></button>
+      <p class="padnote" id="padNote" hidden></p>
+    </div>
     <p class="live" id="live" aria-live="polite"></p>
   </section>
 
@@ -459,6 +469,7 @@ function layout() {
   L = S.left
     ? { bx: 2, bw, top: 10, bot: H - 10, cx: bw + 10 + (W - 56 - bw - 10) / 2, r: wide ? 28 : 22, wide }
     : { bx: W - bw - 2, bw, top: 10, bot: H - 10, cx: 56 + (W - bw - 10 - 56) / 2, r: wide ? 28 : 22, wide };   // a sinistra (o a destra) 56 px per le tacche
+  const pad = $('#pad'); if (pad) Object.assign(pad.style, { left: `${L.bx}px`, top: `${L.top - 8}px`, width: `${L.bw}px`, height: `${L.bot - L.top + 16}px` });
 }
 // Due ottave; con la tolleranza fissa stretta (10 cent o meno) la banda mostra solo l'ottava della prova,
 // così ogni cent è più largo sotto il dito (Sandro, 15 dic.: «affinare l'orecchio»).
@@ -480,14 +491,14 @@ function draw(now) {
   // Banda in stile tastiera morbida a onde (richiesta di Sandro, 15 dic.): superficie scura continua,
   // un'onda in rilievo per ogni semitono, quelle dei tasti neri più strette e più alte. Asse lineare in semitoni.
   const SURF = '#1f2027', WAVE = '#2b2d36', WAVE_HI = '#3a3d49', BLK = '#17181e', TICK = '#c9ccd6';
-  rrect(bx, L.top - 8, bw, L.bot - L.top + 16, 18); g2.fillStyle = SURF; g2.fill();
+  if (S.input === 'band') { rrect(bx, L.top - 8, bw, L.bot - L.top + 16, 18); g2.fillStyle = SURF; g2.fill(); }
   const ps = (L.bot - L.top) / (hi() - lo());
   g2.save(); rrect(bx, L.top - 8, bw, L.bot - L.top + 16, 18); g2.clip();
   for (let n = Math.ceil(lo() - 0.5); n <= Math.floor(hi() + 0.5); n++) {
     const y = yOf(n), pc = ((n % 12) + 12) % 12, black = BLACK.has(pc);
     const h = ps * (black ? 0.78 : 0.9), w = black ? bw * 0.58 : bw - 12, x0 = S.left ? bx + bw - 6 - w : bx + 6;
     const tx = (len) => (S.left ? bx + 4 : bx + bw - len - 4);
-    if (S.ticks === 'flat') continue;                    // banda liscia: nessun riferimento visivo (Sandro, 15 dic.)
+    if (S.ticks === 'flat' || S.input !== 'band') continue;   // banda liscia, o un altro strumento al suo posto
     const grd = g2.createLinearGradient(0, y - h / 2, 0, y + h / 2);
     grd.addColorStop(0, black ? '#262833' : WAVE_HI); grd.addColorStop(0.45, black ? BLK : WAVE); grd.addColorStop(1, black ? '#101116' : '#23252d');
     rrect(x0, y - h / 2, w, h, Math.min(h / 2, 9)); g2.fillStyle = grd; g2.fill();
@@ -777,7 +788,7 @@ async function voiceOn() {
     };
     requestAnimationFrame(loop);
   } catch (err) {
-    prompt('Il microfono non è disponibile qui. Apri la pagina dal sito di prova, con il permesso del microfono.');
+    padNote('Qui il microfono è bloccato. Apri la prova dal sito: <a href="https://kdsxxx-bot.github.io/esercitazione/" target="_blank" rel="noopener">kdsxxx-bot.github.io/esercitazione</a>'); $('#singBtn').classList.remove('on'); $('#singTxt').textContent = 'Tieni premuto e canta';
   }
 }
 function voiceOff() {
@@ -801,7 +812,7 @@ async function handsOn() {
     step(0.85, 'Accendo');
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
     const v = $('#cam'); v.srcObject = stream; v.hidden = false; await v.play();
-    b.hidden = true; b.disabled = false; txt.textContent = 'Accendi la fotocamera'; bar.style.width = '0%';
+    b.hidden = true; b.disabled = false; padNote(''); txt.textContent = 'Accendi la fotocamera'; bar.style.width = '0%';
     hands = { lm, stream, lastSeen: 0, lastT: -1 };
     const loop = () => {
       if (!hands || S.input !== 'hands') return;
@@ -821,19 +832,23 @@ async function handsOn() {
     requestAnimationFrame(loop);
   } catch (err) {
     b.disabled = false; txt.textContent = 'Fotocamera non disponibile qui'; bar.style.width = '0%';
-    prompt('La fotocamera non è disponibile qui. Apri la pagina dal sito di prova, con il permesso della fotocamera.');
+    padNote('Qui la fotocamera è bloccata. Apri la prova dal sito: <a href="https://kdsxxx-bot.github.io/esercitazione/" target="_blank" rel="noopener">kdsxxx-bot.github.io/esercitazione</a>');
   }
 }
 function handsOff() {
   if (hands) { hands.stream.getTracks().forEach((t) => t.stop()); hands = null; }
   $('#cam').hidden = true;
 }
+function padNote(html) { const n = $('#padNote'); n.innerHTML = html || ''; n.hidden = !html; }
 function setInput(id) {
   if (S.down) { if (S.input === 'voice') voiceOff(); pid = null; endPlay(); }
   if (S.input === 'hands' && id !== 'hands') handsOff();
   S.input = id; S.knob = NaN; S.pos = NaN; S.filt = NaN; resetFilter();
   document.querySelectorAll('#instr button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.in === id)));
-  $('#camGo').hidden = id !== 'hands' || !!hands;
+  $('#pad').hidden = id === 'band' || id === 'knob';
+  $('#singBtn').hidden = id !== 'voice';
+  $('#camGo').hidden = id !== 'hands' || !!hands; $('#cam').hidden = id !== 'hands' || !hands; padNote('');
+  if (id === 'hands' && !hands) padNote('La mano davanti alla fotocamera: più in alto, più acuta. Tieni il telefono in verticale, a un braccio.');
   $('#stage').setAttribute('aria-label', { band: 'Banda: trascina il dito per suonare', knob: 'Manopola: gira per accordare', voice: 'Tieni il dito sullo schermo e canta', hands: 'Theremin: la mano davanti alla fotocamera' }[id]);
   if ($('#again').textContent !== 'Ascolta' && S.state !== 'centered') prompt(playPrompt());
 }
@@ -865,7 +880,7 @@ function endPlay() {
 // da un'altezza scelta a caso vicino alla nota (da 1,5 a 5 semitoni sopra o sotto): si accorda girando.
 const KNOB_TURN = 2;
 let knobA = 0, knobSpin = 0;
-const knobXY = () => ({ x: L.cx, y: H - Math.min(120, H * 0.2), r: Math.min(64, H * 0.11) });
+const knobXY = () => ({ x: L.bx + L.bw / 2, y: H * 0.62, r: Math.min(L.bw * 0.42, 70) });
 function knobAngle(e) { const r = stage.getBoundingClientRect(), k = knobXY(); return Math.atan2(e.clientY - r.top - k.y, e.clientX - r.left - k.x); }
 stage.addEventListener('pointerdown', (e) => {
   if (!ctx || pid !== null || e.target !== cv) return;
@@ -882,11 +897,25 @@ stage.addEventListener('pointerdown', (e) => {
     if (Number.isNaN(S.knob)) S.knob = S.target + (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 3.5);
     knobA = knobAngle(e);
     if (startPlay(S.knob)) reading();
-  } else if (S.input === 'voice') {
-    pid = e.pointerId; stage.setPointerCapture(pid);
-    voiceOn();
   }
 });
+// Voce: si tiene premuto il pulsante al posto della banda; il microfono è aperto solo mentre si canta.
+{
+  const b = $('#singBtn');
+  b.addEventListener('pointerdown', (e) => {
+    if (!ctx || pid !== null) return;
+    e.preventDefault(); if (ctx.state !== 'running') ctx.resume();
+    pid = e.pointerId; b.setPointerCapture(pid); b.classList.add('on'); $('#singTxt').textContent = 'Canta…';
+    voiceOn();
+  });
+  const end = (e) => {
+    if (e.pointerId !== pid) return;
+    pid = null; b.classList.remove('on'); $('#singTxt').textContent = 'Tieni premuto e canta';
+    voiceOff(); if (S.down) endPlay(); else if (S.state === 'play') S.state = 'listen';
+  };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 stage.addEventListener('pointermove', (e) => {
   if (e.pointerId !== pid) return;
   const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
