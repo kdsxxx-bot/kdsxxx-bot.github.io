@@ -66,12 +66,11 @@ button:focus-visible { outline: 2px solid var(--subject-text); outline-offset: 2
 .gwrap:last-child .gmenu { left: auto; right: 0; }
 .gmenu[hidden] { display: none; }
 /* Strumenti (striscia di Intonation, Sandro 15 dic.): in colonna in alto a sinistra della banda. */
-.instr { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
-.left .instr, [data-left='1'] .instr { left: auto; right: 0; }
-.instr button { width: 64px; min-height: 52px; padding: 4px 0 3px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; }
-.instr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.instr { display: flex; gap: 4px; }
+.instr button { flex: 1; min-height: 44px; padding: 0 4px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
+.instr svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .instr button[aria-pressed='true'] { background: var(--subject-text); border-color: var(--subject-text); color: var(--on-accent); }
-.camgo { position: absolute; left: 76px; right: 12px; top: 45%; min-height: 52px; overflow: hidden; }
+.camgo { position: absolute; left: 12px; right: 12px; top: 45%; min-height: 52px; overflow: hidden; }
 .camgo[hidden] { display: none; }
 #cam { position: absolute; left: 0; bottom: 0; width: 96px; height: 128px; object-fit: cover; border-radius: 14px; transform: scaleX(-1); opacity: 0.85; z-index: 4; }
 #cam[hidden] { display: none; }
@@ -158,6 +157,12 @@ dialog .row { margin-top: 12px; }
 
   <section class="side">
     <p class="prompt" id="prompt">Ascolta la nota, poi <em>cercala</em> sulla banda col dito.</p>
+    <div class="instr" id="instr" role="group" aria-label="Suona la nota con">
+      <button data-in="band" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 15h6"/></svg><span>Banda</span></button>
+      <button data-in="knob" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l3.5-5"/></svg><span>Manopola</span></button>
+      <button data-in="voice" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg><span>Voce</span></button>
+      <button data-in="hands" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.9-2.5L4.4 14a1.6 1.6 0 0 1 2.5-2L8 13"/></svg><span>Theremin</span></button>
+    </div>
     <div class="tools">
       <div class="gwrap">
         <button id="durBtn" class="gbtn" aria-haspopup="menu">Durata<b>Media</b></button>
@@ -174,10 +179,11 @@ dialog .row { margin-top: 12px; }
           <button role="menuitemradio" data-t="keys" aria-checked="true">Tasti</button>
           <button role="menuitemradio" data-t="tones">Toni</button>
           <button role="menuitemradio" data-t="cents">25 cent</button>
+          <button role="menuitemradio" data-t="flat">Nessuna</button>
         </div>
       </div>
       <div class="gwrap">
-        <button id="tolBtn" class="gbtn" aria-haspopup="menu">Tolleranza<b>auto</b></button>
+        <button id="tolBtn" class="gbtn" aria-haspopup="menu">Tolleranza<b>auto ± 25</b></button>
         <div class="gmenu" id="tolMenu" role="menu" hidden>
           <button role="menuitemradio" data-tol="0" aria-checked="true">Automatica</button>
           <button role="menuitemradio" data-tol="15">± 15 cent</button>
@@ -202,12 +208,6 @@ dialog .row { margin-top: 12px; }
   <section class="stage" id="stage" aria-label="Banda: trascina il dito per suonare">
     <canvas id="cv"></canvas>
     <div class="old" id="old" hidden></div>
-    <div class="instr" id="instr" role="group" aria-label="Suona la nota con">
-      <button data-in="band" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 15h6"/></svg><span>Banda</span></button>
-      <button data-in="knob" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l3.5-5"/></svg><span>Manopola</span></button>
-      <button data-in="voice" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg><span>Voce</span></button>
-      <button data-in="hands" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.9-2.5L4.4 14a1.6 1.6 0 0 1 2.5-2L8 13"/></svg><span>Theremin</span></button>
-    </div>
     <button class="primary camgo" id="camGo" hidden><span class="bar" id="camBar"></span><span id="camTxt">Accendi la fotocamera</span></button>
     <video id="cam" playsinline muted hidden></video>
     <p class="live" id="live" aria-live="polite"></p>
@@ -455,8 +455,8 @@ function layout() {
   const wide = W > 520;
   const bw = wide ? 210 : Math.min(150, W * 0.4);
   L = S.left
-    ? { bx: 2, bw, top: 10, bot: H - 10, cx: bw + 16 + (W - bw - 16) / 2, r: wide ? 28 : 22, wide }
-    : { bx: W - bw - 2, bw, top: 10, bot: H - 10, cx: (W - bw - 16) / 2, r: wide ? 28 : 22, wide };
+    ? { bx: 2, bw, top: 10, bot: H - 10, cx: bw + 10 + (W - 56 - bw - 10) / 2, r: wide ? 28 : 22, wide }
+    : { bx: W - bw - 2, bw, top: 10, bot: H - 10, cx: 56 + (W - bw - 10 - 56) / 2, r: wide ? 28 : 22, wide };   // a sinistra (o a destra) 56 px per le tacche
 }
 // Due ottave; con la tolleranza fissa stretta (10 cent o meno) la banda mostra solo l'ottava della prova,
 // così ogni cent è più largo sotto il dito (Sandro, 15 dic.: «affinare l'orecchio»).
@@ -485,12 +485,19 @@ function draw(now) {
     const y = yOf(n), pc = ((n % 12) + 12) % 12, black = BLACK.has(pc);
     const h = ps * (black ? 0.78 : 0.9), w = black ? bw * 0.58 : bw - 12, x0 = S.left ? bx + bw - 6 - w : bx + 6;
     const tx = (len) => (S.left ? bx + 4 : bx + bw - len - 4);
+    if (S.ticks === 'flat') continue;                    // banda liscia: nessun riferimento visivo (Sandro, 15 dic.)
     const grd = g2.createLinearGradient(0, y - h / 2, 0, y + h / 2);
     grd.addColorStop(0, black ? '#262833' : WAVE_HI); grd.addColorStop(0.45, black ? BLK : WAVE); grd.addColorStop(1, black ? '#101116' : '#23252d');
     rrect(x0, y - h / 2, w, h, Math.min(h / 2, 9)); g2.fillStyle = grd; g2.fill();
-    if (pc === 0) { g2.fillStyle = '#9aa0ae'; g2.font = '12px -apple-system, system-ui, sans-serif'; g2.textBaseline = 'middle'; g2.fillText('C' + (Math.floor(n / 12) - 1), S.left ? bx + 30 : bx + bw - 54, y); }
-    // Tacche (tre esempi) sul bordo destro, chiare sulla superficie scura.
-    g2.fillStyle = TICK;
+  }
+  g2.restore(); g2.save();
+  // Tacche sul lato opposto dello schermo (Sandro, 15 dic.): il dito sulla banda non le copre;
+  // una linea orizzontale segue il dito e mostra a quale tacca corrisponde.
+  for (let n = Math.ceil(lo() - 0.5); n <= Math.floor(hi() + 0.5) && S.ticks !== 'flat'; n++) {
+    const y = yOf(n), pc = ((n % 12) + 12) % 12, black = BLACK.has(pc);
+    const tx = (len) => (S.left ? W - len - 2 : 2);
+    if (pc === 0) { g2.fillStyle = C.muted; g2.font = '12px -apple-system, system-ui, sans-serif'; g2.textBaseline = 'middle'; g2.textAlign = S.left ? 'right' : 'left'; g2.fillText('C' + (Math.floor(n / 12) - 1), S.left ? W - 28 : 28, y); g2.textAlign = 'left'; }
+    g2.fillStyle = C.subText;
     if (S.ticks === 'tones') {
       const strong = ((n - S.tonic) % 2 + 2) % 2 === 0;
       g2.globalAlpha = strong ? 0.85 : 0.35; g2.fillRect(tx(strong ? 22 : 12), y - (strong ? 1 : 0.5), strong ? 22 : 12, strong ? 2 : 1);
@@ -502,8 +509,15 @@ function draw(now) {
     }
     g2.globalAlpha = 1;
   }
+  // Linea che segue il dito fino alle tacche (con la manopola, la voce e la mano solo se il cerchio è acceso).
+  const lineY = S.down && S.ticks !== 'flat' ? (S.input === 'band' ? yOf(S.finger) : S.aids.circle && !Number.isNaN(S.pos) ? yOf(S.pos) : NaN) : NaN;
+  if (!Number.isNaN(lineY)) {
+    g2.strokeStyle = C.subText; g2.globalAlpha = 0.55; g2.lineWidth = 1.5;
+    g2.beginPath(); if (S.left) { g2.moveTo(bx + bw + 2, lineY); g2.lineTo(W, lineY); } else { g2.moveTo(0, lineY); g2.lineTo(bx - 2, lineY); } g2.stroke(); g2.globalAlpha = 1;
+  }
+  g2.restore(); g2.save(); rrect(bx, L.top - 8, bw, L.bot - L.top + 16, 18); g2.clip();
   // Luce sotto il dito, come su una superficie sensibile.
-  if (S.down && S.input === 'band') {
+  if (S.down && S.input === 'band' && S.ticks !== 'flat') {
     const y = yOf(S.finger), rg = g2.createRadialGradient(bx + bw * 0.45, y, 2, bx + bw * 0.45, y, bw * 0.6);
     rg.addColorStop(0, 'rgba(143,175,196,0.55)'); rg.addColorStop(1, 'rgba(143,175,196,0)');
     g2.fillStyle = rg; g2.fillRect(bx, y - bw * 0.6, bw, bw * 1.2);
@@ -579,8 +593,8 @@ function draw(now) {
       g2.font = `italic 600 ${L.wide ? 24 : 19}px 'Cormorant Garamond', Georgia, serif`;
       g2.textBaseline = 'middle'; g2.textAlign = 'right';
       const tw = g2.measureText(word).width;
-      if (S.left && tw <= W - L.cx - r - 18) { g2.textAlign = 'left'; g2.fillText(word, L.cx + r + 14, y); }
-      else if (!S.left && tw <= L.cx - r - 18) g2.fillText(word, L.cx - r - 14, y);
+      if (S.left && tw <= W - 56 - L.cx - r - 18) { g2.textAlign = 'left'; g2.fillText(word, L.cx + r + 14, y); }
+      else if (!S.left && tw <= L.cx - 56 - r - 18) g2.fillText(word, L.cx - r - 14, y);
       else { g2.textAlign = 'center'; g2.fillText(word, L.cx, y + (S.side > 0 ? r + 34 : -r - 34)); }
       g2.textAlign = 'left';
       if (word !== 'centrata') {        // freccia: da che parte è la nota rispetto alla fascia
@@ -685,6 +699,8 @@ function newTarget(first = false, play = true) {
   prompt(playPrompt());
   playTarget();
 }
+// La tolleranza si dichiara sempre (Sandro, 15 dic.): «auto ± 18» mentre si adatta, «± 10» se fissa.
+function tolLabel() { const b = $('#tolBtn b'); if (b) b.textContent = S.tolFixed ? `± ${S.tolFixed}` : `auto ± ${Math.round(S.tol)}`; }
 function centered(t) {
   S.state = 'centered'; S.flash = t; $('#live').textContent = 'Centrata';
   stopTarget(0.9);          // la nota sfuma da sola (Sandro, 6 dic.); il dito continua a suonare finché resta giù
@@ -698,7 +714,7 @@ function centered(t) {
   let msg = '<em>Centrata.</em>';
   if (!S.missed) {
     S.streak++; S.cleanRun++;
-    if (!S.tolFixed && S.streak >= NARROW_AFTER && S.tol > TOL_MIN) { S.tol = Math.max(TOL_MIN, S.tol * NARROW); S.streak = 0; msg += ' La fascia si stringe.'; }
+    if (!S.tolFixed && S.streak >= NARROW_AFTER && S.tol > TOL_MIN) { S.tol = Math.max(TOL_MIN, S.tol * NARROW); S.streak = 0; msg += ' La fascia si stringe.'; tolLabel(); }
     if (S.aids.band && S.cleanRun >= 3 && S.bandLevel > 0) { S.bandLevel--; S.cleanRun = 0; msg += S.bandLevel === 0 ? ' Ora la fascia si spegne: decide l’orecchio.' : ' La fascia si fa tenue.'; bandChip(); }
   }
   if (S.count === 3) msg += ' Hai allenato a <em>centrare</em> una nota: è il gesto di chi accorda e di chi canta.';
@@ -707,7 +723,7 @@ function centered(t) {
 function miss() {
   if (S.missed) return;
   S.missed = true; S.streak = 0; S.cleanRun = 0;
-  if (!S.tolFixed) S.tol = Math.min(TOL_MAX, S.tol * WIDEN);
+  if (!S.tolFixed) { S.tol = Math.min(TOL_MAX, S.tol * WIDEN); tolLabel(); }
   if (S.bandLevel < 2) { S.bandLevel++; bandChip(); }
 }
 function bandChip() {
@@ -962,7 +978,7 @@ glissMenu($('#tickBtn'), $('#ticks'), { tap: nextOf });
 document.querySelectorAll('#tolMenu button').forEach((it) => it.addEventListener('click', () => {
   radio($('#tolMenu'), it); S.tolFixed = +it.dataset.tol;
   S.tol = S.tolFixed || TOL_START; S.streak = 0;
-  $('#tolBtn b').textContent = S.tolFixed ? `± ${S.tolFixed}` : 'auto';
+  tolLabel();
   S.pos = NaN; layout();
 }));
 glissMenu($('#tolBtn'), $('#tolMenu'), { tap: nextOf });
