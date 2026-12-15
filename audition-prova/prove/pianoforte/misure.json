@@ -1,0 +1,818 @@
+{
+ "quando": "15 dic. 2026",
+ "come": "Chromium 158, OfflineAudioContext a 48 kHz: le stesse catene della pagina, rese fuori tempo reale. Livelli pareggiati sulla cadenza mf di oggi.",
+ "margine": {
+  "B": -8.1,
+  "C": -1.3,
+  "D": -6.9
+ },
+ "limitatore_di_oggi": {
+  "nota": "sinusoide a 220 Hz nel Limiter(-1) di Tone: dBFS in ingresso → dBFS in uscita",
+  "prova": {
+   "-6": -6.0,
+   "-1": -1.0,
+   "0": 0.0,
+   "3": 2.94,
+   "6": 5.73,
+   "12": 10.71
+  }
+ },
+ "pianoforti": {
+  "A": {
+   "casi": {
+    "cadenza-pp": {
+     "prima": {
+      "picco": -20.5,
+      "rms": -37.4,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "dopo": {
+      "picco": -20.5,
+      "rms": -37.4,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "guadagno": {
+      "giu": -2.1,
+      "su": 0.6
+     }
+    },
+    "cadenza-mf": {
+     "prima": {
+      "picco": -11.5,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "dopo": {
+      "picco": -11.5,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "guadagno": {
+      "giu": -2.1,
+      "su": 0.6
+     }
+    },
+    "cadenza-f": {
+     "prima": {
+      "picco": -8.4,
+      "rms": -25.4,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "dopo": {
+      "picco": -8.4,
+      "rms": -25.4,
+      "oltre": 0,
+      "acuti": -29.6
+     },
+     "guadagno": {
+      "giu": -2.1,
+      "su": 0.6
+     }
+    },
+    "bicordo-mf": {
+     "prima": {
+      "picco": -17.1,
+      "rms": -38.2,
+      "oltre": 0,
+      "acuti": -25.4
+     },
+     "dopo": {
+      "picco": -17.1,
+      "rms": -38.2,
+      "oltre": 0,
+      "acuti": -25.4
+     },
+     "guadagno": {
+      "giu": -1.6,
+      "su": 0.3
+     }
+    },
+    "triade-mf": {
+     "prima": {
+      "picco": -10.1,
+      "rms": -32.9,
+      "oltre": 0,
+      "acuti": -29.0
+     },
+     "dopo": {
+      "picco": -10.2,
+      "rms": -32.9,
+      "oltre": 0,
+      "acuti": -29.0
+     },
+     "guadagno": {
+      "giu": -1.2,
+      "su": 0.6
+     },
+     "coda": [
+      -10.1,
+      -20.5,
+      -41.7
+     ]
+    },
+    "cinque-mf": {
+     "prima": {
+      "picco": -8.5,
+      "rms": -29.9,
+      "oltre": 0,
+      "acuti": -35.7
+     },
+     "dopo": {
+      "picco": -8.5,
+      "rms": -29.9,
+      "oltre": 0,
+      "acuti": -35.7
+     },
+     "guadagno": {
+      "giu": -4.0,
+      "su": 0.9
+     }
+    },
+    "sette-mf": {
+     "prima": {
+      "picco": -7.7,
+      "rms": -29.1,
+      "oltre": 0,
+      "acuti": -33.5
+     },
+     "dopo": {
+      "picco": -7.8,
+      "rms": -29.1,
+      "oltre": 0,
+      "acuti": -33.5
+     },
+     "guadagno": {
+      "giu": -3.1,
+      "su": 0.8
+     }
+    },
+    "sette-f": {
+     "prima": {
+      "picco": -4.6,
+      "rms": -26.0,
+      "oltre": 0,
+      "acuti": -33.5
+     },
+     "dopo": {
+      "picco": -4.7,
+      "rms": -26.0,
+      "oltre": 0,
+      "acuti": -33.5
+     },
+     "guadagno": {
+      "giu": -3.1,
+      "su": 0.8
+     }
+    },
+    "scala-mf": {
+     "prima": {
+      "picco": -14.1,
+      "rms": -31.2,
+      "oltre": 0,
+      "acuti": -27.1
+     },
+     "dopo": {
+      "picco": -14.1,
+      "rms": -31.2,
+      "oltre": 0,
+      "acuti": -27.1
+     },
+     "guadagno": {
+      "giu": -1.6,
+      "su": 1.5
+     }
+    },
+    "pedale-mf": {
+     "prima": {
+      "picco": -19.6,
+      "rms": -39.7,
+      "oltre": 0,
+      "acuti": -41.9
+     },
+     "dopo": {
+      "picco": -19.6,
+      "rms": -39.7,
+      "oltre": 0,
+      "acuti": -41.9
+     },
+     "guadagno": {
+      "giu": -2.0,
+      "su": 0.4
+     }
+    }
+   },
+   "byte": 2090387,
+   "ram": 33120000
+  },
+  "B": {
+   "casi": {
+    "cadenza-pp": {
+     "prima": {
+      "picco": -22.2,
+      "rms": -39.3,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "dopo": {
+      "picco": -22.2,
+      "rms": -39.3,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-mf": {
+     "prima": {
+      "picco": -11.4,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "dopo": {
+      "picco": -11.4,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-f": {
+     "prima": {
+      "picco": -8.0,
+      "rms": -25.1,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "dopo": {
+      "picco": -8.0,
+      "rms": -25.1,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "bicordo-mf": {
+     "prima": {
+      "picco": -13.8,
+      "rms": -35.0,
+      "oltre": 0,
+      "acuti": -26.0
+     },
+     "dopo": {
+      "picco": -13.8,
+      "rms": -35.0,
+      "oltre": 0,
+      "acuti": -26.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "triade-mf": {
+     "prima": {
+      "picco": -9.2,
+      "rms": -31.5,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "dopo": {
+      "picco": -9.2,
+      "rms": -31.5,
+      "oltre": 0,
+      "acuti": -29.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     },
+     "coda": [
+      -17.0,
+      -33.6,
+      -61.0
+     ]
+    },
+    "cinque-mf": {
+     "prima": {
+      "picco": -10.1,
+      "rms": -30.9,
+      "oltre": 0,
+      "acuti": -35.1
+     },
+     "dopo": {
+      "picco": -10.1,
+      "rms": -30.9,
+      "oltre": 0,
+      "acuti": -35.1
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-mf": {
+     "prima": {
+      "picco": -10.3,
+      "rms": -31.2,
+      "oltre": 0,
+      "acuti": -33.2
+     },
+     "dopo": {
+      "picco": -10.3,
+      "rms": -31.2,
+      "oltre": 0,
+      "acuti": -33.2
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-f": {
+     "prima": {
+      "picco": -6.9,
+      "rms": -27.8,
+      "oltre": 0,
+      "acuti": -33.2
+     },
+     "dopo": {
+      "picco": -6.9,
+      "rms": -27.8,
+      "oltre": 0,
+      "acuti": -33.2
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "scala-mf": {
+     "prima": {
+      "picco": -9.0,
+      "rms": -26.6,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "dopo": {
+      "picco": -9.0,
+      "rms": -26.6,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "pedale-mf": {
+     "prima": {
+      "picco": -13.7,
+      "rms": -34.8,
+      "oltre": 0,
+      "acuti": -42.0
+     },
+     "dopo": {
+      "picco": -13.7,
+      "rms": -34.8,
+      "oltre": 0,
+      "acuti": -42.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    }
+   },
+   "byte": 2090387,
+   "ram": 33120000
+  },
+  "C": {
+   "casi": {
+    "cadenza-pp": {
+     "prima": {
+      "picco": -21.4,
+      "rms": -38.3,
+      "oltre": 0,
+      "acuti": -38.0
+     },
+     "dopo": {
+      "picco": -21.4,
+      "rms": -38.3,
+      "oltre": 0,
+      "acuti": -38.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-mf": {
+     "prima": {
+      "picco": -11.9,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -33.4
+     },
+     "dopo": {
+      "picco": -11.9,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -33.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-f": {
+     "prima": {
+      "picco": -9.2,
+      "rms": -25.4,
+      "oltre": 0,
+      "acuti": -28.8
+     },
+     "dopo": {
+      "picco": -9.2,
+      "rms": -25.4,
+      "oltre": 0,
+      "acuti": -28.8
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "bicordo-mf": {
+     "prima": {
+      "picco": -14.9,
+      "rms": -35.2,
+      "oltre": 0,
+      "acuti": -26.9
+     },
+     "dopo": {
+      "picco": -14.9,
+      "rms": -35.2,
+      "oltre": 0,
+      "acuti": -26.9
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "triade-mf": {
+     "prima": {
+      "picco": -11.1,
+      "rms": -30.7,
+      "oltre": 0,
+      "acuti": -34.3
+     },
+     "dopo": {
+      "picco": -11.1,
+      "rms": -30.7,
+      "oltre": 0,
+      "acuti": -34.3
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     },
+     "coda": [
+      -11.1,
+      -26.0,
+      -57.8
+     ]
+    },
+    "cinque-mf": {
+     "prima": {
+      "picco": -9.3,
+      "rms": -30.0,
+      "oltre": 0,
+      "acuti": -40.0
+     },
+     "dopo": {
+      "picco": -9.3,
+      "rms": -30.0,
+      "oltre": 0,
+      "acuti": -40.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-mf": {
+     "prima": {
+      "picco": -9.8,
+      "rms": -30.4,
+      "oltre": 0,
+      "acuti": -38.5
+     },
+     "dopo": {
+      "picco": -9.8,
+      "rms": -30.4,
+      "oltre": 0,
+      "acuti": -38.5
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-f": {
+     "prima": {
+      "picco": -5.4,
+      "rms": -26.9,
+      "oltre": 0,
+      "acuti": -33.0
+     },
+     "dopo": {
+      "picco": -5.4,
+      "rms": -26.9,
+      "oltre": 0,
+      "acuti": -33.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "scala-mf": {
+     "prima": {
+      "picco": -7.8,
+      "rms": -25.3,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "dopo": {
+      "picco": -7.8,
+      "rms": -25.3,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "pedale-mf": {
+     "prima": {
+      "picco": -12.7,
+      "rms": -32.8,
+      "oltre": 0,
+      "acuti": -42.6
+     },
+     "dopo": {
+      "picco": -12.7,
+      "rms": -32.8,
+      "oltre": 0,
+      "acuti": -42.6
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    }
+   },
+   "byte": 2749080,
+   "ram": 113644884,
+   "primo": 793593
+  },
+  "D": {
+   "casi": {
+    "cadenza-pp": {
+     "prima": {
+      "picco": -20.5,
+      "rms": -38.0,
+      "oltre": 0,
+      "acuti": -38.4
+     },
+     "dopo": {
+      "picco": -20.5,
+      "rms": -38.0,
+      "oltre": 0,
+      "acuti": -38.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-mf": {
+     "prima": {
+      "picco": -11.0,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -34.4
+     },
+     "dopo": {
+      "picco": -11.0,
+      "rms": -28.5,
+      "oltre": 0,
+      "acuti": -34.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "cadenza-f": {
+     "prima": {
+      "picco": -7.1,
+      "rms": -25.0,
+      "oltre": 0,
+      "acuti": -30.3
+     },
+     "dopo": {
+      "picco": -7.1,
+      "rms": -25.0,
+      "oltre": 0,
+      "acuti": -30.3
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "bicordo-mf": {
+     "prima": {
+      "picco": -12.1,
+      "rms": -32.9,
+      "oltre": 0,
+      "acuti": -30.0
+     },
+     "dopo": {
+      "picco": -12.1,
+      "rms": -32.9,
+      "oltre": 0,
+      "acuti": -30.0
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "triade-mf": {
+     "prima": {
+      "picco": -8.7,
+      "rms": -32.0,
+      "oltre": 0,
+      "acuti": -34.1
+     },
+     "dopo": {
+      "picco": -8.7,
+      "rms": -32.0,
+      "oltre": 0,
+      "acuti": -34.1
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     },
+     "coda": [
+      -14.8,
+      -30.5,
+      -61.0
+     ]
+    },
+    "cinque-mf": {
+     "prima": {
+      "picco": -10.6,
+      "rms": -30.5,
+      "oltre": 0,
+      "acuti": -41.8
+     },
+     "dopo": {
+      "picco": -10.6,
+      "rms": -30.5,
+      "oltre": 0,
+      "acuti": -41.8
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-mf": {
+     "prima": {
+      "picco": -10.2,
+      "rms": -30.7,
+      "oltre": 0,
+      "acuti": -38.3
+     },
+     "dopo": {
+      "picco": -10.2,
+      "rms": -30.7,
+      "oltre": 0,
+      "acuti": -38.3
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "sette-f": {
+     "prima": {
+      "picco": -6.4,
+      "rms": -27.7,
+      "oltre": 0,
+      "acuti": -33.3
+     },
+     "dopo": {
+      "picco": -6.4,
+      "rms": -27.7,
+      "oltre": 0,
+      "acuti": -33.3
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "scala-mf": {
+     "prima": {
+      "picco": -7.8,
+      "rms": -25.1,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "dopo": {
+      "picco": -7.8,
+      "rms": -25.1,
+      "oltre": 0,
+      "acuti": -27.2
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    },
+    "pedale-mf": {
+     "prima": {
+      "picco": -12.4,
+      "rms": -34.4,
+      "oltre": 0,
+      "acuti": -42.4
+     },
+     "dopo": {
+      "picco": -12.4,
+      "rms": -34.4,
+      "oltre": 0,
+      "acuti": -42.4
+     },
+     "interviene": false,
+     "guadagno": {
+      "giu": 0,
+      "su": 0
+     }
+    }
+   },
+   "byte": 6050496,
+   "ram": 224045252,
+   "primo": 1642737
+  }
+ }
+}

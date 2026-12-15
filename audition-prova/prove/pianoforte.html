@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Il pianoforte dell’app · ascolto</title>
+<style>
+html,body{touch-action:manipulation}
+body{font-family:Georgia,serif;background:#f3ece1;color:#2b2520;margin:0 auto;padding:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));max-width:680px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1{font-size:21px;margin:4px 0}h2{font-size:17px;margin:22px 0 6px}p{margin:6px 0}.muted{color:#6b6157;font-size:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #b9ab98;background:#fffaf2;color:#2b2520;-webkit-tap-highlight-color:transparent}
+button.on{background:#2b2520;color:#fffaf2;border-color:#2b2520}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pianos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.piano{position:relative;overflow:hidden;min-height:56px;text-align:left;display:flex;gap:10px;align-items:center}
+.piano b{font-size:20px}.piano small{font-size:14px;line-height:1.15}
+.piano.loading{background:linear-gradient(90deg,#e7b66a var(--f,0%),#fffaf2 var(--f,0%));color:#2b2520;border-color:#b9ab98}
+#demos{display:grid;grid-template-columns:1fr 1fr;gap:8px}#demos button{text-align:left}
+#card{background:#fffaf2;border:1px solid #d8ccba;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}td,th{padding:3px 4px;border-bottom:1px solid #e6dccb;text-align:left}th{font-weight:normal;color:#6b6157}
+.bad{color:#a3271b}.live{min-height:2.6em;font-size:14px}
+#kb{position:relative;height:150px;margin-top:8px;touch-action:none}
+.key{position:absolute;top:0;padding:0;border-radius:0 0 6px 6px;min-height:0}
+.key.white{height:100%;background:#fffdf8;border:1px solid #8d8173}.key.black{height:60%;background:#2b2520;border-color:#2b2520;z-index:2}
+.key.down{background:#e7b66a}
+details{margin-top:18px}summary{font-size:17px;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.set{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:15px}
+audio{width:100%;margin:4px 0}
+</style></head><body>
+<h1>Il pianoforte dell’app</h1>
+<p class="muted">Prova separata dall’app: suona qui, in tempo reale, come negli esercizi. In cuffia, poi dall’altoparlante dell’iPhone. Io non posso ascoltare: i numeri sono misure, il giudizio è tuo.</p>
+
+<h2>1 · Pianoforte</h2>
+<div id="pianos"></div>
+<div id="card"></div>
+
+<h2>2 · Forza</h2>
+<div id="dyn" class="row"></div>
+
+<h2>3 · Esempi</h2>
+<p class="muted">Tocca un esempio, poi un altro pianoforte: lo stesso esempio riparte lì.</p>
+<div id="demos"></div>
+<div class="row" style="margin-top:8px"><button id="stop">■ Ferma</button></div>
+
+<h2>4 · Tastiera</h2>
+<div class="row"><button id="ped">Pedale: su</button><span class="muted">Più dita insieme. A non ha pedale.</span></div>
+<div id="kb"></div>
+
+<details><summary>Regolazioni del fonico (B, C, D)</summary>
+<div class="set">
+<span>Sala</span><div id="room" class="row"></div>
+<span>Accordi alleggeriti</span><div id="chords" class="row"></div>
+<span>Strati di dinamica</span><div id="xfade" class="row"></div>
+<span>Stereo costruito (B, C)</span><div id="width" class="row"></div>
+</div>
+<p class="muted">«Accordi alleggeriti»: più note insieme, ogni nota un poco più leggera e più piano, come fa la mano. «Stereo costruito»: gravi a sinistra, acuti a destra, come li sente chi suona.</p>
+</details>
+
+<h2>5 · Un brano preparato: interpretazione scritta nota per nota</h2>
+<p class="muted">Chopin, Preludio op. 28 n. 7. Per i brani preparati prima (non per questo pianoforte in tempo reale). Qui è reso con il Salamander intero: il suono definitivo lo fa Pianoteq sul tuo server, dallo stesso MIDI.</p>
+<div class="row"><button data-clip="pianoforte/pianoteq/chopin-28-7-interpretato.mp3">▶ Interpretato</button><button data-clip="pianoforte/pianoteq/chopin-28-7-meccanico.mp3">▶ Meccanico (stesse note)</button><button id="clipstop">■</button></div>
+<p class="muted">Controlli superati: 12 su 12 (note della partitura, culmine alla battuta 12, canto sopra le altre voci, respiro a ogni gesto, pedali). <a href="pianoforte/pianoteq/chopin-28-7-interpretato.mid" download>MIDI per Pianoteq</a> · <a href="pianoforte/pianoteq/chopin-28-7-misure.json">misure</a></p>
+
+
+<h2>Che cosa ti chiedo</h2>
+<p>1. Il 7 note in <i>mf</i> e in <i>f</i>: in A si impasta? In C e D le note si distinguono?<br>
+2. La cadenza in <i>pp</i>: in C è un vero pianissimo o un mezzoforte abbassato?<br>
+3. C o D: lo stereo vero vale il doppio del peso?<br>
+4. Sala: spenta, leggera o media?<br>
+5. Tastiera: il tasto risponde subito? Lo smorzatore è naturale?</p>
+<p class="muted">Campioni: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0, tagliati, accordati e compressi. Documento: docs/tecnica/pianoforte-app.md.</p>
+<script src="pianoforte/tone.js"></script>
+<script src="pianoforte/motore.js"></script>
+<script src="pianoforte/oggi.js"></script>
+<script src="pianoforte/pagina.js"></script>
+<script>
+// I file si leggono con fetch e arrayBuffer: è il solo modo che funziona anche nel visore (registro tecnico, 9 dic.).
+(function () {
+  let el = null; const cache = {};
+  const stop = () => { if (el) { el.pause(); el = null; } document.querySelectorAll('[data-clip]').forEach((b) => b.classList.remove('on')); };
+  document.querySelectorAll('[data-clip]').forEach((b) => {
+    cache[b.dataset.clip] = fetch(b.dataset.clip).then((r) => r.arrayBuffer()).then((ab) => URL.createObjectURL(new Blob([ab], { type: 'audio/mpeg' })));
+    b.addEventListener('click', async () => { const was = b.classList.contains('on'); stop(); if (was) return; b.classList.add('on'); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} el = new Audio(await cache[b.dataset.clip]); el.onended = stop; el.play(); });
+  });
+  document.getElementById('clipstop').addEventListener('click', stop);
+})();
+</script>
+</body></html>
