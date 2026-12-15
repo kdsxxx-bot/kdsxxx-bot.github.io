@@ -89,6 +89,7 @@ button:focus-visible { outline: 2px solid var(--subject-text); outline-offset: 2
 .gmenu button[aria-checked='true'] { font-weight: 600; }
 .gmenu button i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; }
 .gmenu button[aria-pressed='true'] i { background: var(--subject); border-color: var(--subject); }
+.gmenu .all-off { border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; margin-top: 4px; color: var(--subject-text); }
 .gmenu button[data-level='tenue'] i { background: color-mix(in srgb, var(--subject) 40%, transparent); }
 .gmenu button.hot { background: var(--subject-text); color: var(--on-accent); box-shadow: 0 0 0 2px var(--subject-text); }
 .seg button { flex: 1; padding: 0 6px; font-size: 14px; }
@@ -200,6 +201,7 @@ dialog .row { margin-top: 12px; }
           <button role="menuitemcheckbox" data-aid="band" aria-pressed="true"><i></i>Fascia</button>
           <button role="menuitemcheckbox" data-aid="circle" aria-pressed="true"><i></i>Cerchio</button>
           <button role="menuitemcheckbox" data-aid="drone" aria-pressed="false"><i></i>Bordone</button>
+          <button role="menuitem" id="noAids" class="all-off">Nessun aiuto visivo</button>
         </div>
       </div>
     </div>
@@ -545,7 +547,7 @@ function draw(now) {
     g2.beginPath(); g2.moveTo(k.x + Math.cos(a) * k.r * 0.25, k.y + Math.sin(a) * k.r * 0.25); g2.lineTo(k.x + Math.cos(a) * k.r * 0.7, k.y + Math.sin(a) * k.r * 0.7); g2.stroke(); g2.lineCap = 'butt';
   }
   // Il dito sulla banda: una tacca colorata.
-  if (S.down && S.input === 'band') {
+  if (S.down && S.input === 'band' && S.ticks !== 'flat') {
     const y = yOf(S.finger);
     g2.fillStyle = C.subText; rrect(bx - 4, y - 3, bw + 8, 6, 3); g2.fill();
   }
@@ -961,7 +963,7 @@ document.querySelectorAll('#durMenu button').forEach((it) => it.addEventListener
   if (ctx && S.state !== 'centered') playTarget();
 }));
 glissMenu($('#durBtn'), $('#durMenu'), { tap: nextOf });
-document.querySelectorAll('#aids button').forEach((b) => b.addEventListener('click', () => {
+document.querySelectorAll('#aids button[data-aid]').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.aid; S.aids[k] = !S.aids[k]; b.setAttribute('aria-pressed', String(S.aids[k]));
   if (k === 'band' && S.aids.band) { S.bandLevel = 2; S.cleanRun = 0; bandChip(); }
   if (k === 'drone') droneSync();
@@ -983,6 +985,13 @@ document.querySelectorAll('#tolMenu button').forEach((it) => it.addEventListener
 }));
 glissMenu($('#tolBtn'), $('#tolMenu'), { tap: nextOf });
 glissMenu($('#aidBtn'), $('#aids'), { multi: true });
+// Un comando solo per spegnere ogni aiuto visivo (Sandro, 15 dic.): fascia, cerchio, tacche e segno del dito.
+// La nota centrata si riconosce lo stesso: anello verde e parola «centrata» solo alla fine.
+$('#noAids').addEventListener('click', () => {
+  for (const k of ['band', 'circle']) if (S.aids[k]) document.querySelector(`#aids button[data-aid="${k}"]`).click();
+  const flat = document.querySelector('#ticks button[data-t="flat"]'); if (flat.getAttribute('aria-checked') !== 'true') flat.click();
+  $('#aids').hidden = true; document.querySelectorAll('#aids .hot').forEach((x) => x.classList.remove('hot'));
+});
 // Avvio (Sandro, 15 dic.): «auto» = la nota nuova parte da sola dopo «centrata»; «a mano» = aspetta «Ascolta».
 // La prima nota aspetta sempre l'allievo.
 $('#autoBtn').addEventListener('click', (e) => {
