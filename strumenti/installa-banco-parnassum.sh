@@ -11,8 +11,10 @@ say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 
 # 1. Già installato? Allora basta riaccenderlo.
 if [ -f "$DIR/.runner" ]; then
-  say "L'esecutore c'è già: lo riaccendo."
-  cd "$DIR" && sudo ./svc.sh start || true
+  say "L'esecutore c'è già: lo installo come servizio (se manca) e lo riaccendo."
+  cd "$DIR"
+  sudo ./svc.sh status >/dev/null 2>&1 || sudo ./svc.sh install "$USER"
+  sudo ./svc.sh start || true
   sudo ./svc.sh status | head -5
   say "Fatto. Su GitHub, in Runners, «$NOME» deve avere il pallino verde."
   exit 0
