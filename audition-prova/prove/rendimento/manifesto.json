@@ -264,6 +264,34 @@
      "meanBeat": 0.5148,
      "nominalBeat": 0.5172
     }
+   },
+   {
+    "file": "chopin-e-incisione-vera.mp3",
+    "label": "Per confronto · incisione vera",
+    "seconds": 18.23,
+    "bars": [
+     {
+      "bar": 0,
+      "t": 0.25
+     },
+     {
+      "bar": 1,
+      "t": 2.25
+     },
+     {
+      "bar": 2,
+      "t": 6.15
+     },
+     {
+      "bar": 3,
+      "t": 10.33
+     },
+     {
+      "bar": 4,
+      "t": 14.5
+     }
+    ],
+    "what": "Lo stesso passo suonato da un pianista: Musopen, «The Complete Chopin Collection», licenza CC0 (archive.org). Allineata alla partitura in automatico e tagliata alla battuta 5; più lenta delle rese, che seguono il metronomo di Chopin (116)."
    }
   ]
  },
@@ -672,23 +700,23 @@
     "file": "bach-a-archi.mp3",
     "label": "Nuovo A · orchestra d’archi",
     "what": "Quattro leggii, ognuno con la sua voce della partitura (oggi: tre fasce per registro). Due dinamiche sfumate, legato fra le note, arcata che respira, fraseggio dei due versi del corale, ritardando sull’ultima cadenza, sala.",
-    "seconds": 19.966,
+    "seconds": 19.483,
     "beats": [
      0.12,
-     1.123,
-     2.121,
-     3.111,
-     4.103,
-     5.093,
-     6.086,
-     7.092,
-     8.114,
-     9.12,
-     10.114,
-     11.145,
-     12.262,
-     13.505,
-     14.968
+     1.047,
+     1.971,
+     2.887,
+     3.803,
+     4.728,
+     5.733,
+     6.916,
+     8.11,
+     9.077,
+     9.995,
+     10.949,
+     11.983,
+     13.132,
+     14.485
     ],
     "bars": [
      {
@@ -697,47 +725,47 @@
      },
      {
       "bar": 2,
-      "t": 4.103
+      "t": 3.803
      },
      {
       "bar": 3,
-      "t": 8.114
+      "t": 8.11
      },
      {
       "bar": 4,
-      "t": 12.262
+      "t": 11.983
      }
     ],
     "guard": {
      "notes": 76,
      "maxMicroMs": 23.8,
-     "beatSpread": 0.104,
-     "meanBeat": 1.0118,
+     "beatSpread": 0.208,
+     "meanBeat": 0.9886,
      "nominalBeat": 1.0
     },
-    "marker": 14.878
+    "marker": 14.395
    },
    {
     "file": "bach-b-violino-solo.mp3",
     "label": "Nuovo B · violino solo sul canto",
     "what": "Come A, ma il soprano è un violino solo: più vicino a un quartetto. I campioni liberi non hanno viola e violoncello soli.",
-    "seconds": 19.966,
+    "seconds": 19.483,
     "beats": [
      0.12,
-     1.123,
-     2.121,
-     3.111,
-     4.103,
-     5.093,
-     6.086,
-     7.092,
-     8.114,
-     9.12,
-     10.114,
-     11.145,
-     12.262,
-     13.505,
-     14.968
+     1.047,
+     1.971,
+     2.887,
+     3.803,
+     4.728,
+     5.733,
+     6.916,
+     8.11,
+     9.077,
+     9.995,
+     10.949,
+     11.983,
+     13.132,
+     14.485
     ],
     "bars": [
      {
@@ -746,47 +774,47 @@
      },
      {
       "bar": 2,
-      "t": 4.103
+      "t": 3.803
      },
      {
       "bar": 3,
-      "t": 8.114
+      "t": 8.11
      },
      {
       "bar": 4,
-      "t": 12.262
+      "t": 11.983
      }
     ],
     "guard": {
      "notes": 76,
      "maxMicroMs": 23.8,
-     "beatSpread": 0.104,
-     "meanBeat": 1.0118,
+     "beatSpread": 0.208,
+     "meanBeat": 0.9886,
      "nominalBeat": 1.0
     },
-    "marker": 14.878
+    "marker": 14.395
    },
    {
     "file": "bach-c-pianoforte.mp3",
     "label": "Nuovo C · lo stesso al pianoforte",
     "what": "La stessa interpretazione sul pianoforte nuovo, senza pedale: per confrontare i due organici della prova «La musica riposa qui?».",
-    "seconds": 19.966,
+    "seconds": 19.483,
     "beats": [
      0.12,
-     1.123,
-     2.121,
-     3.111,
-     4.103,
-     5.093,
-     6.086,
-     7.092,
-     8.114,
-     9.12,
-     10.114,
-     11.145,
-     12.262,
-     13.505,
-     14.968
+     1.047,
+     1.971,
+     2.887,
+     3.803,
+     4.728,
+     5.733,
+     6.916,
+     8.11,
+     9.077,
+     9.995,
+     10.949,
+     11.983,
+     13.132,
+     14.485
     ],
     "bars": [
      {
@@ -795,25 +823,25 @@
      },
      {
       "bar": 2,
-      "t": 4.103
+      "t": 3.803
      },
      {
       "bar": 3,
-      "t": 8.114
+      "t": 8.11
      },
      {
       "bar": 4,
-      "t": 12.262
+      "t": 11.983
      }
     ],
     "guard": {
      "notes": 76,
      "maxMicroMs": 23.8,
-     "beatSpread": 0.104,
-     "meanBeat": 1.0118,
+     "beatSpread": 0.208,
+     "meanBeat": 0.9886,
      "nominalBeat": 1.0
     },
-    "marker": 14.968
+    "marker": 14.485
    }
   ]
  }

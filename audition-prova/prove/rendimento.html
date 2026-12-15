@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rendimento espressivo · ascolto</title>
+<style>
+body{font-family:Georgia,serif;background:#f3ece1;color:#2b2520;margin:0;padding:16px;max-width:680px;margin:auto;-webkit-user-select:none;user-select:none}
+h1{font-size:21px;margin:4px 0}h2{font-size:18px;margin:22px 0 2px}p{margin:6px 0}.muted{color:#6b6157;font-size:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #b9ab98;background:#fffaf2;color:#2b2520}
+button.on{background:#a0451f;color:#fff;border-color:#a0451f}
+.v{border:1px solid #d8cbb8;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fffaf2}
+.v.today{background:#ece3d4}.v b{font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pick.on{background:#2f6b3a;border-color:#2f6b3a;color:#fff}.small{font-size:13px;color:#6b6157}
+label{font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+textarea{width:100%;height:120px;font-size:13px;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+</style></head><body>
+<h1>Rendimento espressivo · ascolto</h1>
+<p class="muted">Tre brani delle riserve. Per ognuno: <b>oggi</b> e le versioni <b>nuove</b>. Ascolta in cuffia e poi dall'altoparlante del telefono. Tocca «La migliore» sotto quella che preferisci; in fondo c'è il riepilogo da copiare. Le note e le durate sono sempre quelle della partitura: cambia solo come sono suonate.</p>
+<label><input type="checkbox" id="click"> con il battito (clic sui battiti scritti nel file)</label>
+<div id="list"></div>
+<h2>Riepilogo</h2><textarea id="sum" readonly></textarea>
+<script>
+const KEY = 'parnassum.prove.rendimento.v1';
+const votes = JSON.parse(localStorage.getItem(KEY) || '{}');
+const $ = (id) => document.getElementById(id);
+let ctx = null, playing = [], bufs = {}, DATA = [], lit = null;
+function stop(){ playing.forEach((s) => { try { s.stop(); } catch (e) {} }); playing = []; if (lit) lit.classList.remove('on'); lit = null; }
+async function buffer(file){
+  ctx = ctx || new AudioContext(); await ctx.resume();
+  if (!bufs[file]) bufs[file] = await ctx.decodeAudioData(await (await fetch('rendimento/' + file)).arrayBuffer());
+  return bufs[file];
+}
+// Suona [from, to) del file; fadeOut: dissolvenza di 150 ms prima di «to» (come il player dell'app).
+function seg(ab, when, from, to, fadeOut){
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = ab; s.connect(g); g.connect(ctx.destination);
+  if (from > 0) { g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(1, when + 0.02); }
+  if (fadeOut) { g.gain.setValueAtTime(1, when + (to - from) - 0.15); g.gain.linearRampToValueAtTime(0, when + (to - from)); }
+  s.start(when, from, to - from); playing.push(s);
+}
+function clicks(v, when, from, to){
+  if (!$('click').checked || !v.beats) return;
+  for (const b of v.beats) { if (b < from || b >= to) continue;
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 1500; const t = when + b - from;
+    g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.06); playing.push(o); }
+}
+async function play(v, mode, btn){
+  const same = lit === btn; stop(); if (same) return;
+  const ab = await buffer(v.file); const t0 = ctx.currentTime + 0.06, end = ab.duration;
+  lit = btn; btn.classList.add('on'); let total = end;
+  if (mode === 'all') { seg(ab, t0, 0, end); clicks(v, t0, 0, end); }
+  else if (mode === 'stop') { const m = v.marker - 0.03; seg(ab, t0, 0, m, true); clicks(v, t0, 0, m); total = m; }
+  else if (mode === 'context') { const m = v.cut - 0.03; seg(ab, t0, 0, m, true); clicks(v, t0, 0, m); total = m; }
+  else if (mode === 'part') { const m = v.cut - 0.03; seg(ab, t0, m, end); clicks(v, t0, m, end); total = end - m; }
+  else if (mode === 'both') { const m = v.cut - 0.03, pause = 1.0; seg(ab, t0, 0, m, true); seg(ab, t0 + m + pause, m, end); clicks(v, t0, 0, m); clicks(v, t0 + m + pause, m, end); total = end + pause; }
+  const mine = btn; setTimeout(() => { if (lit === mine) stop(); }, total * 1000 + 200);
+}
+function vote(piece, file){ votes[piece] = votes[piece] === file ? undefined : file; localStorage.setItem(KEY, JSON.stringify(votes)); render(); }
+function btn(text, fn, cls){ const b = document.createElement('button'); b.textContent = text; if (cls) b.className = cls; b.onclick = () => fn(b); return b; }
+function card(p, v, today){
+  const d = document.createElement('div'); d.className = 'v' + (today ? ' today' : '');
+  const h = document.createElement('div'); h.innerHTML = '<b></b>'; h.firstChild.textContent = v.label; d.append(h);
+  const w = document.createElement('p'); w.className = 'muted'; w.textContent = v.what; d.append(w);
+  const r = document.createElement('div'); r.className = 'row';
+  if (p.context) r.append(btn('▶ Tutto di seguito', (b) => play(v, 'all', b)), btn('▶ Contesto, pausa, parte', (b) => play(v, 'both', b)), btn('▶ Solo il contesto', (b) => play(v, 'context', b)), btn('▶ Solo la parte', (b) => play(v, 'part', b)));
+  else { r.append(btn('▶ Ascolta', (b) => play(v, 'all', b))); if (v.marker) r.append(btn('▶ Fermata prima dell’ultimo accordo', (b) => play(v, 'stop', b))); }
+  if (!p.context) r.append(btn('La migliore', () => vote(p.id, v.file), 'pick' + (votes[p.id] === v.file ? ' on' : '')));
+  d.append(r);
+  if (v.guard) { const s = document.createElement('p'); s.className = 'small';
+    s.textContent = 'Controllo: ' + v.guard.notes + ' note, tutte quelle della partitura · battito più mosso: ' + Math.round(v.guard.beatSpread * 100) + ' % · ' + v.beats.length + ' battiti e ' + v.bars.length + ' battute segnati nel file' + (v.cut ? ' · taglio a ' + v.cut.toFixed(3).replace('.', ',') + ' s' : '');
+    d.append(s); }
+  return d;
+}
+function render(){
+  $('list').replaceChildren(...DATA.flatMap((p) => {
+    const h = document.createElement('h2'); h.textContent = p.title; const s = document.createElement('p'); s.className = 'muted'; s.textContent = p.sub;
+    return [h, s, ...(p.today ? [card(p, p.today, true)] : []), ...p.variants.map((v) => card(p, v, false))];
+  }));
+  $('sum').value = 'Rendimento espressivo, ascolto\n' + DATA.filter((p) => !p.context).map((p) => {
+    const all = [p.today, ...p.variants]; const v = all.find((x) => x.file === votes[p.id]);
+    return p.title + ': ' + (v ? v.label : 'ancora da scegliere'); }).join('\n');
+}
+fetch('rendimento/manifesto.json?v=1').then((r) => r.json()).then((d) => { DATA = d; render(); });
+</script></body></html>
