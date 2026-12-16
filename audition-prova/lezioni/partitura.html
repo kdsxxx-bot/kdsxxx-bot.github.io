@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Prova · la partitura nelle schede</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* Prova (Sandro, 16 dic. 2026, 22:19–22:23): la partitura dentro le schede. Colori, caratteri e scheda come index.html;
+   la partitura come nel player delle voci (.vc-score, .vc-sheet, .vc-now di src/style.css). */
+:root{--bg:#f3ebdd;--fg:#1e2330;--card:#fcf8f0;--line:#a08f74;--accent:#9c4426;--sole:#c5963c;--muted:#545a68}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:620px;padding:16px 16px calc(32px + env(safe-area-inset-bottom));background:var(--bg);color:var(--fg);font:500 20px/1.35 Cormorant,Georgia,serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
+h1{font:400 24px/1.2 Marcellus,Georgia,serif;margin:8px 0 4px}h2{font:400 20px/1.25 Marcellus,Georgia,serif;margin:0}
+.nota{color:var(--muted);font-size:18px;margin:0 0 16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.c p{margin:6px 0 12px}.c em{font-weight:600;color:var(--accent)}
+.c .poi{color:var(--muted);font-size:18px;margin:10px 0 0;min-height:24px}
+.r{display:flex;align-items:center;gap:14px}
+button{flex:none;border:0;-webkit-tap-highlight-color:transparent;cursor:pointer}button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.play{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff}
+.play svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
+.occhio{width:48px;height:48px;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--fg);display:flex;align-items:center;justify-content:center}
+.occhio[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.occhio[hidden]{display:none}
+.parola{flex:1;min-width:0}.parola b{display:block;font:400 22px/1.2 Marcellus,Georgia,serif;min-height:27px}.barra{height:4px;border-radius:2px;background:#ddd0b8;margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--sole)}
+/* La partitura: scorre sotto la riga, si prende e si trascina. */
+.vc-score{touch-action:pan-y;cursor:grab;position:relative;overflow:hidden;border-radius:6px;margin:0 0 12px;height:var(--h)}
+.vc-score[hidden]{display:none}
+.vc-sheet{position:absolute;inset:0 auto 0 0;height:100%;will-change:transform;color:var(--fg)}
+.vc-sheet svg{display:block;height:100%;width:100%;color:inherit;fill:currentColor}
+.vc-sheet svg [stroke],.vc-sheet svg path{stroke:currentColor}
+.vc-sheet .mNum{display:none}
+.vc-now{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--accent);pointer-events:none}
+.vc-now::before{content:'';position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent)}
+.vc-score.is-held{cursor:grabbing}.vc-score.is-held .vc-now{width:4px;margin-left:-1px}
+/* In evidenza: il colore della materia. Mentre suona: un alone dietro la testa della nota. */
+.vc-sheet .ev{color:var(--accent);fill:var(--accent)}
+/* Scritta ma non suonata (la battuta continua oltre la corona): resta in ombra. */
+.vc-sheet .muta{opacity:.3}
+.vc-sheet .alone{fill:var(--sole);stroke:none;opacity:0;transition:opacity .08s}
+.vc-sheet .suona>.alone{opacity:.6}
+@media (prefers-reduced-motion:reduce){.vc-sheet .alone{transition:none}}
+</style></head><body>
+<h1>La partitura nelle schede</h1>
+<p class="nota">Prova su due schede. Prima si ascolta; al riascolto compaiono le note.</p>
+<main id="m"></main>
+<script type="module">
+const P='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>',S='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const OCCHIO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const get=async u=>(await fetch(u)).json();
+const [man,part]=await Promise.all([get('manifest.json'),get('partiture/manifest.json')]);
+// Le due schede della prova: testi e parole come in index.html.
+const e1=man.esempi.find(e=>e.id==='3-3-3'),cor=await get('corali/bwv144.3/manifest.json'),b=cor.voci[3].note;
+const parole=['riposa','riposa','tira','riposa','si allontana','riposa',null,'tira','riposa'];
+const items=[{...e1,src:'3-3-3.mp3',capo:`${e1.gradus.split(' · ')[0]} · Scheda ${e1.scheda} · ${e1.titolo}`},
+ {id:'bwv144.3',capo:`III.2 · Scheda 5 · In un corale · ${cor.opera}`,testo:'Ora un corale di Bach. Gli accordi cambiano più in fretta, ma i compiti sono gli stessi tre. Alla corona la frase riposa.',src:'corali/bwv144.3/tutto.mp3',secondi:cor.secondi,
+  segni:b.map((n,i)=>[n[0],(b[i+1]||[n[1]])[0],parole[i]??''])}];
+const esc=t=>t.replace(/\*(.+?)\*/g,'<em>$1</em>');
+// Come src/platform/voices.ts: dove sta la musica al secondo t (ascissa 0–1), il contrario, e l'ultimo attacco.
+function scoreX(a,t){if(t<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(t<a[i][0])return a[i-1][1]+(t-a[i-1][0])/(a[i][0]-a[i-1][0])*(a[i][1]-a[i-1][1]);return a[a.length-1][1]}
+function timeAtX(a,x){if(x<=a[0][1])return 0;for(let i=1;i<a.length;i++)if(x<a[i][1])return a[i-1][0]+(x-a[i-1][1])/(a[i][1]-a[i-1][1])*(a[i][0]-a[i-1][0]);return a[a.length-1][0]}
+function snapTime(a,t){let best=0;for(const [s] of a)if(s<=t+.08)best=s;return Math.max(0,best-.05)}
+const au=new Audio();let on=null;const m=document.getElementById('m');
+function place(o,t){o.at=t;const box=o.score,h=box.clientHeight;if(!h)return;const w=h*o.p.rapporto,view=box.clientWidth,x=scoreX(o.p.ascisse,t)*w;
+ const shift=Math.max(0,Math.min(w-view,x-view*.4));o.sheet.style.width=w+'px';o.sheet.style.transform=`translateX(${-shift}px)`;o.now.style.transform=`translateX(${x-shift}px)`;
+ for(const n of o.note){const s=on===o&&t>=n.on-.03&&t<n.off;if(s!==n.s){n.s=s;n.g.classList.toggle('suona',s)}}}
+function vedi(o,si){o.vista=si;o.score.hidden=!si;o.eye.setAttribute('aria-pressed',String(si));o.eye.setAttribute('aria-label',si?'Nascondi le note':'Mostra le note');if(si)place(o,o.at)}
+function stop(fine){au.pause();const o=on;on=null;if(!o)return;o.btn.innerHTML=P;o.btn.setAttribute('aria-label','Ascolta');o.bar.style.width='0';o.w.textContent='';
+ // Finito il primo ascolto compaiono l'occhio e la partitura: l'orecchio ha già lavorato da solo.
+ if(fine&&!o.sentita){o.sentita=true;o.eye.hidden=false;o.poi.textContent='Riascolta: ora con le note.';vedi(o,true)}
+ place(o,fine?0:o.at)}
+async function card(e){const d=document.createElement('section');d.className='c';d.dataset.id=e.id;const p=part[e.id];
+ d.innerHTML=`<h2>${e.capo}</h2><p>${esc(e.testo)}</p><div class="vc-score" role="img" aria-label="Partitura" hidden style="--h:min(44dvh,${48+56*p.righi}px)"><div class="vc-sheet"></div><span class="vc-now" aria-hidden="true"></span></div><div class="r"><button class="play" aria-label="Ascolta">${P}</button><div class="parola"><b></b><div class="barra"><i></i></div></div><button class="occhio" aria-pressed="false" aria-label="Mostra le note" hidden>${OCCHIO}</button></div><p class="poi" aria-live="polite"></p>`;
+ const o={e,p,btn:d.querySelector('.play'),bar:d.querySelector('i'),w:d.querySelector('.parola b'),eye:d.querySelector('.occhio'),poi:d.querySelector('.poi'),score:d.querySelector('.vc-score'),sheet:d.querySelector('.vc-sheet'),now:d.querySelector('.vc-now'),at:0,sentita:false,vista:false,note:[]};
+ o.sheet.innerHTML=await (await fetch('partiture/'+p.file)).text();
+ for(const [id,a,z,q,ev] of p.note){const g=o.sheet.querySelector('#'+CSS.escape(id));if(ev)g.classList.add('ev');o.note.push({g,on:a,off:z,q,s:false})}
+ for(const id of p.mute||[])o.sheet.querySelector('#'+CSS.escape(id)).classList.add('muta');
+ // Un accordo tutto in evidenza porta il colore anche sul gambo.
+ for(const c of o.sheet.querySelectorAll('.chord'))if([...c.querySelectorAll('.note')].every(n=>n.classList.contains('ev')))c.classList.add('ev');
+ o.btn.onclick=()=>{if(on===o){stop(false);return}stop(false);on=o;au.src=e.src;au.currentTime=o.at;au.play().catch(()=>stop(false));o.btn.innerHTML=S;o.btn.setAttribute('aria-label','Ferma')};
+ o.eye.onclick=()=>vedi(o,!o.vista);
+ // La partitura si prende e si trascina (come nel player delle voci): la riga va dove va il dito; lasciata, si riparte dall'ultimo attacco.
+ let drag=null;const tAt=x=>{const r=o.sheet.getBoundingClientRect();return timeAtX(p.ascisse,(x-r.left)/r.width)};
+ o.score.addEventListener('pointerdown',v=>{if(drag)return;drag={id:v.pointerId,x0:v.clientX,from:scoreX(p.ascisse,o.at),w:o.sheet.getBoundingClientRect().width,moved:false,suonava:on===o&&!au.paused};o.score.setPointerCapture(v.pointerId)});
+ o.score.addEventListener('pointermove',v=>{if(!drag||v.pointerId!==drag.id)return;const dx=v.clientX-drag.x0;if(!drag.moved){if(Math.abs(dx)<6)return;drag.moved=true;if(drag.suonava)au.pause();o.score.classList.add('is-held')}place(o,tAt(v.clientX))});
+ const lascia=v=>{if(!drag||v.pointerId!==drag.id)return;const g=drag;drag=null;o.score.classList.remove('is-held');if(v.type==='pointercancel'&&!g.moved)return;const t=snapTime(p.ascisse,g.moved?o.at:tAt(v.clientX));place(o,t);if(on===o){au.currentTime=t;if(g.suonava)au.play()}};
+ o.score.addEventListener('pointerup',lascia);o.score.addEventListener('pointercancel',lascia);
+ new ResizeObserver(()=>place(o,o.at)).observe(o.score);
+ // Le teste delle note ricevono un alone, che si accende mentre la nota suona. Si misura con la partitura visibile.
+ o.aloni=()=>{if(o.fatti)return;o.fatti=true;for(const n of o.note){const k=n.g.querySelector('.notehead').getBBox(),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','alone');c.setAttribute('cx',k.x+k.width/2);c.setAttribute('cy',k.y+k.height/2);c.setAttribute('r',k.width*.95);n.g.prepend(c)}};
+ new ResizeObserver(()=>{if(o.score.clientHeight)o.aloni()}).observe(o.score);
+ cards.push(o);return d}
+const cards=[];
+for(const e of items)m.append(await card(e));
+au.onended=()=>stop(true);
+function disegna(){if(!on)return;const x=au.currentTime,o=on;o.bar.style.width=Math.min(100,x/o.e.secondi*100)+'%';const s=o.e.segni.find(s=>x>=s[0]-.03&&x<s[1]);const w=s?s[2]:'';if(o.w.textContent!==w)o.w.textContent=w;if(o.vista)place(o,x);else o.at=x}
+(function t(){if(on&&!au.paused)disegna();requestAnimationFrame(t)})();
+au.addEventListener('seeked',disegna);
+// Per le prove automatiche del banco.
+window.__lezioni={au,cards,disegna};
+</script></body></html>

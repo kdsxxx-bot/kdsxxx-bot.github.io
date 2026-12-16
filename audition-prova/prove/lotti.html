@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Musica da approvare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:620px;padding:16px 16px calc(32px + env(safe-area-inset-bottom));background:#f3ebdd;color:#1e2330;font:500 20px/1.35 Cormorant,Georgia,serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+h1{font:400 24px/1.2 Marcellus,Georgia,serif;margin:8px 0 4px}h2{font:400 20px/1.25 Marcellus,Georgia,serif;margin:0}
+.nota{color:#545a68;font-size:18px;margin:0 0 16px}
+details{border-top:1px solid #cbbfa9}summary{font:400 20px/1.25 Marcellus,Georgia,serif;min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px}details[open]>summary::after{content:"–"}
+summary small{font:500 17px/1 Cormorant,Georgia,serif;color:#545a68}
+.c{background:#fcf8f0;border:1px solid #a08f74;border-radius:16px;padding:16px;margin:0 0 14px}
+.c p{margin:6px 0 10px}.c em{font-weight:600;color:#9c4426}.dom{border-left:3px solid #c5963c;padding-left:10px;font-size:19px}.per{color:#545a68;font-size:18px}
+.r{display:flex;align-items:center;gap:14px}
+button{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#9c4426;color:#fff;-webkit-tap-highlight-color:transparent;cursor:pointer}button:focus-visible{outline:3px solid #1e2330;outline-offset:2px}
+button svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
+.parola{flex:1;min-width:0}.parola b{display:block;font:400 20px/1.2 Marcellus,Georgia,serif;min-height:25px}.barra{position:relative;height:4px;border-radius:2px;background:#ddd0b8;margin-top:8px}.barra i{display:block;height:100%;width:0;border-radius:2px;background:#c5963c}.barra u{position:absolute;top:-4px;width:2px;height:12px;background:#1e2330}
+</style></head><body>
+<h1>Musica da approvare</h1>
+<p class="nota" id="suono">In preparazione con Pianoteq.</p>
+<main id="m"></main>
+<script type="module">
+// Pagina d'ascolto dei lotti (Sandro, 16 dic. 2026, 20:21). Legge lotti/manifest.json, scritto dal motore sul server
+// (scripts/repertorio/rendi_lotti.py campione): solo passi resi con Pianoteq e con i controlli automatici a posto.
+// Per primi un passo per tipo di rischio; poi due per lotto. Che cosa ascoltare: docs/repertorio/ascolto-a-campione.md.
+const P='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>',S='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const m=document.getElementById('m'),nota=document.getElementById('suono');
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*(.+?)\*/g,'<em>$1</em>');
+let man=null;try{const r=await fetch('lotti/manifest.json',{cache:'no-store'});if(r.ok)man=await r.json()}catch{}
+const au=new Audio();let on=null;
+function stop(){au.pause();if(on){on.btn.innerHTML=P;on.btn.setAttribute('aria-label','Ascolta');on.bar.style.width='0';on.w.textContent=''}on=null}
+function card(e){const d=document.createElement('section');d.className='c';
+ d.innerHTML=`<h2>${esc(e.titolo)}</h2>${e.testo?`<p>${esc(e.testo)}</p>`:''}${e.perche?`<p class="per">${esc(e.perche)}</p>`:''}${e.dom?`<p class="dom">${esc(e.dom)}</p>`:''}<div class="r"><button aria-label="Ascolta">${P}</button><div class="parola"><b></b><div class="barra"><i></i>${e.marker&&e.secondi&&e.marker>1?`<u style="left:${(e.marker/e.secondi*100).toFixed(1)}%"></u>`:''}</div></div></div>`;
+ const o={e,btn:d.querySelector('button'),bar:d.querySelector('i'),w:d.querySelector('.parola b')};
+ o.btn.onclick=()=>{if(on===o){stop();return}stop();on=o;au.src=e.src;au.play().catch(()=>stop());o.btn.innerHTML=S;o.btn.setAttribute('aria-label','Ferma')};return d}
+au.onended=stop;(function t(){if(on&&!au.paused){const x=au.currentTime,e=on.e;on.bar.style.width=Math.min(100,x/(e.secondi||au.duration||1)*100)+'%';
+ const s=(e.segni||[]).find(s=>x>=s[0]-.03&&x<s[1]);const w=s?s[2]:(e.marker>1?(x<e.marker-.05?'contesto':'da qui la domanda'):'');if(on.w.textContent!==w)on.w.textContent=w}requestAnimationFrame(t)})();
+const sez=(t,apri,piccolo)=>{const d=document.createElement('details');d.open=apri;d.innerHTML=`<summary>${esc(t)}${piccolo?` <small>${esc(piccolo)}</small>`:''}</summary>`;m.append(d);return d};
+const NOME={'corali-inni':'Corali e inni','melodie':'Melodie'};
+if(man&&man.motore==='pianoteq'){
+ const voci=man.daAscoltare||[];
+ nota.textContent=voci.length?'Suono: Pianoteq. Niente è approvato finché non lo dici tu.':'In preparazione con Pianoteq.';
+ const vista=e=>({titolo:`${e.titolo} · battute ${e.battute[0]}–${e.battute[e.battute.length-1]}`,perche:(e.perche||[]).join(' · '),dom:(e.domande||[]).filter(d=>d.testo).map(d=>d.testo+(d.risposta!==undefined?` → *${d.risposta}*`:'')).slice(0,3).join(' · '),src:'lotti/'+e.file,secondi:e.secondi,marker:e.marker});
+ const primi=voci.filter(e=>e.dove==='primi');
+ if(primi.length){const a=sez('Per primi',true,`${primi.length} passi, uno per tipo di rischio`);primi.forEach(e=>a.append(card(vista(e))))}
+ for(const g of Object.keys(man.lotti||{})){for(const [n,st] of Object.entries(man.lotti[g])){const ps=voci.filter(e=>e.gruppo===g&&e.dove==='lotto'&&String(e.lotto)===n);if(!ps.length)continue;
+  const d=sez(`${NOME[g]||g} · lotto ${n}`,false,`resi ${st.resi} di ${st.passi}`);ps.forEach(e=>d.append(card(vista(e))))}}
+ for(const l of man.lezioni||[]){let x=null;try{const r=await fetch('lotti/'+l.manifest,{cache:'no-store'});if(r.ok)x=await r.json()}catch{}
+  if(!x||x.motore!=='pianoteq'||!(x.esempi||[]).length)continue;const base='lotti/'+l.manifest.replace('manifest.json','');
+  const d=sez('Lezioni · '+(x.esempi[0].gradus||l.gruppo).split(' · ')[0].replace(/\.\d+$/,''),false,`${x.esempi.length} esempi`);
+  x.esempi.forEach(e=>d.append(card({titolo:`${(e.gradus||'').split(' · ')[0]} · ${/^\d/.test(e.scheda)?'scheda '+e.scheda:e.scheda} · ${e.titolo}`,testo:e.testo==='—'?'':e.testo,src:base+(e.file||e.id+'.mp3'),secondi:e.secondi,segni:e.segni})))}
+}
+</script></body></html>
