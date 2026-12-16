@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Le voci · prova · Parnassum M∂ster</title>
-    <script type="module" crossorigin src="./assets/voci-D5Reo6He.js"></script>
+    <script type="module" crossorigin src="./assets/voci-D1J3vsKO.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-BocUdASs.js">
-    <link rel="modulepreload" crossorigin href="./assets/theme-DNNUjlkc.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-DIFS4Slk.js">
     <link rel="modulepreload" crossorigin href="./assets/tessere-aP1uQSeo.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-DNE0x38W.js">
     <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
     <link rel="modulepreload" crossorigin href="./assets/trialLogUi-B_dlrYFr.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-omzTCA2u.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-f90Lq5EI.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -25,7 +25,11 @@
         </div>
         <p id="vcTitle" class="vc-title"></p>
         <p id="vcText" class="intro-text vc-text" aria-live="polite"></p>
-        <div id="vcLanes" class="vc-lanes"></div>
+        <div id="vcSteps" class="vc-steps" hidden>
+          <button type="button" data-step="0">1 · Tutte le voci</button>
+          <button type="button" data-step="1">2 · Ne manca una</button>
+        </div>
+        <div id="vcLanes" class="vc-lanes"><div id="vcScore" class="vc-score" role="img" aria-label="Partitura"><div id="vcSheet" class="vc-sheet"></div><span class="vc-now" aria-hidden="true"></span></div></div>
         <button id="vcPlay" class="primary play-word vc-play">▶ Ascolta</button>
         <div class="row-btns vc-row">
           <button id="vcAll" class="small">Tutte le voci</button>
