@@ -1,0 +1,5 @@
+Accurate-Salamander Grand Piano 6.3, di Chisato Yamauchi, dal Salamander Grand Piano V3 di Alexander Holm (Yamaha C5).
+Licenza: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Fonte: https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/
+Modifiche: quattro dei sedici strati (v3 pp, v6 p, v9 mf, v12 f), una nota ogni terza minore, stereo, tagliati, accordati,
+allineati e compressi (scripts/repertorio/pianoforte_liberi.py).
