@@ -1,6 +1,6 @@
 {
  "id": "bwv140.7",
- "impronta": "045883784c2e",
+ "impronta": "3cf875182964",
  "titolo": "Wachet auf, ruft uns die Stimme",
  "opera": "dalla Cantata BWV 140",
  "compositore": "Johann Sebastian Bach",
@@ -679,5 +679,6 @@
   "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
   "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
   "strumento": "Pianoteq, HB Steinway D Prelude"
- }
+ },
+ "tutto": "tutto.mp3"
 }
