@@ -1,9 +1,10 @@
 {
  "id": "bwv244.44",
- "impronta": "feb869483c2e",
+ "impronta": "2e995e3d1630",
  "titolo": "Befiehl du deine Wege",
  "opera": "dalla Passione secondo Matteo",
  "compositore": "Johann Sebastian Bach",
+ "suono": "pianoforte",
  "secondi": 23.467,
  "voci": [
   {
@@ -502,6 +503,6 @@
  "crediti": {
   "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
   "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
-  "strumento": "Accurate-Salamander Grand Piano 6.3 (Chisato Yamauchi, dal Salamander di Alexander Holm), CC BY 3.0"
+  "strumento": "Pianoteq, HB Steinway D Prelude"
  }
 }
