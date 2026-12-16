@@ -26,14 +26,15 @@ if(man.motore!=='pianoteq'){document.getElementById('suono').textContent='In pre
 const CORALI=[
  {id:'bwv144.3',dopo:'3-2-4',scheda:'5',gradus:'III.2',titolo:'In un corale',testo:'Ora un corale di Bach. Gli accordi cambiano più in fretta, ma i compiti sono gli stessi tre. Alla corona la frase riposa.',parole:['riposa','riposa','tira','riposa','si allontana','riposa',null,'tira','riposa']},
  {id:'bwv360',dopo:'3-4-4',scheda:'5',gradus:'III.4',titolo:'In un corale',testo:'Ora un corale di Bach. Due frasi, due corone: la prima resta sospesa, la seconda chiude.',parole:{7:'sospesa',15:'chiude'}},
- {id:'bwv226.2',dopo:'3-6-5',scheda:'6',gradus:'III.6',titolo:'In un corale',testo:'Un corale di Bach: quasi tutti gli accordi sono chiari, uno è scuro. Dove? *Il colore di un accordo ti dice in un attimo da che parte della tonalità sei.*',parole:{3:'qui, il vi'}},
+ {id:'bwv226.2',dopo:'3-6-5',scheda:'6',gradus:'III.6',titolo:'In un corale',testo:'Un corale di Bach: quasi tutti gli accordi sono maggiori, uno è minore. Dove? *Sentire subito se un accordo è maggiore o minore ti dice dove sei nella tonalità: non devi più calcolarlo.*',parole:{3:'qui, il vi'}},
  {id:'bwv133.6',dopo:'3-8-2',scheda:'6',gradus:'III.8',titolo:'In un corale',testo:'Un corale di Bach: la prima frase riposa in maggiore, la seconda nel suo relativo minore. Senti dove si posa il basso.',parole:{6:'maggiore',15:'minore'}}];
 const items=[];
 for(const e of man.esempi){items.push({...e,src:e.id+'.mp3'});
  for(const c of CORALI.filter(c=>c.dopo===e.id)){const x=await (await fetch(`corali/${c.id}/manifest.json`)).json();const b=x.voci[3].note;
   items.push({id:c.id,gradus:e.gradus,scheda:c.scheda,titolo:`${c.titolo} · ${x.opera}`,testo:c.testo,src:`corali/${c.id}/tutto.mp3`,secondi:x.secondi,
    segni:b.map((n,i)=>[n[0],(b[i+1]||[n[1]])[0],c.parole[i]??''])})}}
-const CAP={'3-7-6':['1','Il VI suona più chiaro della tonica? E nel secondo giro senti che cambia un suono solo?'],'bwv144.3':['2','Le parole cadono al momento giusto, o gli accordi vanno troppo in fretta per un neofita?'],'3-3-3':['3','Sul terzo accordo senti muoversi tutti e tre i suoni, o uno ti sembra fermo?']};
+const NUOVO={'III.1':'Conosci il basso sull’1 e sul 5. Qui va anche sugli altri gradi.','III.2':'Ogni accordo ha un compito: riposa, si allontana, tira.','III.3':'Quando l’accordo cambia, spesso un suono resta fermo: si impara a seguirlo.','III.4':'Due modi di chiudere una frase: sospesa o conclusa.','III.5':'Un suono in più nell’accordo che tira: il 4.','III.6':'Anche lontano dalla tonica un accordo è maggiore, minore o diminuito.','III.7':'Due accordi che prendono il posto di altri: il ii al posto del IV, il vi vicino alla tonica.','III.8':'Stessa tonica e altro modo; stessa scala e altra tonica.'};
+const RIFATTE=['3-7-6','3-7-7','3-3-3','bwv144.3'];
 const m=document.getElementById('m');document.getElementById('suono').textContent='Suono: Pianoteq.';
 const esc=t=>t.replace(/\*(.+?)\*/g,'<em>$1</em>');
 const au=new Audio();let on=null;
@@ -43,6 +44,6 @@ function card(e,dom){const d=document.createElement('section');d.className='c';d
  o.btn.onclick=()=>{if(on===o){stop();return}stop();on=o;au.src=e.src;au.play().catch(()=>stop());o.btn.innerHTML=S;o.btn.setAttribute('aria-label','Ferma')};return d}
 au.onended=stop;(function t(){if(on&&!au.paused){const x=au.currentTime;on.bar.style.width=Math.min(100,x/on.e.secondi*100)+'%';const s=on.e.segni.find(s=>x>=s[0]-.03&&x<s[1]);const w=s?s[2]:'';if(on.w.textContent!==w)on.w.textContent=w}requestAnimationFrame(t)})();
 const sez=(t,apri)=>{const d=document.createElement('details');d.open=apri;d.innerHTML=`<summary>${t}</summary>`;m.append(d);return d};
-const a=sez('Da ascoltare per primi',true);for(const [k,v] of Object.entries(CAP))a.append(card(items.find(x=>x.id===k),v[1]));
-for(const g of [...new Set(items.map(x=>x.gradus))]){const d=sez(g,false);items.filter(x=>x.gradus===g).forEach(x=>d.append(card(x)))}
+
+for(const g of [...new Set(items.map(x=>x.gradus))]){const d=sez(g,false);const k=g.split(' · ')[0];if(NUOVO[k]){const p=document.createElement('p');p.className='nota';p.textContent='Che cosa c’è di nuovo: '+NUOVO[k]+' Le schede vanno ascoltate in ordine; quelle con un’incisione mancano ancora.';d.append(p)}items.filter(x=>x.gradus===g).forEach(x=>d.append(card(x,RIFATTE.includes(x.id)?'Rifatta dopo i tuoi commenti.':'')))}
 </script></body></html>
