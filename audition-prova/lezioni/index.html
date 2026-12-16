@@ -22,6 +22,7 @@ button svg{width:24px;height:24px;fill:currentColor;display:block;margin:auto}
 <script type="module">
 const P='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg>',S='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 const man=await (await fetch('manifest.json')).json();
+if(man.motore!=='pianoteq'){document.getElementById('suono').textContent='In preparazione con Pianoteq.';throw 0}
 const CORALI=[
  {id:'bwv144.3',dopo:'3-2-4',scheda:'5',gradus:'III.2',titolo:'In un corale',testo:'Ora un corale di Bach. Gli accordi cambiano più in fretta, ma i compiti sono gli stessi tre. Alla corona la frase riposa.',parole:['riposa','riposa','tira','riposa','si allontana','riposa',null,'tira','riposa']},
  {id:'bwv360',dopo:'3-4-4',scheda:'5',gradus:'III.4',titolo:'In un corale',testo:'Ora un corale di Bach. Due frasi, due corone: la prima resta sospesa, la seconda chiude.',parole:{7:'sospesa',15:'chiude'}},
@@ -33,7 +34,7 @@ for(const e of man.esempi){items.push({...e,src:e.id+'.mp3'});
   items.push({id:c.id,gradus:e.gradus,scheda:c.scheda,titolo:`${c.titolo} · ${x.opera}`,testo:c.testo,src:`corali/${c.id}/tutto.mp3`,secondi:x.secondi,
    segni:b.map((n,i)=>[n[0],(b[i+1]||[n[1]])[0],c.parole[i]??''])})}}
 const CAP={'3-7-6':['1','Il VI suona più chiaro della tonica? E nel secondo giro senti che cambia un suono solo?'],'bwv144.3':['2','Le parole cadono al momento giusto, o gli accordi vanno troppo in fretta per un neofita?'],'3-3-3':['3','Sul terzo accordo senti muoversi tutti e tre i suoni, o uno ti sembra fermo?']};
-const m=document.getElementById('m');document.getElementById('suono').textContent=man.motore==='pianoteq'?'Suono: Pianoteq.':'Suono provvisorio: pianoforte campionato. Pianoteq arriva dopo il giro del server.';
+const m=document.getElementById('m');document.getElementById('suono').textContent='Suono: Pianoteq.';
 const esc=t=>t.replace(/\*(.+?)\*/g,'<em>$1</em>');
 const au=new Audio();let on=null;
 function stop(){au.pause();if(on){on.btn.innerHTML=P;on.btn.setAttribute('aria-label','Ascolta');on.bar.style.width='0';on.w.textContent=on.fermo}on=null}
