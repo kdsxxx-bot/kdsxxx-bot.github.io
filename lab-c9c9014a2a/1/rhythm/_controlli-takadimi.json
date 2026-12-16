@@ -1,0 +1,242 @@
+{
+ "ta-di@72": {
+  "scarti_ms": [
+   52,
+   19
+  ],
+  "livelli_db": [
+   -14.5,
+   -16.7
+  ],
+  "stiramenti": [
+   1.38,
+   0.54
+  ]
+ },
+ "ta-di@76": {
+  "scarti_ms": [
+   52,
+   23
+  ],
+  "livelli_db": [
+   -14.7,
+   -16.7
+  ],
+  "stiramenti": [
+   1.31,
+   0.52
+  ]
+ },
+ "ta-di@80": {
+  "scarti_ms": [
+   52,
+   20
+  ],
+  "livelli_db": [
+   -14.7,
+   -16.9
+  ],
+  "stiramenti": [
+   1.24,
+   0.5
+  ]
+ },
+ "ta-di@104": {
+  "scarti_ms": [
+   52,
+   19
+  ],
+  "livelli_db": [
+   -15.4,
+   -20.1
+  ],
+  "stiramenti": [
+   1.04,
+   0.78
+  ]
+ },
+ "ta-di@108": {
+  "scarti_ms": [
+   52,
+   18
+  ],
+  "livelli_db": [
+   -15.6,
+   -20.2
+  ],
+  "stiramenti": [
+   1.0,
+   0.75
+  ]
+ },
+ "ta-di@112": {
+  "scarti_ms": [
+   52,
+   17
+  ],
+  "livelli_db": [
+   -15.4,
+   -20.1
+  ],
+  "stiramenti": [
+   0.96,
+   0.72
+  ]
+ },
+ "ta-di@116": {
+  "scarti_ms": [
+   52,
+   20
+  ],
+  "livelli_db": [
+   -15.4,
+   -20.2
+  ],
+  "stiramenti": [
+   0.93,
+   0.7
+  ]
+ },
+ "ta-di@120": {
+  "da": "ta-di@116 stirata",
+  "scarti_ms": [
+   58,
+   29
+  ],
+  "livelli_db": [
+   -16.6,
+   -19.9
+  ],
+  "ok": false
+ },
+ "ta-ki-da@72": {
+  "scarti_ms": [
+   52,
+   41,
+   31
+  ],
+  "livelli_db": [
+   -16.4,
+   -26.3,
+   -15.4
+  ],
+  "stiramenti": [
+   1.0,
+   1.0,
+   0.33
+  ]
+ },
+ "ta-ki-da@76": {
+  "scarti_ms": [
+   52,
+   27,
+   31
+  ],
+  "livelli_db": [
+   -17.3,
+   -26.3,
+   -14.2
+  ],
+  "stiramenti": [
+   1.03,
+   1.03,
+   0.38
+  ]
+ },
+ "ta-ki-da@80": {
+  "scarti_ms": [
+   52,
+   29,
+   34
+  ],
+  "livelli_db": [
+   -17.4,
+   -26.1,
+   -14.1
+  ],
+  "stiramenti": [
+   0.98,
+   0.98,
+   0.36
+  ]
+ },
+ "ta-ki-da@104": {
+  "scarti_ms": [
+   58,
+   40,
+   33
+  ],
+  "livelli_db": [
+   -14.7,
+   -19.4,
+   -17.6
+  ],
+  "stiramenti": [
+   0.92,
+   0.92,
+   0.33
+  ]
+ },
+ "ta-ki-da@108": {
+  "scarti_ms": [
+   52,
+   30,
+   36
+  ],
+  "livelli_db": [
+   -13.2,
+   -15.2,
+   -11.7
+  ],
+  "stiramenti": [
+   1.0,
+   1.14,
+   0.57
+  ]
+ },
+ "ta-ki-da@112": {
+  "da": "ta-ki-da@108 stirata",
+  "scarti_ms": [
+   52,
+   36,
+   43
+  ],
+  "livelli_db": [
+   -12.1,
+   -14.7,
+   -11.9
+  ],
+  "ok": true
+ },
+ "ta-ki-da@116": {
+  "da": "ta-ki-da@108 stirata",
+  "scarti_ms": [
+   52,
+   42,
+   50
+  ],
+  "livelli_db": [
+   -12.3,
+   -14.7,
+   -12.3
+  ],
+  "ok": false
+ },
+ "ta-ki-da@120": {
+  "scarti_ms": [
+   52,
+   37,
+   32
+  ],
+  "livelli_db": [
+   -14.8,
+   -19.8,
+   -10.1
+  ],
+  "stiramenti": [
+   0.9,
+   1.44,
+   0.51
+  ]
+ }
+}
