@@ -5,6 +5,8 @@
   const $ = (s) => document.querySelector(s);
   const NOTES = [];
   for (let m = 24; m <= 96; m += 3) NOTES.push(m);
+  const ALL_NOTES = [];
+  for (let m = 24; m <= 96; m++) ALL_NOTES.push(m);
   const HERE = 'pianoforte/';
 
   // ---------- I pianoforti a confronto ----------
@@ -19,10 +21,9 @@
     // Pianoteq registrato (decisione di Sandro, 15 dic. 2026, 22:24, sotto la sua responsabilità): i file arrivano dal passo
     // «campioni» del motore di notte (public/piano/pianoteq-hb/); prima di allora il pulsante dice che non ci sono.
     // Solo tastiera sullo schermo: mai con una tastiera fisica (22:28).
-    E: { id: 'E', name: 'Pianoteq registrato', what: 'HB Steinway D Prelude, quattro strati da pp a f, mono, ogni terza minore come C.', kind: 'nuovo',
-      cfg: { base: '../piano/pianoteq-hb/mono/', layers: [3, 6, 9, 12], notes: NOTES, noises: true, noiseBase: '../piano/pianoteq-hb/rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
-    F: { id: 'F', name: 'Pianoteq registrato, stereo', what: 'Come E, stereo di Pianoteq.', kind: 'nuovo',
-      cfg: { base: '../piano/pianoteq-hb/stereo/', layers: [3, 6, 9, 12], notes: NOTES, stereo: true, noises: true, noiseBase: '../piano/pianoteq-hb/rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    // Sandro, 22:50: tutte le note subito (ogni semitono da do1 a do7, nessuna nota ricavata da un'altra) e stereo.
+    E: { id: 'E', name: 'Pianoteq registrato', what: 'HB Steinway D Prelude, quattro strati da pp a f, stereo, ogni nota registrata (nessuna ricavata da un’altra).', kind: 'nuovo',
+      cfg: { base: '../piano/pianoteq-hb/stereo/', layers: [3, 6, 9, 12], notes: ALL_NOTES, stereo: true, noises: true, noiseBase: '../piano/pianoteq-hb/rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
     // Altri pianoforti liberi (Sandro, 15 dic., 22:28: «un pianoforte con migliori livelli del Salamander»;
     // scripts/repertorio/pianoforte_liberi.py). Stessa catena di C e D, stereo vero, livelli pareggiati sulla cadenza mf
     // di oggi. Rumori: quelli della raccolta; I non li ha e usa quelli del Salamander. Corde libere col pedale: la stessa
