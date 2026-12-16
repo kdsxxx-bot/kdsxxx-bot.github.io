@@ -19,7 +19,7 @@
   };
 
   /** Forza (0–1) al centro di ogni strato del Salamander: v3 pp, v6 p, v9 mf, v12 f. */
-  const CENTER = { 3: 0.25, 6: 0.45, 9: 0.65, 12: 0.88 };
+  const CENTERS = { 3: 0.25, 6: 0.45, 9: 0.65, 12: 0.88 };
   /** Livello voluto a una data forza, in dB rispetto al mezzoforte (0,65): poco più largo dei livelli incisi. */
   const levelDb = (vel) => 26 * Math.log10(clamp(vel, 0.05, 1) / 0.65);
   /** Smorzatore: costante di tempo in secondi; dal fa6 in su il pianoforte non ha smorzatori. */
@@ -31,6 +31,11 @@
     /** Cartella dei campioni e come si chiama il file di una nota in uno strato. */
     base: '', file: (name, layer) => `${name}v${layer}.mp3`,
     layers: [9], stereo: false, notes: null, layerLevelDb: null, corr: null,
+    /** Forza al centro di ogni strato e strato di riferimento (mf) dei livelli: di serie quelli del Salamander (C, D);
+     *  le altre raccolte (G, H, I, 15 dic. 22:28) portano i loro. `stringsBase`: dove sta la risposta delle corde libere. */
+    centers: null, ref: 9, stringsBase: null,
+    /** Rumori del tasto e del pedale: correzione (dB) per tenere fra rumore e nota il rapporto della prova C (G, H, I). */
+    noiseDb: 0, pedalNoiseDb: 0,
     /** Guadagno del bus (dB): il margine. Si tara con le misure. */
     headroomDb: -6,
     /** Accordi: ogni nota più leggera (forza × n^−a) e più piano (guadagno × n^−b). */
@@ -111,7 +116,7 @@
       const extra = [];
       if (o.noises && !this.noise.size) {
         for (const m of notes) extra.push({ id: 'rel' + m, url: o.noiseBase + 'rel-' + noteName(m) + '.mp3' });
-        extra.push({ id: 'pedalD', url: o.noiseBase + 'pedalD1.mp3' }, { id: 'pedalU', url: o.noiseBase + 'pedalU1.mp3' }, { id: 'corde', url: o.noiseBase + 'corde.mp3' });
+        extra.push({ id: 'pedalD', url: o.noiseBase + 'pedalD1.mp3' }, { id: 'pedalU', url: o.noiseBase + 'pedalU1.mp3' }, { id: 'corde', url: (o.stringsBase || o.noiseBase) + 'corde.mp3' });
       }
       let done = 0;
       const total = jobs.length + extra.length;
@@ -148,7 +153,8 @@
       const o = this.o;
       const have = (this.loaded || []).filter((L) => this.buf.has(this.key(center, L)));
       if (!have.length) return [];
-      const lv = (L) => (o.layerLevelDb ? o.layerLevelDb[L] - o.layerLevelDb[9] : 0);
+      const CENTER = o.centers || CENTERS;
+      const lv = (L) => (o.layerLevelDb ? o.layerLevelDb[L] - o.layerLevelDb[o.ref] : 0);
       const target = levelDb(vel);
       const one = (L) => [{ L, gain: db2lin(target - lv(L)) }];
       if (have.length === 1) return one(have[0]);
@@ -239,7 +245,7 @@
       const src = this.ctx.createBufferSource();
       src.buffer = b;
       const g = this.ctx.createGain();
-      g.gain.value = db2lin(dbv);
+      g.gain.value = db2lin(dbv + ((id.startsWith('pedal') ? this.o.pedalNoiseDb : this.o.noiseDb) || 0));
       src.connect(g);
       g.connect(this.bus);
       src.start(t);
@@ -353,5 +359,5 @@
   }
 
   global.PianoNuovo = PianoNuovo;
-  global.PianoNuovoUtil = { noteName, db2lin, lin2db, levelDb, damperTau, safe, SAFE, CENTER };
+  global.PianoNuovoUtil = { noteName, db2lin, lin2db, levelDb, damperTau, safe, SAFE, CENTER: CENTERS };
 })(typeof window !== 'undefined' ? window : globalThis);

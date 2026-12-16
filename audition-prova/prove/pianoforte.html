@@ -30,6 +30,7 @@ audio{width:100%;margin:4px 0}
 <p class="muted">Prova separata dall’app: suona qui, in tempo reale, come negli esercizi. In cuffia, poi dall’altoparlante dell’iPhone. Io non posso ascoltare: i numeri sono misure, il giudizio è tuo.</p>
 
 <h2>1 · Pianoforte</h2>
+<p class="muted">E e F: Pianoteq registrato (HB Steinway D Prelude), da confrontare con A, B, C, D. Arrivano dopo il passo «campioni» sul server; prima, il pulsante dice che i file non ci sono. Solo dallo schermo: mai con una tastiera fisica.</p>
 <div id="pianos"></div>
 <div id="card"></div>
 
@@ -45,7 +46,7 @@ audio{width:100%;margin:4px 0}
 <div class="row"><button id="ped">Pedale: su</button><span class="muted">Più dita insieme. A non ha pedale.</span></div>
 <div id="kb"></div>
 
-<details><summary>Regolazioni del fonico (B, C, D)</summary>
+<details><summary>Regolazioni del fonico (tutti tranne A)</summary>
 <div class="set">
 <span>Sala</span><div id="room" class="row"></div>
 <span>Accordi alleggeriti</span><div id="chords" class="row"></div>
@@ -73,13 +74,18 @@ audio{width:100%;margin:4px 0}
 <div id="curve"></div>
 <p class="muted">Limiti: un solo pianista; da un’incisione non si misurano la sfasatura fra le note di un accordo né il pedale; 7 attacchi su 48 letti a mano, 3 non misurabili. <a href="pianoforte/pianoteq/chopin-28-7-calibrato.mid" download>MIDI calibrato per Pianoteq</a> · <a href="pianoforte/pianoteq/chopin-28-7-calibrato-misure.json">misure</a></p>
 
+<h2>G, H, I: altri pianoforti liberi</h2>
+<p class="muted">Tre raccolte con licenza libera, da suonare anche con la tastiera MIDI. Stessa catena di C e D, stereo vero, livelli pareggiati. Ascolta con gli esempi del punto 3 in pp, mf e f: conta quanto cambia il colore, non il volume. Nella scheda di ognuno: picco, acuti per strato, peso.</p>
+<p class="muted">G · Accurate-Salamander: lo stesso pianoforte di C e D, ripulito. H · Steinway D di Princeton (bitKlavier). I · Yamaha C3 (Headroom), microfoni vicini.</p>
+
 <h2>Che cosa ti chiedo</h2>
 <p>1. Punto 5: con 4 note, che cosa ti aiuta di più? Lo stereo di D, l’arpeggio che si stringe, l’acuta in anticipo? E con 5 regge ancora?<br>
 2. Punto 6: il corale sul pianoforte C regge, o serve Pianoteq (o un altro strumento)?<br>
 3. Punto 7: il «Calibrato» è più giusto di quello di prima? Il passo (84) va bene, o più lento?<br>
 4. C o D: lo stereo vero vale il doppio del peso?<br>
-5. Sala: spenta, leggera o media?</p>
-<p class="muted">Campioni: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0, tagliati, accordati e compressi. Documento: docs/tecnica/pianoforte-app.md.</p>
+5. Sala: spenta, leggera o media?<br>
+6. G, H, I: quale ha il timbro che cambia meglio fra pp e f? E quale suona più vero sull’iPhone?</p>
+<p class="muted">Campioni: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0 (A–D) · Accurate-Salamander 6.3, progetto Accurate-Salamander (Yamauchi) dal Salamander di Alexander Holm, CC BY (G) · bitKlavier Grand, Stage Lid ORTF, Dan Trueman, Princeton University, registrato da Andrés Villalta, suonato da Matt Wang, CC BY 4.0 (H) · Headroom Piano, Bengt Nilsson, versione SFZ di kinwie, CC BY 4.0 (I); tutti tagliati, accordati e compressi. Documento: docs/tecnica/pianoforte-app.md.</p>
 <script src="pianoforte/tone.js"></script>
 <script src="pianoforte/motore.js"></script>
 <script src="pianoforte/oggi.js"></script>

@@ -6,13 +6,13 @@ body{font-family:Georgia,serif;background:#f3ece1;color:#2b2520;margin:0;padding
 h1{font-size:20px;margin:4px 0}h2{font-size:17px;margin:14px 0 4px}p{margin:6px 0}.muted{color:#6b6157;font-size:14px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #b9ab98;background:#fffaf2;color:#2b2520}
 button.on{background:#a0451f;color:#fff;border-color:#a0451f}.item{border:1px solid #d8cbb8;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fffaf2}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}.tag.vera{background:#2f6b3a;color:#fff}.tag.reso{background:#d8cbb8;color:#2b2520}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}.tag.vera{background:#2f6b3a;color:#fff}.tag.pt{background:#3b4f7a;color:#fff}.voices button{min-height:44px;font-size:13px}.voices button.off{opacity:.45;text-decoration:line-through}.tag.reso{background:#d8cbb8;color:#2b2520}
 .phase{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;margin-right:6px;border:1px solid #d8cbb8;color:#6b6157}.phase.on{background:#a0451f;color:#fff;border-color:#a0451f}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.yes.on{background:#2f6b3a;border-color:#2f6b3a}.dif.on{background:#8a5a1f;color:#fff;border-color:#8a5a1f}.no.on{background:#8a2b2b;border-color:#8a2b2b}
 textarea{width:100%;height:110px;font-size:13px}
 </style></head><body>
 <h1>Riserva dell'Audition · ascolto</h1>
-<p class="muted">Una domanda alla volta, sei brani per blocco. Per ogni brano: ascolta, poi Sì (va bene nell'Audition) o No. L'etichetta dice se è un'<b>incisione vera</b> (musicisti veri, tagliata a battuta sulla partitura). Accanto, da quale punto del percorso si può usare («dal Gyrus I, gradus 2»). «Difficile»: il brano resta, ma più avanti nel percorso, dove si è allenato ciò che lo rende difficile. Le scelte restano su questo telefono; in fondo c'è il riepilogo da mandare.</p>
+<p class="muted">Una domanda alla volta, sei brani per blocco. Per ogni brano: ascolta, poi Sì (va bene nell'Audition) o No. L'etichetta dice se è un'<b>incisione vera</b> (musicisti veri, tagliata a battuta sulla partitura) o <b>Pianoteq</b> (resa dalla partitura, dopo le incisioni vere; le voci si accendono e si spengono). Accanto, da quale punto del percorso si può usare («dal Gyrus I, gradus 2»). «Difficile»: il brano resta, ma più avanti nel percorso, dove si è allenato ciò che lo rende difficile. Le scelte restano su questo telefono; in fondo c'è il riepilogo da mandare.</p>
 <div class="nav" id="qs"></div><p id="ask"></p><div class="nav" id="blocks"></div><div id="list"></div>
 <h2>Riepilogo</h2><textarea id="sum" readonly></textarea>
 <script>
@@ -22,12 +22,26 @@ const KEY = 'parnassum.prove.riserva.v1';
 const votes = JSON.parse(localStorage.getItem(KEY) || '{}');
 let q = META[0].q, block = 1, ctx = null, playing = [];
 const $ = (id) => document.getElementById(id);
+const muted = {}, bufs = {};
+async function decode(url){ if (!bufs[url]) bufs[url] = (async () => ctx.decodeAudioData(await (await fetch('../' + url)).arrayBuffer()))(); return bufs[url]; }
+// Pianoteq: il suono è la somma delle voci accese (gli stem si sommano esattamente al tutto).
+async function bufferOf(it){
+  if (!it.stems) return decode(it.file);
+  const off = muted[it.id] || new Set();
+  const on = it.stems.filter((s) => !off.has(s.name));
+  if (on.length === it.stems.length) return decode(it.file);
+  const parts = await Promise.all((on.length ? on : it.stems.slice(0, 1)).map((s) => decode(s.file)));
+  const len = Math.max(...parts.map((b) => b.length)), ch = parts[0].numberOfChannels;
+  const out = ctx.createBuffer(ch, len, parts[0].sampleRate);
+  for (const b of parts) for (let c = 0; c < ch; c++) { const o = out.getChannelData(c), x = b.getChannelData(Math.min(c, b.numberOfChannels - 1)); for (let i = 0; i < x.length; i++) o[i] += on.length ? x[i] : 0; }
+  return out;
+}
 function stop(){ playing.forEach((s)=>{try{s.stop()}catch(e){}}); playing = []; }
 let phaseEls = null;
 function lit(which){ if (!phaseEls) return; phaseEls.c.classList.toggle('on', which === 'c'); phaseEls.p.classList.toggle('on', which === 'p'); }
 async function playContext(it, els){
   stop(); ctx = ctx || new AudioContext(); await ctx.resume(); phaseEls = els;
-  const buf = await (await fetch('../' + it.file)).arrayBuffer(); const ab = await ctx.decodeAudioData(buf);
+  const ab = await bufferOf(it);
   const t0 = ctx.currentTime + 0.05, m = it.marker, pause = 0.8;
   const a = ctx.createBufferSource(); a.buffer = ab; const ga = ctx.createGain(); a.connect(ga); ga.connect(ctx.destination);
   ga.gain.setValueAtTime(1, t0 + m - 0.18); ga.gain.linearRampToValueAtTime(0, t0 + m - 0.03); a.start(t0, 0, m); playing.push(a);
@@ -37,7 +51,7 @@ async function playContext(it, els){
 }
 async function play(it, part, beat){
   stop(); ctx = ctx || new AudioContext(); await ctx.resume();
-  const buf = await (await fetch('../' + it.file)).arrayBuffer(); const ab = await ctx.decodeAudioData(buf);
+  const ab = await bufferOf(it);
   const src = ctx.createBufferSource(); src.buffer = ab; src.connect(ctx.destination);
   const t0 = ctx.currentTime + 0.05; const until = part === 'cut' ? Math.max(0, it.marker - 0.03) : ab.duration;
   if (part === 'cut') { const g = ctx.createGain(); src.disconnect(); src.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(1, t0 + until - 0.25); g.gain.linearRampToValueAtTime(0, t0 + until); }
@@ -53,9 +67,9 @@ function render(){
   $('blocks').replaceChildren(...Array.from({ length: nb }, (_, i) => { const b = document.createElement('button'); const done = items.filter((x) => x.block === i + 1).every((x) => votes[x.id]); b.textContent = 'Blocco ' + (i + 1) + (done ? ' ✓' : ''); b.className = block === i + 1 ? 'on' : ''; b.onclick = () => { block = i + 1; stop(); render(); }; return b; }));
   $('list').replaceChildren(...items.filter((x) => x.block === block).map((it, k) => {
     const d = document.createElement('div'); d.className = 'item';
-    const real = it.kind === 'incisione';
-    const tag = '<span class="tag ' + (real ? 'vera">incisione vera' : 'reso">reso') + '</span>';
-    const who = real ? it.performers : (it.ensemble === 'string-quartet' ? 'archi campionati' : 'pianoforte campionato');
+    const real = it.kind === 'incisione', pt = it.kind === 'pianoteq';
+    const tag = '<span class="tag ' + (pt ? 'pt">Pianoteq' : real ? 'vera">incisione vera' : 'reso">reso') + '</span>';
+    const who = pt ? it.credits.interprete + ' · partitura: ' + it.credits.partitura + (it.calibration === 'da calibrare' ? ' · tempo da calibrare' : ' · ' + it.calibration) : real ? it.performers : (it.ensemble === 'string-quartet' ? 'archi campionati' : 'pianoforte campionato');
     const extra = (it.answer ? ' · ' + it.voiceName + ', gradi: ' + it.degrees : it.keyName ? ' · tonica: ' + it.keyName : '') + ' · ' + it.path;
     const tempo = it.bpm ? ' · ' + it.bpm + ' battiti al minuto' : '';
     const cut = it.cutAt && it.cutAt !== 'stanghetta' ? ' · taglio sul ' + it.cutAt : '';
@@ -77,6 +91,12 @@ function render(){
     add('No', () => vote(it.id, 'no'), 'no' + (votes[it.id] === 'no' ? ' on' : ''));
     // «Difficile» (Sandro, 15 dic. 2026, 18:38): il brano resta, ma a un livello alto
     add('Difficile', () => vote(it.id, 'dif'), 'dif' + (votes[it.id] === 'dif' ? ' on' : ''));
+    if (it.stems) {   // voci da accendere e spegnere
+      const vr = document.createElement('div'); vr.className = 'row voices';
+      const off = muted[it.id] = muted[it.id] || new Set();
+      for (const s of it.stems) { const b = document.createElement('button'); b.textContent = s.name + (s.name === it.dictationStem ? ' (dettato)' : ''); b.className = off.has(s.name) ? 'off' : ''; b.onclick = () => { off.has(s.name) ? off.delete(s.name) : off.add(s.name); b.className = off.has(s.name) ? 'off' : ''; stop(); }; vr.append(b); }
+      d.append(vr);
+    }
     if (it.pathNote) { const g = document.createElement('small'); g.className = 'muted'; g.textContent = it.pathNote; d.append(g); }
     d.append(row); return d;
   }));

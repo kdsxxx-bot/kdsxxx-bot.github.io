@@ -16,6 +16,24 @@
       cfg: { base: HERE + 'strati-mono/', layers: [3, 6, 9, 12], notes: NOTES, noises: true, noiseBase: HERE + 'rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
     D: { id: 'D', name: 'Quattro strati, stereo vero', what: 'Come C, con i due microfoni dell’incisione.', kind: 'nuovo',
       cfg: { base: HERE + 'strati-stereo/', layers: [3, 6, 9, 12], notes: NOTES, stereo: true, noises: true, noiseBase: HERE + 'rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    // Pianoteq registrato (decisione di Sandro, 15 dic. 2026, 22:24, sotto la sua responsabilità): i file arrivano dal passo
+    // «campioni» del motore di notte (public/piano/pianoteq-hb/); prima di allora il pulsante dice che non ci sono.
+    // Solo tastiera sullo schermo: mai con una tastiera fisica (22:28).
+    E: { id: 'E', name: 'Pianoteq registrato', what: 'HB Steinway D Prelude, quattro strati da pp a f, mono, ogni terza minore come C.', kind: 'nuovo',
+      cfg: { base: '../piano/pianoteq-hb/mono/', layers: [3, 6, 9, 12], notes: NOTES, noises: true, noiseBase: '../piano/pianoteq-hb/rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    F: { id: 'F', name: 'Pianoteq registrato, stereo', what: 'Come E, stereo di Pianoteq.', kind: 'nuovo',
+      cfg: { base: '../piano/pianoteq-hb/stereo/', layers: [3, 6, 9, 12], notes: NOTES, stereo: true, noises: true, noiseBase: '../piano/pianoteq-hb/rumori/', headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    // Altri pianoforti liberi (Sandro, 15 dic., 22:28: «un pianoforte con migliori livelli del Salamander»;
+    // scripts/repertorio/pianoforte_liberi.py). Stessa catena di C e D, stereo vero, livelli pareggiati sulla cadenza mf
+    // di oggi. Rumori: quelli della raccolta; I non li ha e usa quelli del Salamander. Corde libere col pedale: la stessa
+    // risposta scritta da noi per tutti. noiseDb e pedalNoiseDb tengono il rapporto fra rumore e nota della prova C
+    // (livello dello strato mf e picco dei rumori, misurati sui file della pagina rispetto a C). Si possono suonare anche con una tastiera MIDI: le licenze lo permettono.
+    G: { id: 'G', name: 'Accurate-Salamander', what: 'Lo stesso Yamaha C5 del Salamander, rimasterizzato (versione 6.3, 9 dic. 2026): accordatura, rumore e livelli fra gli strati corretti. Quattro dei sedici strati, stereo vero. CC BY.', kind: 'nuovo', manifest: 'strati-G.json',
+      cfg: { base: HERE + 'strati-G/', layers: [3, 6, 9, 12], notes: NOTES, stereo: true, noises: true, noiseBase: HERE + 'rumori-G/', stringsBase: HERE + 'rumori/', noiseDb: 11.0, pedalNoiseDb: -8.0, headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    H: { id: 'H', name: 'Steinway D (bitKlavier)', what: 'Steinway D nuovo, Princeton 2021, coppia ORTF sopra il coperchio aperto. Quattro dei sedici strati, stereo vero. CC BY 4.0.', kind: 'nuovo', manifest: 'strati-H.json',
+      cfg: { base: HERE + 'strati-H/', layers: [3, 6, 9, 12], notes: NOTES, stereo: true, noises: true, noiseBase: HERE + 'rumori-H/', stringsBase: HERE + 'rumori/', noiseDb: 16.5, pedalNoiseDb: 10.9, headroomDb: -6 }, stages: [[9], [6, 3, 12]] },
+    I: { id: 'I', name: 'Yamaha C3 (Headroom)', what: 'Yamaha C3, microfoni vicini. Tutti e cinque gli strati dell’autore, stereo vero. Rumori del tasto e del pedale presi dal Salamander. CC BY 4.0.', kind: 'nuovo', manifest: 'strati-I.json',
+      cfg: { base: HERE + 'strati-I/', layers: [1, 2, 3, 4, 5], ref: 2, centers: { 1: 0.24, 2: 0.59, 3: 0.77, 4: 0.89, 5: 0.97 }, notes: NOTES, stereo: true, noises: true, noiseBase: HERE + 'rumori/', noiseDb: -5.8, pedalNoiseDb: -5.8, headroomDb: -6 }, stages: [[2, 3], [1, 4, 5]] },
   };
   const VEL = { nuovo: { pp: 0.25, mf: 0.65, f: 0.88 }, oggi: { pp: 0.25, mf: 0.7, f: 1 } };
 
@@ -113,13 +131,13 @@
     for (let i = Math.floor(0.5 * SR); i < x.length; i++) pk = Math.max(pk, Math.abs(x[i]));
     return U.lin2db(pk);
   };
-  const CASES = [['cadenza', 'pp'], ['cadenza', 'mf'], ['cadenza', 'f'], ['bicordo', 'mf'], ['triade', 'mf'], ['cinque', 'mf'], ['sette', 'mf'], ['sette', 'f'], ['scala', 'mf'], ['pedale', 'mf']];
+  const CASES = [['cadenza', 'pp'], ['cadenza', 'mf'], ['cadenza', 'f'], ['bicordo', 'mf'], ['triade', 'mf'], ['d-4', 'mf'], ['d-5', 'mf'], ['d-5', 'f'], ['cinque', 'mf'], ['sette', 'mf'], ['sette', 'f'], ['scala', 'mf'], ['pedale', 'mf']];
 
   async function measureNuovo(id, over) {
     const P = PIANOS[id], out = {};
     let bytes = 0, ram = 0, corr = null, lv = null;
     for (const [d, dyn] of CASES) {
-      const demo = DEMOS.find((x) => x.id === d);
+      const demo = ALL.find((x) => x.id === d);
       const ctx = new OfflineAudioContext(2, Math.ceil(demo.len * SR), SR);
       const piano = new PianoNuovo(ctx, Object.assign({}, P.cfg, MANIFEST_CFG(P), { safety: false }, over || {}));
       await piano.load(P.cfg.layers);
@@ -146,7 +164,7 @@
       return [buf.getChannelData(0), buf.getChannelData(1)];
     };
     for (const [d, dyn] of CASES) {
-      const demo = DEMOS.find((x) => x.id === d);
+      const demo = ALL.find((x) => x.id === d);
       const [L, R] = await render(demo, dyn, false);
       const [L2, R2] = await render(demo, dyn, true);
       out[d + '-' + dyn] = { prima: stats(L, R), dopo: stats(L2, R2), guadagno: gainChange(L, L2) };
@@ -157,8 +175,10 @@
   window.misura = (id, over) => (id === 'A' ? measureOggi() : measureNuovo(id, over));
 
   // ---------- Manifesto degli strati (livelli e coerenza misurati dallo script) ----------
-  let MANIFEST = null;
+  let MANIFEST0 = null;
+  const MANIFESTS = {}; // manifesti propri delle raccolte G, H, I
   function MANIFEST_CFG(P) {
+    const MANIFEST = P.manifest ? MANIFESTS[P.id] : MANIFEST0;
     if (!MANIFEST || P.cfg.layers.length < 2) return {};
     const corr = {};
     for (const k in MANIFEST.campioni) { const c = MANIFEST.campioni[k]; corr[c.midi + '|' + c.strato] = c.correlazione_con_mf; }
@@ -166,7 +186,10 @@
     for (const k in MANIFEST.livello_strato_db) lv[k] = MANIFEST.livello_strato_db[k];
     return { layerLevelDb: lv, corr };
   }
-  window.pronto = fetch(HERE + 'strati.json').then((r) => r.json()).then((m) => { MANIFEST = m; }).catch(() => {});
+  window.pronto = Promise.all([
+    fetch(HERE + 'strati.json').then((r) => r.json()).then((m) => { MANIFEST0 = m; }).catch(() => {}),
+    ...Object.values(PIANOS).filter((P) => P.manifest).map((P) => fetch(HERE + P.manifest).then((r) => r.json()).then((m) => { MANIFESTS[P.id] = m; }).catch(() => {})),
+  ]);
   if (!document.getElementById('pianos')) return; // solo misure
 
   // ---------- Pagina ----------
@@ -288,13 +311,16 @@
     let h = `<p><b>${id} · ${P.name}.</b> ${P.what}</p>`;
     if (m) {
       h += `<table><tr><th></th><th>picco</th><th>${id === 'A' ? 'limitatore' : 'protezione'}</th><th>acuti</th></tr>`;
-      for (const [k, label] of [['cadenza-pp', 'Cadenza pp'], ['cadenza-mf', 'Cadenza mf'], ['cadenza-f', 'Cadenza f'], ['sette-mf', '7 note mf'], ['sette-f', '7 note f']]) {
+      for (const [k, label] of [['cadenza-pp', 'Cadenza pp'], ['cadenza-mf', 'Cadenza mf'], ['cadenza-f', 'Cadenza f'], ['bicordo-mf', 'Bicordo mf'], ['triade-mf', 'Triade mf'], ['d-4-mf', '4 note mf'], ['d-5-mf', '5 note mf'], ['d-5-f', '5 note f'], ['scala-mf', 'Scala mf'], ['pedale-mf', 'Pedale mf'], ['sette-f', '7 note f']]) {
         const c = m.casi[k];
+        if (!c) continue;
         const cut = Math.max(c.prima.picco - c.dopo.picco, c.prima.rms - c.dopo.rms);
         const lim = id === 'A' ? (cut > 0.5 ? 'toglie ' + fmt(cut) + ' dB' : 'fermo') + (c.dopo.oltre ? ', <b class="bad">uscita oltre il massimo</b>' : '') : c.interviene ? 'interviene' : 'mai';
         h += `<tr><td>${label}</td><td>${fmt(c.prima.picco)} dB</td><td>${lim}</td><td>${fmt(c.prima.acuti)} dB</td></tr>`;
       }
       h += `</table><p class="muted">Misure fatte in laboratorio (Chromium, 48 kHz). «Acuti»: energia sopra 2,5 kHz rispetto al totale; se non cambia fra pp e f, la forza cambia solo il volume.</p>`;
+      const st = MIS.strati && MIS.strati[id];
+      if (st) h += `<p>Acuti di ogni strato, note singole dal do3 al do6, dal più piano al più forte: <b>${st.acuti.map((x) => fmt(x)).join(' → ')} dB</b> (escursione ${fmt(st.acuti[st.acuti.length - 1] - st.acuti[0])} dB). Più è larga, più il timbro cambia con la forza.</p>`;
       h += `<p>Da scaricare: <b>${mb(m.byte)}</b>${m.primo ? ` (si suona dopo i primi <b>${mb(m.primo)}</b>)` : ''} · in memoria circa <b>${Math.round(m.ram / 1048576)} MB</b>.</p>`;
     }
     if (slot && slot.ready) {
