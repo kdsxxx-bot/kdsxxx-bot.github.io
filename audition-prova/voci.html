@@ -4,36 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Le voci · prova · Parnassum M∂ster</title>
-    <script type="module" crossorigin src="./assets/voci-BvibGaiZ.js"></script>
+    <title>Cosa manca? · prova · Parnassum M∂ster</title>
+    <script type="module" crossorigin src="./assets/voci-BVh0h7Am.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-BocUdASs.js">
-    <link rel="modulepreload" crossorigin href="./assets/theme-D9zFa2wA.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-qYibNiOi.js">
     <link rel="modulepreload" crossorigin href="./assets/tessere-aP1uQSeo.js">
     <link rel="modulepreload" crossorigin href="./assets/audio-DNE0x38W.js">
     <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
     <link rel="modulepreload" crossorigin href="./assets/trialLogUi-B_dlrYFr.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-BfKlRF1f.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-D-5g4E5Y.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
     <main id="app">
       <section class="screen vc-screen">
         <header class="top home-top"><a class="vc-home" id="vcHome" href="./" aria-label="Torna a Parnassum"></a><span class="brand">Polyphony · prova</span></header>
-        <div class="seg vc-mode" role="group" aria-label="Che cosa fai">
-          <button type="button" data-mode="listen" aria-pressed="true">Le voci</button>
-          <button type="button" data-mode="try" aria-pressed="false">Cosa manca?</button>
-        </div>
         <select id="vcPiece" class="vc-title" aria-label="Brano"></select>
         <p id="vcText" class="intro-text vc-text" aria-live="polite"></p>
-        <div id="vcSteps" class="vc-steps" hidden>
-          <button type="button" data-step="0">Tutte le voci</button>
+        <div id="vcSteps" class="vc-steps">
           <button type="button" data-step="1">Ne manca una</button>
+          <button type="button" data-step="0">Tutte le voci</button>
+          <button type="button" id="vcAll" hidden>Tutte le voci</button>
+          <button type="button" id="vcNext" class="vc-next" hidden>Avanti →</button>
         </div>
         <div id="vcLanes" class="vc-lanes"><div id="vcScore" class="vc-score" role="img" aria-label="Partitura"><div id="vcSheet" class="vc-sheet"></div><span class="vc-now" aria-hidden="true"></span></div></div>
         <button id="vcPlay" class="primary play-word vc-play">▶ Ascolta</button>
         <div class="row-btns vc-row">
-          <button id="vcAll" class="small">Tutte le voci</button>
-          <button id="vcAid" class="small" hidden>Aiuto: una voce alla volta</button>
+          <button id="vcAid" class="small" hidden>Una voce alla volta</button>
+          <button id="vcEye" class="small vc-eye" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Mostra le note</span></button>
         </div>
       </section>
     </main>
