@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it" data-subject="polyphony">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Le voci · prova · Parnassum M∂ster</title>
+    <script type="module" crossorigin src="./assets/voci-D5Reo6He.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/subjects-BocUdASs.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-DNNUjlkc.js">
+    <link rel="modulepreload" crossorigin href="./assets/tessere-aP1uQSeo.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-DNE0x38W.js">
+    <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
+    <link rel="modulepreload" crossorigin href="./assets/trialLogUi-B_dlrYFr.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-omzTCA2u.css">
+  </head>
+  <body>
+    <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
+    <main id="app">
+      <section class="screen vc-screen">
+        <header class="top home-top"><a class="vc-home" id="vcHome" href="./" aria-label="Torna a Parnassum"></a><span class="brand">Polyphony · prova</span></header>
+        <div class="seg vc-mode" role="group" aria-label="Che cosa fai">
+          <button type="button" data-mode="listen" aria-pressed="true">Ascolta</button>
+          <button type="button" data-mode="try" aria-pressed="false">Prova tu</button>
+        </div>
+        <p id="vcTitle" class="vc-title"></p>
+        <p id="vcText" class="intro-text vc-text" aria-live="polite"></p>
+        <div id="vcLanes" class="vc-lanes"></div>
+        <button id="vcPlay" class="primary play-word vc-play">▶ Ascolta</button>
+        <div class="row-btns vc-row">
+          <button id="vcAll" class="small">Tutte le voci</button>
+          <button id="vcAid" class="small" hidden>Aiuto: una voce alla volta</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+Corale a voci separate per il player delle voci: J. S. Bach, «Befiehl du deine Wege», Passione secondo Matteo, prime due frasi.
+Partitura: codifica del corpus di music21. Interpretazione: Parnassum, calibrata su due esecuzioni corali (solo misurate).
+Suono: Accurate-Salamander Grand Piano 6.3, Chisato Yamauchi, dal Salamander di Alexander Holm, CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). Reso da scripts/repertorio/voci_corale.py.
