@@ -1,0 +1,276 @@
+{
+ "id": "bwv226.2",
+ "impronta": "1acd2bb186e5",
+ "titolo": "Corale",
+ "opera": "dal Mottetto BWV 226",
+ "compositore": "Johann Sebastian Bach",
+ "suono": "pianoforte",
+ "secondi": 11.968,
+ "voci": [
+  {
+   "id": "soprano",
+   "file": "soprano.mp3",
+   "note": [
+    [
+     0.24,
+     1.654,
+     77
+    ],
+    [
+     1.619,
+     3.032,
+     79
+    ],
+    [
+     2.997,
+     3.721,
+     77
+    ],
+    [
+     3.686,
+     4.411,
+     75
+    ],
+    [
+     4.376,
+     5.1,
+     74
+    ],
+    [
+     5.065,
+     5.789,
+     75
+    ],
+    [
+     5.754,
+     7.454,
+     77
+    ],
+    [
+     7.419,
+     11.168,
+     72
+    ]
+   ]
+  },
+  {
+   "id": "contralto",
+   "file": "contralto.mp3",
+   "note": [
+    [
+     0.255,
+     1.559,
+     70
+    ],
+    [
+     1.634,
+     3.032,
+     70
+    ],
+    [
+     3.012,
+     4.411,
+     69
+    ],
+    [
+     4.391,
+     5.789,
+     70
+    ],
+    [
+     5.769,
+     6.622,
+     65
+    ],
+    [
+     6.602,
+     7.454,
+     67
+    ],
+    [
+     7.434,
+     11.168,
+     69
+    ]
+   ]
+  },
+  {
+   "id": "tenore",
+   "file": "tenore.mp3",
+   "note": [
+    [
+     0.259,
+     1.654,
+     62
+    ],
+    [
+     1.638,
+     2.343,
+     63
+    ],
+    [
+     2.327,
+     3.032,
+     62
+    ],
+    [
+     3.016,
+     4.411,
+     60
+    ],
+    [
+     4.395,
+     5.694,
+     58
+    ],
+    [
+     5.773,
+     7.454,
+     58
+    ],
+    [
+     7.438,
+     11.168,
+     65
+    ]
+   ]
+  },
+  {
+   "id": "basso",
+   "file": "basso.mp3",
+   "note": [
+    [
+     0.25,
+     1.654,
+     58
+    ],
+    [
+     1.629,
+     3.032,
+     51
+    ],
+    [
+     3.007,
+     4.411,
+     53
+    ],
+    [
+     4.386,
+     5.789,
+     55
+    ],
+    [
+     5.764,
+     6.622,
+     50
+    ],
+    [
+     6.597,
+     7.454,
+     51
+    ],
+    [
+     7.429,
+     11.168,
+     53
+    ]
+   ]
+  }
+ ],
+ "battiti": [
+  0.25,
+  1.629,
+  3.007,
+  4.386,
+  5.764,
+  7.429,
+  9.785
+ ],
+ "frasi": [
+  [
+   0.0,
+   11.418
+  ]
+ ],
+ "partitura": {
+  "file": "partitura.svg",
+  "rapporto": 1.2236,
+  "righe": [
+   0.125,
+   0.375,
+   0.625,
+   0.875
+  ],
+  "ascisse": [
+   [
+    0.25,
+    0.21203
+   ],
+   [
+    1.629,
+    0.29864
+   ],
+   [
+    2.318,
+    0.34404
+   ],
+   [
+    3.007,
+    0.38944
+   ],
+   [
+    3.696,
+    0.43485
+   ],
+   [
+    4.386,
+    0.48025
+   ],
+   [
+    5.075,
+    0.52565
+   ],
+   [
+    5.764,
+    0.57106
+   ],
+   [
+    6.597,
+    0.61646
+   ],
+   [
+    7.429,
+    0.68377
+   ]
+  ],
+  "quarti": [
+   0.0,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0
+  ]
+ },
+ "calibrazione": {
+  "da": "misurata (stile: stesso metro e carattere)",
+  "esecuzioni": [
+   "Philharmonia Chorus, Klemperer, 1962",
+   "Robert Shaw Chorale, 1946",
+   "Thomanerchor, Ramin, 1941"
+  ],
+  "battitiAlMinuto": 43.5,
+  "corona": 1.6,
+  "respiro": 0.3,
+  "primaDellaCorona": 1.208
+ },
+ "crediti": {
+  "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
+  "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
+  "strumento": "Accurate-Salamander Grand Piano 6.3 (Chisato Yamauchi, dal Salamander di Alexander Holm), CC BY 3.0"
+ }
+}

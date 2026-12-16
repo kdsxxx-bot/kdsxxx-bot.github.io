@@ -1,0 +1,1252 @@
+{
+ "impronta": "ac33ccd0f33c",
+ "motore": "accurate",
+ "approved": false,
+ "esempi": [
+  {
+   "id": "3-1-1",
+   "gradus": "III.1 · Il basso su tutti i gradi",
+   "scheda": "1",
+   "titolo": "Il basso sul 4",
+   "testo": "Conosci il basso sull'1 e sul 5. Ora ce n'è uno nuovo: il 4. Ascolta la voce più grave: 1, 4, 5, 1.",
+   "secondi": 13.8,
+   "segni": [
+    [
+     0.1,
+     1.4,
+     "1"
+    ],
+    [
+     1.4,
+     2.7,
+     "4"
+    ],
+    [
+     2.7,
+     4.0,
+     "5"
+    ],
+    [
+     4.0,
+     5.95,
+     "1"
+    ],
+    [
+     6.95,
+     8.25,
+     "1"
+    ],
+    [
+     8.25,
+     9.55,
+     "4"
+    ],
+    [
+     9.55,
+     10.85,
+     "5"
+    ],
+    [
+     10.85,
+     12.8,
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "3-1-2",
+   "gradus": "III.1 · Il basso su tutti i gradi",
+   "scheda": "2",
+   "titolo": "Il 2 e il 6",
+   "testo": "Il basso può toccare il 2 e il 6. Ascolta due giri: prima 1, 2, 1; poi 1, 6, 5, 1. Segui solo la voce grave.",
+   "secondi": 11.7,
+   "segni": [
+    [
+     0.1,
+     1.3,
+     "1"
+    ],
+    [
+     1.3,
+     2.5,
+     "2"
+    ],
+    [
+     2.5,
+     4.3,
+     "1"
+    ],
+    [
+     5.3,
+     6.5,
+     "1"
+    ],
+    [
+     6.5,
+     7.7,
+     "6"
+    ],
+    [
+     7.7,
+     8.9,
+     "5"
+    ],
+    [
+     8.9,
+     10.7,
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "3-1-3",
+   "gradus": "III.1 · Il basso su tutti i gradi",
+   "scheda": "3",
+   "titolo": "Il 3 e il 7",
+   "testo": "Mancano il 3 e il 7. Sono leggeri: il basso ci passa e va avanti. Il 7 torna all'1, il 3 sale al 4. Ascolta.",
+   "secondi": 10.1,
+   "segni": [
+    [
+     0.1,
+     1.3,
+     "1"
+    ],
+    [
+     1.3,
+     2.5,
+     "7"
+    ],
+    [
+     2.5,
+     3.7,
+     "1"
+    ],
+    [
+     3.7,
+     4.9,
+     "3"
+    ],
+    [
+     4.9,
+     6.1,
+     "4"
+    ],
+    [
+     6.1,
+     7.3,
+     "5"
+    ],
+    [
+     7.3,
+     9.1,
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "3-1-4",
+   "gradus": "III.1 · Il basso su tutti i gradi",
+   "scheda": "4",
+   "titolo": "Nel minore",
+   "testo": "Nel minore il basso fa la stessa strada, con me al posto di mi. Il ti resta alto, e sale al do. Ascolta: do, ti, do, me, fa, sol, do.",
+   "secondi": 10.1,
+   "segni": [
+    [
+     0.1,
+     1.3,
+     "do"
+    ],
+    [
+     1.3,
+     2.5,
+     "ti"
+    ],
+    [
+     2.5,
+     3.7,
+     "do"
+    ],
+    [
+     3.7,
+     4.9,
+     "me"
+    ],
+    [
+     4.9,
+     6.1,
+     "fa"
+    ],
+    [
+     6.1,
+     7.3,
+     "sol"
+    ],
+    [
+     7.3,
+     9.1,
+     "do"
+    ]
+   ]
+  },
+  {
+   "id": "3-2-1",
+   "gradus": "III.2 · Riposa, tira, si allontana",
+   "scheda": "1",
+   "titolo": "Riposa e tira",
+   "testo": "Ogni accordo ha un compito. Ascolta tre accordi: il primo riposa, il secondo tira, il terzo riposa di nuovo.",
+   "secondi": 6.35,
+   "segni": [
+    [
+     0.1,
+     1.6,
+     "riposa"
+    ],
+    [
+     1.6,
+     3.1,
+     "tira"
+    ],
+    [
+     3.1,
+     5.35,
+     "riposa"
+    ]
+   ]
+  },
+  {
+   "id": "3-2-2",
+   "gradus": "III.2 · Riposa, tira, si allontana",
+   "scheda": "2",
+   "titolo": "Si allontana",
+   "testo": "Ora un altro accordo in mezzo. Non tira: si allontana, senza fretta di tornare. Ascolta.",
+   "secondi": 6.35,
+   "segni": [
+    [
+     0.1,
+     1.6,
+     "riposa"
+    ],
+    [
+     1.6,
+     3.1,
+     "si allontana"
+    ],
+    [
+     3.1,
+     5.35,
+     "riposa"
+    ]
+   ]
+  },
+  {
+   "id": "3-2-3",
+   "gradus": "III.2 · Riposa, tira, si allontana",
+   "scheda": "3",
+   "titolo": "Il giro intero",
+   "testo": "Riposa, si allontana, tira, riposa. È la cadenza che senti prima di ogni esercizio: ora sai che cosa fa ogni accordo.",
+   "secondi": 7.18,
+   "segni": [
+    [
+     0.1,
+     1.45,
+     "riposa"
+    ],
+    [
+     1.45,
+     2.8,
+     "si allontana"
+    ],
+    [
+     2.8,
+     4.15,
+     "tira"
+    ],
+    [
+     4.15,
+     6.175,
+     "riposa"
+    ]
+   ]
+  },
+  {
+   "id": "3-2-4",
+   "gradus": "III.2 · Riposa, tira, si allontana",
+   "scheda": "4",
+   "titolo": "Nel minore",
+   "testo": "Nel minore i compiti sono gli stessi. Il colore è più scuro, ma l'accordo che tira tira allo stesso modo: dentro ha sempre il ti.",
+   "secondi": 7.18,
+   "segni": [
+    [
+     0.1,
+     1.45,
+     "riposa"
+    ],
+    [
+     1.45,
+     2.8,
+     "si allontana"
+    ],
+    [
+     2.8,
+     4.15,
+     "tira"
+    ],
+    [
+     4.15,
+     6.175,
+     "riposa"
+    ]
+   ]
+  },
+  {
+   "id": "3-3-1",
+   "gradus": "III.3 · Il suono che resta",
+   "scheda": "1",
+   "titolo": "Resta il 5",
+   "testo": "Ascolta tre suoni insieme. Quando l'accordo cambia, due si muovono e uno resta fermo. Quello acuto non si sposta: è il 5.",
+   "secondi": 10.1,
+   "segni": [
+    [
+     0.1,
+     2.1,
+     ""
+    ],
+    [
+     2.1,
+     4.1,
+     ""
+    ],
+    [
+     4.1,
+     6.1,
+     ""
+    ],
+    [
+     6.1,
+     9.1,
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "3-3-2",
+   "gradus": "III.3 · Il suono che resta",
+   "scheda": "2",
+   "titolo": "Resta l'1",
+   "testo": "Ora ci si allontana. Questa volta resta il suono grave: è l'1.",
+   "secondi": 10.1,
+   "segni": [
+    [
+     0.1,
+     2.1,
+     ""
+    ],
+    [
+     2.1,
+     4.1,
+     ""
+    ],
+    [
+     4.1,
+     6.1,
+     ""
+    ],
+    [
+     6.1,
+     9.1,
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "3-3-3",
+   "gradus": "III.3 · Il suono che resta",
+   "scheda": "3",
+   "titolo": "Non resta nulla",
+   "testo": "Dall'accordo sul 4 all'accordo sul 5 si muove tutto: nessun suono resta. Per questo il passo si sente così netto.",
+   "secondi": 10.1,
+   "segni": [
+    [
+     0.1,
+     2.1,
+     ""
+    ],
+    [
+     2.1,
+     4.1,
+     "accordo sul 4"
+    ],
+    [
+     4.1,
+     6.1,
+     "tutto si muove"
+    ],
+    [
+     6.1,
+     9.1,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "3-4-1",
+   "gradus": "III.4 · Cadenza perfetta e cadenza sospesa",
+   "scheda": "1",
+   "titolo": "La domanda",
+   "testo": "Una frase si ferma sull'accordo che tira, e aspetta. Ascolta: non è finita. È una *cadenza sospesa*, detta anche *semicadenza*.",
+   "secondi": 6.93,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     ""
+    ],
+    [
+     4.266,
+     5.933,
+     "aspetta"
+    ]
+   ]
+  },
+  {
+   "id": "3-4-2",
+   "gradus": "III.4 · Cadenza perfetta e cadenza sospesa",
+   "scheda": "2",
+   "titolo": "La risposta",
+   "testo": "La frase ricomincia uguale, ma arriva sulla tonica: il basso va dal 5 all'1 e la melodia si posa sull'1. È una *cadenza perfetta*.",
+   "secondi": 6.93,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     "5"
+    ],
+    [
+     4.266,
+     5.933,
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "3-4-3",
+   "gradus": "III.4 · Cadenza perfetta e cadenza sospesa",
+   "scheda": "3",
+   "titolo": "Insieme",
+   "testo": "La domanda, poi la risposta. Due frasi così formano un *periodo*. Tocca dove cade ogni cadenza.",
+   "secondi": 13.27,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     ""
+    ],
+    [
+     4.266,
+     5.933,
+     "domanda"
+    ],
+    [
+     6.433,
+     7.266,
+     ""
+    ],
+    [
+     7.266,
+     8.1,
+     ""
+    ],
+    [
+     8.1,
+     8.933,
+     ""
+    ],
+    [
+     8.933,
+     9.766,
+     ""
+    ],
+    [
+     9.766,
+     10.6,
+     ""
+    ],
+    [
+     10.6,
+     12.266,
+     "risposta"
+    ]
+   ]
+  },
+  {
+   "id": "3-4-4",
+   "gradus": "III.4 · Cadenza perfetta e cadenza sospesa",
+   "scheda": "4",
+   "titolo": "Nel minore",
+   "testo": "Nel minore è uguale: la domanda si ferma su sol, la risposta su do. Il ti c'è tutte e due le volte.",
+   "secondi": 13.27,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     ""
+    ],
+    [
+     4.266,
+     5.933,
+     "sol"
+    ],
+    [
+     6.433,
+     7.266,
+     ""
+    ],
+    [
+     7.266,
+     8.1,
+     ""
+    ],
+    [
+     8.1,
+     8.933,
+     ""
+    ],
+    [
+     8.933,
+     9.766,
+     ""
+    ],
+    [
+     9.766,
+     10.6,
+     "sol"
+    ],
+    [
+     10.6,
+     12.266,
+     "do"
+    ]
+   ]
+  },
+  {
+   "id": "3-4-7",
+   "gradus": "III.4 · Cadenza perfetta e cadenza sospesa",
+   "scheda": "ascolto a parte",
+   "titolo": "La cadenza imperfetta",
+   "testo": "La risposta di prima, con un solo suono cambiato: il basso va ancora dal 5 all'1, ma la melodia si ferma sul 3. Chiude, ma meno. Si chiama *cadenza imperfetta*.",
+   "secondi": 13.77,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     ""
+    ],
+    [
+     4.266,
+     5.933,
+     "melodia sul 3"
+    ],
+    [
+     6.933,
+     7.766,
+     ""
+    ],
+    [
+     7.766,
+     8.6,
+     ""
+    ],
+    [
+     8.6,
+     9.433,
+     ""
+    ],
+    [
+     9.433,
+     10.266,
+     ""
+    ],
+    [
+     10.266,
+     11.1,
+     ""
+    ],
+    [
+     11.1,
+     12.766,
+     "melodia sull'1"
+    ]
+   ]
+  },
+  {
+   "id": "3-5-1",
+   "gradus": "III.5 · La settima di dominante",
+   "scheda": "1",
+   "titolo": "Entra il 4",
+   "testo": "L'accordo che tira, poi lo stesso con un suono in più: il 4. Ascolta: ora tira di più, e il 4 scende al 3.",
+   "secondi": 7.85,
+   "segni": [
+    [
+     0.1,
+     1.6,
+     ""
+    ],
+    [
+     1.6,
+     3.1,
+     "tira"
+    ],
+    [
+     3.1,
+     4.6,
+     "entra il 4"
+    ],
+    [
+     4.6,
+     6.85,
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "3-5-4",
+   "gradus": "III.5 · La settima di dominante",
+   "scheda": "4",
+   "titolo": "Non si ferma più",
+   "testo": "Una frase si ferma sospesa. Ora la stessa, con il 4 dentro l'ultimo accordo: non sa più fermarsi, e va alla tonica.",
+   "secondi": 15.43,
+   "segni": [
+    [
+     0.1,
+     0.933,
+     ""
+    ],
+    [
+     0.933,
+     1.767,
+     ""
+    ],
+    [
+     1.767,
+     2.6,
+     ""
+    ],
+    [
+     2.6,
+     3.433,
+     ""
+    ],
+    [
+     3.433,
+     4.266,
+     ""
+    ],
+    [
+     4.266,
+     5.933,
+     "si ferma"
+    ],
+    [
+     6.933,
+     7.766,
+     ""
+    ],
+    [
+     7.766,
+     8.6,
+     ""
+    ],
+    [
+     8.6,
+     9.433,
+     ""
+    ],
+    [
+     9.433,
+     10.266,
+     ""
+    ],
+    [
+     10.266,
+     11.1,
+     ""
+    ],
+    [
+     11.1,
+     12.766,
+     "con il 4"
+    ],
+    [
+     12.766,
+     14.433,
+     "va alla tonica"
+    ]
+   ]
+  },
+  {
+   "id": "3-5-5",
+   "gradus": "III.5 · La settima di dominante",
+   "scheda": "5",
+   "titolo": "Nel minore",
+   "testo": "Nel minore il 4 scende a me. Ascolta le due voci: fa, me; ti, do.",
+   "secondi": 7.85,
+   "segni": [
+    [
+     0.1,
+     1.6,
+     ""
+    ],
+    [
+     1.6,
+     3.1,
+     ""
+    ],
+    [
+     3.1,
+     4.6,
+     "fa, ti"
+    ],
+    [
+     4.6,
+     6.85,
+     "me, do"
+    ]
+   ]
+  },
+  {
+   "id": "3-6-2",
+   "gradus": "III.6 · Maggiore, minore, diminuito",
+   "scheda": "2",
+   "titolo": "Un accordo più scuro",
+   "testo": "Anche gli accordi hanno un colore. Ascolta lo stesso giro due volte: cambia solo il secondo accordo. Prima è maggiore, poi minore.",
+   "secondi": 14.7,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     ""
+    ],
+    [
+     1.5,
+     2.9,
+     "maggiore"
+    ],
+    [
+     2.9,
+     4.3,
+     ""
+    ],
+    [
+     4.3,
+     6.4,
+     ""
+    ],
+    [
+     7.4,
+     8.8,
+     ""
+    ],
+    [
+     8.8,
+     10.2,
+     "minore"
+    ],
+    [
+     10.2,
+     11.6,
+     ""
+    ],
+    [
+     11.6,
+     13.7,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "3-6-3",
+   "gradus": "III.6 · Maggiore, minore, diminuito",
+   "scheda": "3",
+   "titolo": "Sempre gli stessi",
+   "testo": "Con i soli suoni della scala maggiore i colori sono sempre questi: sull'1, sul 4 e sul 5 l'accordo è maggiore; sul 2, sul 3 e sul 6 è minore.",
+   "secondi": 10.2,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     "1 maggiore"
+    ],
+    [
+     1.5,
+     2.9,
+     "3 minore"
+    ],
+    [
+     2.9,
+     4.3,
+     "6 minore"
+    ],
+    [
+     4.3,
+     5.7,
+     "4 maggiore"
+    ],
+    [
+     5.7,
+     7.1,
+     "5 maggiore"
+    ],
+    [
+     7.1,
+     9.2,
+     "1 maggiore"
+    ]
+   ]
+  },
+  {
+   "id": "3-6-5",
+   "gradus": "III.6 · Maggiore, minore, diminuito",
+   "scheda": "5",
+   "titolo": "Il diminuito",
+   "testo": "Prendi la settima di dominante e togli il suono grave. Restano 7, 2 e 4: un accordo stretto, che tira ancora. Si chiama *diminuito*, e si scrive vii°.",
+   "secondi": 11.1,
+   "segni": [
+    [
+     0.1,
+     1.6,
+     ""
+    ],
+    [
+     1.6,
+     3.1,
+     ""
+    ],
+    [
+     3.1,
+     5.35,
+     ""
+    ],
+    [
+     6.35,
+     7.85,
+     "vii°"
+    ],
+    [
+     7.85,
+     10.1,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "3-7-1",
+   "gradus": "III.7 · Il II e il VI",
+   "scheda": "1",
+   "titolo": "Cambia un suono, poi il basso",
+   "testo": "Il giro che conosci. La seconda volta, sopra lo stesso basso, il suono acuto sale di un passo: il IV è diventato un ii. La terza volta anche il basso scende, dal 4 al 2.",
+   "secondi": 23.4,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     ""
+    ],
+    [
+     1.5,
+     2.9,
+     "IV"
+    ],
+    [
+     2.9,
+     4.3,
+     ""
+    ],
+    [
+     4.3,
+     6.4,
+     ""
+    ],
+    [
+     7.4,
+     8.8,
+     ""
+    ],
+    [
+     8.8,
+     10.2,
+     "ii"
+    ],
+    [
+     10.2,
+     11.6,
+     ""
+    ],
+    [
+     11.6,
+     13.7,
+     ""
+    ],
+    [
+     14.7,
+     16.1,
+     ""
+    ],
+    [
+     16.1,
+     17.5,
+     "ii"
+    ],
+    [
+     17.5,
+     18.9,
+     "ii, basso sul 2"
+    ],
+    [
+     18.9,
+     20.3,
+     ""
+    ],
+    [
+     20.3,
+     22.4,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "3-7-3",
+   "gradus": "III.7 · Il II e il VI",
+   "scheda": "3",
+   "titolo": "Il vi dopo la tonica",
+   "testo": "Dopo la tonica, il vi le somiglia: due suoni su tre sono gli stessi. Ma è più scuro, e non chiude. Ascolta il giro I, vi, IV, V, I.",
+   "secondi": 8.8,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     "I"
+    ],
+    [
+     1.5,
+     2.9,
+     "vi"
+    ],
+    [
+     2.9,
+     4.3,
+     "IV"
+    ],
+    [
+     4.3,
+     5.7,
+     "V"
+    ],
+    [
+     5.7,
+     7.8,
+     "I"
+    ]
+   ]
+  },
+  {
+   "id": "3-7-4",
+   "gradus": "III.7 · Il II e il VI",
+   "scheda": "4",
+   "titolo": "Il vi al posto della tonica",
+   "testo": "L'accordo sul 5 tira. Aspetti la tonica, e il basso invece sale al 6: la musica non chiude, va avanti. Si chiama *cadenza d'inganno*. Per ora ascoltala e basta.",
+   "secondi": 14.7,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     ""
+    ],
+    [
+     1.5,
+     2.9,
+     ""
+    ],
+    [
+     2.9,
+     4.3,
+     "5"
+    ],
+    [
+     4.3,
+     6.4,
+     "6, inganno"
+    ],
+    [
+     7.4,
+     8.8,
+     ""
+    ],
+    [
+     8.8,
+     10.2,
+     ""
+    ],
+    [
+     10.2,
+     11.6,
+     "5"
+    ],
+    [
+     11.6,
+     13.7,
+     "1, chiude"
+    ]
+   ]
+  },
+  {
+   "id": "3-7-6",
+   "gradus": "III.7 · Il II e il VI",
+   "scheda": "6",
+   "titolo": "Nel minore",
+   "testo": "Nel minore il vi è maggiore: si scrive VI, più chiaro della tonica. Il ii è diminuito: ascoltalo soltanto, è un iv con un suono cambiato.",
+   "secondi": 17.5,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     "i"
+    ],
+    [
+     1.5,
+     2.9,
+     "VI"
+    ],
+    [
+     2.9,
+     4.3,
+     "iv"
+    ],
+    [
+     4.3,
+     5.7,
+     "V"
+    ],
+    [
+     5.7,
+     7.8,
+     "i"
+    ],
+    [
+     8.8,
+     10.2,
+     "i"
+    ],
+    [
+     10.2,
+     11.6,
+     "iv"
+    ],
+    [
+     11.6,
+     13.0,
+     "ii°"
+    ],
+    [
+     13.0,
+     14.4,
+     "V"
+    ],
+    [
+     14.4,
+     16.5,
+     "i"
+    ]
+   ]
+  },
+  {
+   "id": "3-8-1",
+   "gradus": "III.8 · Parallelo e relativo",
+   "scheda": "1",
+   "titolo": "Cambia il 3",
+   "testo": "Stessa tonica, due modi. Ascolta: riposa, tira, riposa. Poi di nuovo, con il 3 abbassato. Cambia l'accordo di tonica; quello che tira è uguale.",
+   "secondi": 11.9,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     "maggiore"
+    ],
+    [
+     1.5,
+     2.9,
+     ""
+    ],
+    [
+     2.9,
+     5.0,
+     "maggiore"
+    ],
+    [
+     6.0,
+     7.4,
+     "minore"
+    ],
+    [
+     7.4,
+     8.8,
+     ""
+    ],
+    [
+     8.8,
+     10.9,
+     "minore"
+    ]
+   ]
+  },
+  {
+   "id": "3-8-2",
+   "gradus": "III.8 · Parallelo e relativo",
+   "scheda": "2",
+   "titolo": "Cambia anche il 6",
+   "testo": "Nell'accordo che si allontana c'è il 6. Nel minore si abbassa anche lui. Ascolta il giro maggiore, poi il minore.",
+   "secondi": 14.7,
+   "segni": [
+    [
+     0.1,
+     1.5,
+     ""
+    ],
+    [
+     1.5,
+     2.9,
+     "6"
+    ],
+    [
+     2.9,
+     4.3,
+     ""
+    ],
+    [
+     4.3,
+     6.4,
+     ""
+    ],
+    [
+     7.4,
+     8.8,
+     ""
+    ],
+    [
+     8.8,
+     10.2,
+     "♭6"
+    ],
+    [
+     10.2,
+     11.6,
+     ""
+    ],
+    [
+     11.6,
+     13.7,
+     ""
+    ]
+   ]
+  }
+ ]
+}
