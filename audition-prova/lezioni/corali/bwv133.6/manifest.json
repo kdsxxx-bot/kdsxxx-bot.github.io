@@ -1,6 +1,6 @@
 {
  "id": "bwv133.6",
- "impronta": "5c545bd9a4a6",
+ "impronta": "fc3bed9696b7",
  "titolo": "Corale",
  "opera": "dalla Cantata BWV 133",
  "compositore": "Johann Sebastian Bach",
@@ -514,6 +514,7 @@
  "crediti": {
   "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
   "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
-  "strumento": "Accurate-Salamander Grand Piano 6.3 (Chisato Yamauchi, dal Salamander di Alexander Holm), CC BY 3.0"
- }
+  "strumento": "Pianoteq, HB Steinway D Prelude"
+ },
+ "tutto": "tutto.mp3"
 }

@@ -1,6 +1,6 @@
 {
  "id": "bwv360",
- "impronta": "8eaa31473275",
+ "impronta": "46d7c057e911",
  "titolo": "Corale",
  "opera": "BWV 360",
  "compositore": "Johann Sebastian Bach",
@@ -529,6 +529,7 @@
  "crediti": {
   "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
   "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
-  "strumento": "Accurate-Salamander Grand Piano 6.3 (Chisato Yamauchi, dal Salamander di Alexander Holm), CC BY 3.0"
- }
+  "strumento": "Pianoteq, HB Steinway D Prelude"
+ },
+ "tutto": "tutto.mp3"
 }

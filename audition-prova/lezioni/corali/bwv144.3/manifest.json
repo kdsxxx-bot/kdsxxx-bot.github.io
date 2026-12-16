@@ -1,6 +1,6 @@
 {
  "id": "bwv144.3",
- "impronta": "6a71ee820556",
+ "impronta": "ac593f9bd480",
  "titolo": "Corale",
  "opera": "dalla Cantata BWV 144",
  "compositore": "Johann Sebastian Bach",
@@ -327,6 +327,7 @@
  "crediti": {
   "partitura": "J. S. Bach, corale a quattro voci; codifica del corpus di music21",
   "interprete": "Parnassum, interpretazione calibrata su esecuzioni corali",
-  "strumento": "Accurate-Salamander Grand Piano 6.3 (Chisato Yamauchi, dal Salamander di Alexander Holm), CC BY 3.0"
- }
+  "strumento": "Pianoteq, HB Steinway D Prelude"
+ },
+ "tutto": "tutto.mp3"
 }
