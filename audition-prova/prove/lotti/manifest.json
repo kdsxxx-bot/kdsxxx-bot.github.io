@@ -1,0 +1,1412 @@
+{
+ "approved": false,
+ "motore": "pianoteq",
+ "lotti": {
+  "corali-inni": {
+   "0": {
+    "resi": 1,
+    "ok": 1,
+    "passi": 1
+   },
+   "1": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "2": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "3": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "4": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "5": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "6": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "7": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "8": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "9": {
+    "resi": 11,
+    "ok": 11,
+    "passi": 12
+   },
+   "10": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "11": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "12": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "13": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "14": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "15": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "16": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "17": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "18": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "19": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "20": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "21": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "22": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "23": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "24": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "25": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "26": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "27": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "28": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "29": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "30": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "31": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "32": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "33": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "34": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "35": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 6
+   }
+  },
+  "melodie": {
+   "1": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "2": {
+    "resi": 12,
+    "ok": 10,
+    "passi": 12
+   },
+   "3": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "4": {
+    "resi": 12,
+    "ok": 9,
+    "passi": 12
+   },
+   "5": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "6": {
+    "resi": 12,
+    "ok": 12,
+    "passi": 12
+   },
+   "7": {
+    "resi": 12,
+    "ok": 11,
+    "passi": 12
+   },
+   "8": {
+    "resi": 12,
+    "ok": 8,
+    "passi": 12
+   },
+   "9": {
+    "resi": 12,
+    "ok": 9,
+    "passi": 12
+   },
+   "10": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "11": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "12": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "13": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "14": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "15": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "16": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "17": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "18": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "19": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "20": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "21": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "22": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "23": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "24": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "25": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "26": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "27": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "28": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "29": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "30": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "31": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 12
+   },
+   "32": {
+    "resi": 0,
+    "ok": 0,
+    "passi": 10
+   }
+  }
+ },
+ "lezioni": [
+  {
+   "gruppo": "gyrus2",
+   "manifest": "../../lezioni/gyrus2/manifest.json"
+  },
+  {
+   "gruppo": "gyrus3b",
+   "manifest": "../../lezioni/gyrus3b/manifest.json"
+  },
+  {
+   "gruppo": "partiture",
+   "manifest": "../../lezioni/partiture/manifest.json"
+  },
+  {
+   "gruppo": "rhythm1",
+   "manifest": "../../lezioni/rhythm1/manifest.json"
+  },
+  {
+   "gruppo": "rhythm2",
+   "manifest": "../../lezioni/rhythm2/manifest.json"
+  },
+  {
+   "gruppo": "rhythm3",
+   "manifest": "../../lezioni/rhythm3/manifest.json"
+  }
+ ],
+ "daAscoltare": [
+  {
+   "id": "bwv126.6:f3-sb",
+   "file": "corali-inni-bwv126.6_f3-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 4,
+   "titolo": "J. S. Bach, Corale BWV 126.6",
+   "battute": [
+    0,
+    4,
+    6
+   ],
+   "secondi": 34.367,
+   "marker": 23.088,
+   "perche": [
+    "dominante ornata: la cadenza si riconosce dall’ultimo suono prima dell’arrivo",
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "A"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv168.6:f3-sb",
+   "file": "corali-inni-bwv168.6_f3-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 5,
+   "titolo": "J. S. Bach, Corale BWV 168.6",
+   "battute": [
+    2,
+    4,
+    6
+   ],
+   "secondi": 23.298,
+   "marker": 12.019,
+   "perche": [
+    "dominante ornata: la cadenza si riconosce dall’ultimo suono prima dell’arrivo",
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "B"
+    }
+   ]
+  },
+  {
+   "id": "bwv126.6:f3",
+   "file": "corali-inni-bwv126.6_f3.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 3,
+   "titolo": "J. S. Bach, Corale BWV 126.6",
+   "battute": [
+    0,
+    4,
+    6
+   ],
+   "secondi": 34.367,
+   "marker": 23.088,
+   "perche": [
+    "dominante ornata: la cadenza si riconosce dall’ultimo suono prima dell’arrivo",
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Riposa, si allontana o tira?»"
+    },
+    {
+     "testo": "«Quale suono resta?»"
+    },
+    {
+     "testo": "«Chiude o resta sospesa?»",
+     "risposta": "chiude"
+    },
+    {
+     "testo": "«Maggiore, minore o diminuito?»"
+    },
+    {
+     "testo": "«Chiude o inganna?»",
+     "risposta": "chiude"
+    },
+    {
+     "testo": "Dettato di una frase (voce acuta o basso)"
+    },
+    {
+     "testo": "«Le voci» e «Cosa manca?» (una voce tace)"
+    }
+   ]
+  },
+  {
+   "id": "bwv113.8:f1-sb",
+   "file": "corali-inni-bwv113.8_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 2,
+   "titolo": "J. S. Bach, Corale BWV 113.8",
+   "battute": [
+    1,
+    1,
+    3
+   ],
+   "secondi": 11.519,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "B"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv248.35:f1",
+   "file": "corali-inni-bwv248.35_f1.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 9,
+   "titolo": "J. S. Bach, Corale BWV 248.35",
+   "battute": [
+    0,
+    0,
+    1
+   ],
+   "secondi": 5.534,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "risposta rara: «inganna»",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Chiude o inganna?»",
+     "risposta": "inganna"
+    }
+   ]
+  },
+  {
+   "id": "bwv409:scheda-2-1-6",
+   "file": "corali-inni-bwv409_scheda-2-1-6.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 0,
+   "titolo": "J. S. Bach, Corale BWV 409",
+   "battute": [
+    1,
+    1,
+    3
+   ],
+   "secondi": 17.206,
+   "marker": 0.24,
+   "perche": [
+    "corale di una scheda: lo sente ogni allievo",
+    "soprano e basso soli: due voci scoperte"
+   ],
+   "domande": [
+    {
+     "testo": "Esempi costruiti delle schede"
+    }
+   ]
+  },
+  {
+   "id": "bwv108.6:f5+",
+   "file": "corali-inni-bwv108.6_f5+.mp3",
+   "gruppo": "corali-inni",
+   "dove": "primi",
+   "lotto": 1,
+   "titolo": "J. S. Bach, Corale BWV 108.6",
+   "battute": [
+    7,
+    9,
+    13
+   ],
+   "secondi": 36.829,
+   "marker": 12.019,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "minore, con misure prese da corali in maggiore",
+    "due frasi di fila"
+   ],
+   "domande": [
+    {
+     "testo": "Ascolto annunciato · terza piccarda"
+    }
+   ]
+  },
+  {
+   "id": "bwv101.7:f3-sb",
+   "file": "corali-inni-bwv101.7_f3-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 1,
+   "titolo": "J. S. Bach, Corale BWV 101.7",
+   "battute": [
+    0,
+    4,
+    6
+   ],
+   "secondi": 22.926,
+   "marker": 15.385,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "D"
+    }
+   ]
+  },
+  {
+   "id": "bwv110.7:f1-sb",
+   "file": "corali-inni-bwv110.7_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 1,
+   "titolo": "J. S. Bach, Corale BWV 110.7",
+   "battute": [
+    0,
+    0,
+    1
+   ],
+   "secondi": 6.596,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv110.7:f3-sb",
+   "file": "corali-inni-bwv110.7_f3-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 2,
+   "titolo": "J. S. Bach, Corale BWV 110.7",
+   "battute": [
+    0,
+    2,
+    3
+   ],
+   "secondi": 19.598,
+   "marker": 13.242,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "sospesa"
+    }
+   ]
+  },
+  {
+   "id": "bwv126.6:f1-sb",
+   "file": "corali-inni-bwv126.6_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 3,
+   "titolo": "J. S. Bach, Corale BWV 126.6",
+   "battute": [
+    0,
+    0,
+    2
+   ],
+   "secondi": 11.519,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "A"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv126.6:f5",
+   "file": "corali-inni-bwv126.6_f5.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 4,
+   "titolo": "J. S. Bach, Corale BWV 126.6",
+   "battute": [
+    6,
+    8,
+    10
+   ],
+   "secondi": 23.298,
+   "marker": 12.019,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Le voci» e «Cosa manca?» (una voce tace)"
+    }
+   ]
+  },
+  {
+   "id": "bwv168.6:f1-sb",
+   "file": "corali-inni-bwv168.6_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 5,
+   "titolo": "J. S. Bach, Corale BWV 168.6",
+   "battute": [
+    0,
+    0,
+    2
+   ],
+   "secondi": 11.519,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "B"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv183.5:f2-sb",
+   "file": "corali-inni-bwv183.5_f2-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 6,
+   "titolo": "J. S. Bach, Corale BWV 183.5",
+   "battute": [
+    0,
+    2,
+    4
+   ],
+   "secondi": 24.174,
+   "marker": 12.019,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "A"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv183.5:f3-sb",
+   "file": "corali-inni-bwv183.5_f3-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 6,
+   "titolo": "J. S. Bach, Corale BWV 183.5",
+   "battute": [
+    2,
+    4,
+    6
+   ],
+   "secondi": 25.651,
+   "marker": 13.496,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "soprano e basso soli: due voci scoperte",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "sospesa"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv188.6:f1",
+   "file": "corali-inni-bwv188.6_f1.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 7,
+   "titolo": "J. S. Bach, Corale BWV 188.6",
+   "battute": [
+    0,
+    0,
+    2
+   ],
+   "secondi": 9.973,
+   "marker": 0.24,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "minore, con misure prese da corali in maggiore",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Su che grado è il basso?»"
+    },
+    {
+     "testo": "«Riposa, si allontana o tira?»"
+    },
+    {
+     "testo": "«Quale suono resta?»"
+    },
+    {
+     "testo": "«Chiude o resta sospesa?»",
+     "risposta": "sospesa"
+    },
+    {
+     "testo": "Dettato di una frase (voce acuta o basso)"
+    },
+    {
+     "testo": "«Tocca quando cambia l'accordo»"
+    },
+    {
+     "testo": "«Quale voce è fuori?» su un accordo tenuto a quattro voci"
+    }
+   ]
+  },
+  {
+   "id": "bwv188.6:f2",
+   "file": "corali-inni-bwv188.6_f2.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 7,
+   "titolo": "J. S. Bach, Corale BWV 188.6",
+   "battute": [
+    0,
+    2,
+    4
+   ],
+   "secondi": 20.186,
+   "marker": 10.453,
+   "perche": [
+    "tempo e respiri presi da brani simili, non dallo stesso stile",
+    "minore, con misure prese da corali in maggiore"
+   ],
+   "domande": [
+    {
+     "testo": "«Chiude o resta sospesa?»",
+     "risposta": "sospesa"
+    },
+    {
+     "testo": "Dettato di una frase (voce acuta o basso)"
+    },
+    {
+     "testo": "«Quale voce è fuori?» su un accordo tenuto a quattro voci"
+    },
+    {
+     "testo": "«Le voci» e «Cosa manca?» (una voce tace)"
+    }
+   ]
+  },
+  {
+   "id": "bwv20.11:f1-sb",
+   "file": "corali-inni-bwv20.11_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 8,
+   "titolo": "J. S. Bach, Corale BWV 20.11",
+   "battute": [
+    0,
+    0,
+    2
+   ],
+   "secondi": 10.557,
+   "marker": 0.24,
+   "perche": [
+    "soprano e basso soli: due voci scoperte",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "F"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv20.7:f1-sb",
+   "file": "corali-inni-bwv20.7_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 8,
+   "titolo": "J. S. Bach, Corale BWV 20.7",
+   "battute": [
+    0,
+    0,
+    2
+   ],
+   "secondi": 10.557,
+   "marker": 0.24,
+   "perche": [
+    "soprano e basso soli: due voci scoperte",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "F"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "bwv244.29:f1-sb",
+   "file": "corali-inni-bwv244.29_f1-sb.mp3",
+   "gruppo": "corali-inni",
+   "dove": "lotto",
+   "lotto": 9,
+   "titolo": "J. S. Bach, Corale BWV 244.29",
+   "battute": [
+    1,
+    1,
+    2
+   ],
+   "secondi": 10.958,
+   "marker": 0.24,
+   "perche": [
+    "dominante ornata: la cadenza si riconosce dall’ultimo suono prima dell’arrivo",
+    "soprano e basso soli: due voci scoperte",
+    "senza contesto: la tonica deve reggersi da sola"
+   ],
+   "domande": [
+    {
+     "testo": "«Alla corona riposa o resta sospesa?» (corale, soprano e basso)",
+     "risposta": "riposa"
+    },
+    {
+     "testo": "«Tocca la tonica» (frase che chiude sull'1)",
+     "risposta": "E"
+    },
+    {
+     "testo": "Melodie da leggere sul pentagramma"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0010:b1-4@80",
+   "file": "melodie-airdsAirs-0010_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "primi",
+   "lotto": 1,
+   "titolo": "The Grand Parade. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.9,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0028:b1-4@80",
+   "file": "melodie-airdsAirs-0028_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "primi",
+   "lotto": 1,
+   "titolo": "Rob: Down. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 7.15,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0693:b1-2@80",
+   "file": "melodie-airdsAirs-0693_b1-2@80.mp3",
+   "gruppo": "melodie",
+   "dove": "primi",
+   "lotto": 9,
+   "titolo": "Miss McNeil's Fancy. (Aird's Airs)",
+   "battute": [
+    1,
+    2
+   ],
+   "secondi": 3.9,
+   "marker": 0.099,
+   "perche": [
+    "risposta rara: «ta-ka»",
+    "note veloci (188 ms)"
+   ],
+   "domande": [
+    {
+     "testo": "«Quale cella?» (ta-di · ta-mi · ta-ka)",
+     "risposta": "ta-ka"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0662:b5-6@80",
+   "file": "melodie-airdsAirs-0662_b5-6@80.mp3",
+   "gruppo": "melodie",
+   "dove": "primi",
+   "lotto": 9,
+   "titolo": "Struan Robertson's Rant. (Aird's Airs)",
+   "battute": [
+    5,
+    6
+   ],
+   "secondi": 3.9,
+   "marker": 0.09,
+   "perche": [
+    "note veloci (188 ms)",
+    "tempo tagliato: il battito è la minima"
+   ],
+   "domande": [
+    {
+     "testo": "«Due o quattro per battito?»",
+     "risposta": "quattro"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0090:b1-4@80",
+   "file": "melodie-airdsAirs-0090_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 2,
+   "titolo": "Port Patrick. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 7.15,
+   "marker": 0.094,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0071:b1-4@96",
+   "file": "melodie-airdsAirs-0071_b1-4@96.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 2,
+   "titolo": "Bonny Breast Notes. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 5.9,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia"
+   ],
+   "domande": [
+    {
+     "testo": "«Binario o ternario?»",
+     "risposta": "binario"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0121:b1-4@88",
+   "file": "melodie-airdsAirs-0121_b1-4@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 3,
+   "titolo": "Lather awa' wi' your Oak Stick. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.355,
+   "marker": 0.091,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«La frase parte sull'uno o prima?»",
+     "risposta": "sull’uno"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0150:b1-4@80",
+   "file": "melodie-airdsAirs-0150_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 3,
+   "titolo": "Irish Trott. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.9,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0208:b1-4@88",
+   "file": "melodie-airdsAirs-0208_b1-4@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 4,
+   "titolo": "The Barring of the Door. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.582,
+   "marker": 0.09,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«La frase parte sull'uno o prima?»",
+     "risposta": "prima"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0253:b1-4@80",
+   "file": "melodie-airdsAirs-0253_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 5,
+   "titolo": "Jackson's Dream. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 7.15,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0289:b1-4@88",
+   "file": "melodie-airdsAirs-0289_b1-4@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 5,
+   "titolo": "The Merry Girls of York. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.582,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«La frase parte sull'uno o prima?»",
+     "risposta": "prima"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0333:b1-4@80",
+   "file": "melodie-airdsAirs-0333_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 6,
+   "titolo": "Lovely Mally. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 7.15,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0419:b1-4@88",
+   "file": "melodie-airdsAirs-0419_b1-4@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 6,
+   "titolo": "The Feathers. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.582,
+   "marker": 0.09,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«La frase parte sull'uno o prima?»",
+     "risposta": "prima"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0470:b1-4@80",
+   "file": "melodie-airdsAirs-0470_b1-4@80.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 7,
+   "titolo": "The Humours of Listivain. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.9,
+   "marker": 0.096,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Tre battiti da due o due battiti da tre?»",
+     "risposta": "due da tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0420:b5-6@88",
+   "file": "melodie-airdsAirs-0420_b5-6@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 7,
+   "titolo": "Casseys Jig. (Aird's Airs)",
+   "battute": [
+    5,
+    6
+   ],
+   "secondi": 3.627,
+   "marker": 0.09,
+   "perche": [
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Due o tre per battito?»",
+     "risposta": "tre"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0579:b1-4@88",
+   "file": "melodie-airdsAirs-0579_b1-4@88.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 8,
+   "titolo": "The Rural Thought. (Aird's Airs)",
+   "battute": [
+    1,
+    4
+   ],
+   "secondi": 6.355,
+   "marker": 0.09,
+   "perche": [
+    "il metro deve sentirsi dalla sola melodia",
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«La frase parte sull'uno o prima?»",
+     "risposta": "sull’uno"
+    }
+   ]
+  },
+  {
+   "id": "airdsAirs-0507:b1-2@64",
+   "file": "melodie-airdsAirs-0507_b1-2@64.mp3",
+   "gruppo": "melodie",
+   "dove": "lotto",
+   "lotto": 8,
+   "titolo": "Winter. (Aird's Airs)",
+   "battute": [
+    1,
+    2
+   ],
+   "secondi": 4.65,
+   "marker": 0.096,
+   "perche": [
+    "metro composto a battito fermo"
+   ],
+   "domande": [
+    {
+     "testo": "«Quale cella?» (ta-da · ta-ki · ta-di-da)",
+     "risposta": "ta-da"
+    }
+   ]
+  }
+ ]
+}
