@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it" data-subject="intonation">
+  <head>
+    <meta charset="UTF-8" /><meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f3ebdd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <title>Parnassum M∂ster Intonation</title>
+    <script type="module" crossorigin src="./assets/intonation-e8IsmQQE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/subjects-DDlkvPhL.js">
+    <link rel="modulepreload" crossorigin href="./assets/tessere-C-WUXiDk.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-C5IrnnCr.js">
+    <link rel="modulepreload" crossorigin href="./assets/declared-DQ4JV7Xe.js">
+    <link rel="modulepreload" crossorigin href="./assets/frame-ChFdm7F7.js">
+    <link rel="modulepreload" crossorigin href="./assets/map-BTvbU9QW.js">
+    <link rel="modulepreload" crossorigin href="./assets/pillsUi-HTXQxqP9.js">
+    <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-BOPD2M_h.js">
+    <link rel="modulepreload" crossorigin href="./assets/meter-DQH0bHKq.js">
+    <link rel="modulepreload" crossorigin href="./assets/theremin-Cz5IHR-U.js">
+    <link rel="modulepreload" crossorigin href="./assets/trialLogUi-Ch1abH3G.js">
+    <link rel="stylesheet" crossorigin href="./assets/frame-Cnzgw41U.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-DQRWY6AO.css">
+    <link rel="stylesheet" crossorigin href="./assets/theremin-K9lS7bXt.css">
+  </head>
+  <body>
+    <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
+    <main id="app" class="into">
+      <!-- Intestazione (‹ con mini-spirale, titolo, pallino), menu e foglio delle impostazioni vengono dal telaio comune
+           (src/platform/frame.ts, questione 101): qui solo i contenuti di Intonation. -->
+
+      <!-- Home della materia -->
+      <section id="iHome" class="screen">
+        <!-- Identità «Ad Parnassum» (Sandro, 24 nov., tavola D): nome in maiuscolo romano, sottotitolo, spirale a tessere azzurre col sole -->
+        <div class="into-hero">
+          <h1 class="into-title">Intonation</h1>
+          <p class="into-sub">Sentire se una nota è intonata, calante o crescente.</p>
+          <div id="iHeroHost" class="into-spiral"></div>
+        </div>
+        <ol id="iLevels" class="into-levels"></ol>
+        <!-- Striscia degli strumenti (Sandro, 26 nov., prova «Intonation A»; regola 10 della piattaforma) -->
+        <div id="iTools"></div>
+        <div class="home-bottom">
+          <button id="iGo" class="primary ascend">Inizia</button>
+          <p id="iNext" class="next-step"></p>
+        </div>
+      </section>
+
+      <!-- Esercitazione, il «livello zero» (Sandro, 30 nov. 2026; prima «Prova libera sul bordone» del 26 nov.): dalla sfera 0
+           e dalla striscia degli strumenti, fuori dal percorso, senza voto. Rinnovata il 15–16 dic. 2026: banda, fascia personale,
+           cerchio a molla, aiuti in vista. Non salta Percepire nel percorso. -->
+      <section id="iFree" class="screen wide3" hidden>
+        <!-- Vista larga (regola 16, scelta C di Sandro, 15 dic.): comandi a sinistra, palco al centro, aiuti e sessione a
+             destra. Sul telefono le tre colonne si sciolgono in una. -->
+        <div class="w3-left">
+          <div id="iFreeTools" class="into-free-tools"></div>
+          <div id="iFreeTune" class="gliss-row" role="group" aria-label="Impostazioni dell'esercizio"></div>
+        </div>
+        <div class="w3-main">
+          <p id="iFreePrompt" class="band-prompt"></p>
+          <div id="iFreeStage" class="band-stage" data-noswipe>
+            <canvas id="iFreeCanvas" aria-hidden="true"></canvas>
+            <div id="iFreePad" class="band-pad" hidden>
+              <button id="iFreeSingHold" class="hold sing" hidden>Tieni premuto e canta</button>
+              <div id="iFreeHands" class="ipad ipad-hands" hidden></div>
+            </div>
+          </div>
+          <div id="iFreeHost" class="ipad-host" data-noswipe hidden></div>
+          <div class="row-btns into-free-btns">
+            <button id="iFreeHear">Ascolta</button>
+            <button id="iFreeNew" class="primary">Avanti</button>
+          </div>
+          <p id="iFreeLive" class="band-live" aria-live="polite"></p>
+        </div>
+        <div class="w3-right">
+          <div id="iAids" class="aid-row" role="group" aria-label="Aiuti">
+            <span class="aid-title">Aiuti</span>
+            <button data-aid="band" aria-pressed="true"><i></i>Fascia</button>
+            <button data-aid="circle" aria-pressed="true"><i></i>Cerchio</button>
+            <button data-aid="drone" aria-pressed="false"><i></i>Bordone</button>
+            <button data-aid="none" aria-pressed="false">Nessuno</button>
+          </div>
+          <dl class="w3-session">
+            <dt>Questa sessione</dt>
+            <dd>Tonica <b id="iFreeKey"></b></dd>
+            <dd>Note centrate <b id="iFreeCount">0</b></dd>
+            <dd>Al primo colpo <b id="iFreeClean">0</b></dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Con che cosa ascolti -->
+      <section id="iListen" class="screen" hidden>
+        <header class="top">
+          <span class="steps-label">Ascolto</span>
+          <button id="iListenClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <h2 class="serif-title">Con che cosa ascolti?</h2>
+        <div class="into-lead" data-rich>Con le cuffie le differenze piccole si sentono meglio. Puoi fare tutto il percorso anche con le casse o con l'altoparlante del telefono.</div>
+        <div class="choice-list">
+          <button data-listen="headphones">Cuffie</button>
+          <button data-listen="speakers">Casse</button>
+          <button data-listen="phone">Altoparlante del telefono</button>
+        </div>
+      </section>
+
+      <!-- Taratura: non si chiede più all'ingresso (18 dic. 2026); si apre da «Per il collaudo» nelle impostazioni -->
+      <section id="iCalib" class="screen" hidden>
+        <header class="top">
+          <span class="steps-label">Taratura</span>
+          <button id="iCalibClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <h2 class="serif-title">Taratura</h2>
+        <div class="into-lead" data-rich>Quattro colpi per prendere il tempo, poi otto colpi: tocca il cerchio insieme a ognuno. Si fa una volta sola su questo dispositivo.</div>
+        <button id="iPad" class="pad" aria-label="Tocca a tempo"></button>
+        <p id="iCalibMsg" class="msg"></p>
+        <div class="row-btns">
+          <button id="iCalibStart" class="primary">Avvia</button>
+          <button id="iCalibSkip">Salta</button>
+          <button id="iCalibNext" class="primary" hidden>Continua</button>
+        </div>
+      </section>
+
+      <!-- Istruzioni del livello e Lezione del Maestro: stesse schede -->
+      <section id="iCards" class="screen" hidden>
+        <!-- Stesso schema della Guida del Core (regola di Sandro, 23 nov.): comandi e pallini in alto, poi la scheda -->
+        <header class="top">
+          <span id="iCardCount" class="steps-label"></span>
+          <button id="iCardsClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <div class="row-btns intro-nav">
+          <button id="iCardPrev">← Indietro</button>
+          <span id="iCardDots" class="intro-dots" aria-hidden="true"></span>
+          <button id="iCardNext" class="primary">Avanti →</button>
+        </div>
+        <div class="intro-card">
+          <h2 id="iCardTitle"></h2>
+          <div id="iCardText" class="intro-text"></div>
+          <div class="play-row"><button id="iCardPlay" class="play play-word" hidden>▶ <span>Ascolta</span></button></div>
+        </div>
+        <button id="iCardSkip" class="skip-lesson" hidden>Salta la lezione →</button>
+        <label id="iCardOffWrap" class="check intro-skip" hidden><input id="iCardOff" type="checkbox" /> Non mostrare più all'avvio</label>
+      </section>
+
+      <!-- Esercizio -->
+      <section id="iEx" class="screen" hidden>
+        <!-- Tipo di prova, sempre in vista (Sandro, 23 nov.): si cambia in qualunque momento, senza penalità -->
+        <div id="iModeSeg" class="seg mode-seg" role="group" aria-label="Tipo di prova">
+          <button data-v="perceive">Percepire</button><button data-v="reproduce">Accorda</button><button data-v="voice">Voce</button><button data-v="anticipate">Anticipare</button>
+        </div>
+        <div id="iDots" class="run-dots"></div>
+        <p id="iPrompt" class="into-prompt"></p>
+        <!-- Indicatore verticale della voce mentre si canta (questione 87), a destra -->
+        <div id="iVoiceMeterHost" class="into-voice-meter"></div>
+        <!-- Riscontro a due cerchi: riferimento fermo, la nota sopra (crescente) o sotto (calante) -->
+        <div id="iStage" class="into-stage"></div>
+        <div class="controls into-controls">
+          <button id="iPlay" class="play play-word">▶ <span>Ascolta</span></button>
+        </div>
+        <div id="iAnswer" class="answer"></div>
+        <div id="iKnob" class="knob" hidden>
+          <!-- Manopola rotonda (Sandro, 30 nov.): al posto del cursore orizzontale, fine quando si gira piano -->
+          <div id="iKnobDial" class="dial-host"></div>
+          <div class="row-btns"><button id="iKnobDone" class="primary">Fatto</button></div>
+        </div>
+        <!-- Modi a dito per Riprodurre: glissato, theremin, monocordo -->
+        <div id="iPadHost" class="ipad-host" data-noswipe hidden></div>
+        <button id="iGlideInvite" class="invite" hidden>Non vuoi cantare? Glissa con il dito</button>
+        <div id="iSing" hidden>
+          <button id="iSingHold" class="hold sing" data-noswipe>Tieni premuto e canta</button>
+        </div>
+        <!-- Riprodurre: come rispondi, come Tocca · Canta · Glissa nel Core; uguale all'impostazione -->
+        <div id="iProduceSeg" class="seg answer-seg produce-seg" aria-label="Riprodurre con" hidden><button data-v="knob">Manopola</button><button data-v="glide">Glissato</button><button data-v="hands">Theremin</button><button data-v="theremin">Theremin touch</button><button data-v="monochord">Monocordo</button></div>
+        <div id="iFeedback" class="feedback" hidden>
+          <p id="iVerdict" class="verdict-word"></p>
+          <div id="iFbText" class="into-lead"></div>
+          <div class="row-btns">
+            <button id="iFbHear">▶ Senti la differenza</button>
+            <button id="iFbNext" class="primary">Avanti</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fine di una prova o di un livello -->
+      <section id="iEnd" class="screen" hidden>
+        <header class="top"><span class="steps-label">Intonation</span></header>
+        <div class="into-end">
+          <div id="iEndEmblem" class="into-sigla" aria-hidden="true"></div>
+          <h2 id="iEndTitle" class="serif-title"></h2>
+          <div id="iEndText" class="into-lead"></div>
+        </div>
+        <div class="row-btns col">
+          <button id="iEndVoice" hidden>Vuoi mettere alla prova la tua voce?</button>
+          <button id="iEndNext" class="primary">Avanti</button>
+        </div>
+      </section>
+
+      <!-- Il metodo nel dettaglio -->
+      <section id="iMethod" class="screen" hidden>
+        <header class="top">
+          <span class="steps-label">Il metodo nel dettaglio</span>
+          <button id="iMethodClose" class="icon" aria-label="Chiudi">✕</button>
+        </header>
+        <article id="iMethodText" class="method-text"></article>
+        <div class="row-btns">
+          <button id="iMethodBack">← Indietro</button>
+        </div>
+      </section>
+
+      <!-- Scelte proprie di Intonation: il telaio le mette nel foglio comune delle impostazioni. -->
+      <div id="iSetBody" hidden>
+        <div class="opt"><span>Ascolto</span>
+          <div class="seg" id="iSegListen"><button data-v="headphones">Cuffie</button><button data-v="speakers">Casse</button><button data-v="phone">Telefono</button></div></div>
+        <div class="opt"><span>Microfono (per cantare)</span>
+          <div class="seg" id="iSegMic"><button data-v="1">Acceso</button><button data-v="0">Spento</button></div></div>
+        <div class="opt"><span>Accorda con</span>
+          <div class="seg seg5" id="iSegProduce"><button data-v="knob">Manopola</button><button data-v="glide">Glissato</button><button data-v="hands">Theremin</button><button data-v="theremin">Theremin touch</button><button data-v="monochord">Monocordo</button></div></div>
+        <div class="opt"><span>Estensione del theremin</span>
+          <div class="seg" id="iSegOct"><button data-v="1">1 ottava</button><button data-v="2">2 ottave</button></div></div>
+        <div class="opt"><span>Cadenza</span>
+          <div class="seg" id="iSegCadence"><button data-v="always">Sempre</button><button data-v="change">Al cambio di tonalità</button></div></div>
+        <div class="opt" hidden><span>Barra dell'intonazione nel livello 3</span>
+          <div class="seg" id="iSegMeter3"><button data-v="1">Sì</button><button data-v="0">No</button></div></div>
+        <div class="opt"><span>Contatti</span>
+          <div data-contacts></div></div>
+        <details class="adv"><summary>Per il collaudo</summary>
+          <button class="item" id="iRecalib">Ripeti la taratura</button>
+          <button class="item" id="iReset">Ricomincia Intonation da capo</button>
+          <button class="item" id="iCopy">Copia rapporto</button>
+          <textarea id="iReport" readonly hidden></textarea>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>
