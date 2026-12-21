@@ -10,20 +10,20 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Intonation</title>
-    <script type="module" crossorigin src="./assets/intonation-EfDTNc10.js"></script>
+    <script type="module" crossorigin src="./assets/intonation-DqqbQaaK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/subjects-D71FqDV1.js">
-    <link rel="modulepreload" crossorigin href="./assets/tessere-D6wxCgJ8.js">
-    <link rel="modulepreload" crossorigin href="./assets/audio-C287lDJ0.js">
-    <link rel="modulepreload" crossorigin href="./assets/declared-h-7lbaXy.js">
-    <link rel="modulepreload" crossorigin href="./assets/frame-Dco6yM53.js">
+    <link rel="modulepreload" crossorigin href="./assets/tessere-C6TAeezi.js">
+    <link rel="modulepreload" crossorigin href="./assets/audio-BmqLZo18.js">
+    <link rel="modulepreload" crossorigin href="./assets/declared-7hwcKogE.js">
+    <link rel="modulepreload" crossorigin href="./assets/frame-TljCG1Mm.js">
     <link rel="modulepreload" crossorigin href="./assets/map-DnsZZ6Wc.js">
-    <link rel="modulepreload" crossorigin href="./assets/pillsUi-Ml-URdfO.js">
+    <link rel="modulepreload" crossorigin href="./assets/piano-BM5VT6Vo.js">
     <link rel="modulepreload" crossorigin href="./assets/progress-BFHjeU7x.js">
     <link rel="modulepreload" crossorigin href="./assets/theme-J13XsHGz.js">
-    <link rel="modulepreload" crossorigin href="./assets/meter-oZhGkOjf.js">
+    <link rel="modulepreload" crossorigin href="./assets/meter-uRzeI6Sc.js">
     <link rel="modulepreload" crossorigin href="./assets/theremin-BcPWTvMq.js">
     <link rel="modulepreload" crossorigin href="./assets/trialLogUi-DBxlkpnw.js">
-    <link rel="stylesheet" crossorigin href="./assets/frame-B1jKkyWU.css">
+    <link rel="stylesheet" crossorigin href="./assets/frame-GRe2uEst.css">
     <link rel="stylesheet" crossorigin href="./assets/theme-DibEkLdl.css">
     <link rel="stylesheet" crossorigin href="./assets/theremin-K9lS7bXt.css">
   </head>
@@ -133,7 +133,10 @@
         <div class="intro-card">
           <h2 id="iCardTitle"></h2>
           <div id="iCardText" class="intro-text"></div>
+          <!-- Livelli 2 e 3: la fila dei gradi 1–8 (si accende mentre suona) e i tasti delle schede che chiedono, senza voto -->
+          <div id="iCardRow" hidden></div>
           <div class="play-row"><button id="iCardPlay" class="play play-word" hidden>▶ <span>Ascolta</span></button></div>
+          <div id="iCardAsk" class="answer card-ask" hidden></div>
         </div>
         <button id="iCardSkip" class="skip-lesson" hidden>Salta la lezione →</button>
         <label id="iCardOffWrap" class="check intro-skip" hidden><input id="iCardOff" type="checkbox" /> Non mostrare più all'avvio</label>
@@ -175,6 +178,35 @@
           <div class="row-btns">
             <button id="iFbHear">▶ Senti la differenza</button>
             <button id="iFbNext" class="primary">Avanti</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Livelli 2 e 3 (stesura 5, 21 dic. 2026): gradini a schede ed esercizi alternati, src/intonation/l23.ts -->
+      <section id="iLv" class="screen" hidden>
+        <div id="kList" class="free-list"></div>
+        <div id="kTrail" hidden></div>
+        <div id="kDots" class="run-dots"></div>
+        <p id="kPrompt" class="into-prompt"></p>
+        <div id="kRow" hidden></div>
+        <div class="controls into-controls">
+          <button id="kPlay" class="play play-word">▶ <span>Ascolta</span></button>
+        </div>
+        <div id="kAnswer" class="answer"></div>
+        <div id="kPiano" class="k-piano" hidden></div>
+        <div id="kTune" hidden>
+          <div id="kDial" class="dial-host"></div>
+          <div id="kPadHost" class="ipad-host" data-noswipe hidden></div>
+          <div id="kSing" hidden><button id="kSingHold" class="hold sing" data-noswipe>Tieni premuto e canta</button></div>
+          <div class="row-btns"><button id="kDone" class="primary">Fatto</button></div>
+          <div id="kProduce" class="seg answer-seg produce-seg" aria-label="Riprodurre con"><button data-v="glide">Blackboard</button><button data-v="knob">Manopola</button><button data-v="hands">Theremin</button><button data-v="voice" hidden>Voce</button></div>
+        </div>
+        <div id="kFeedback" class="feedback" hidden>
+          <p id="kVerdict" class="verdict-word"></p>
+          <div id="kFbText" class="into-lead"></div>
+          <div class="row-btns">
+            <button id="kFbHear">▶ Senti la differenza</button>
+            <button id="kFbNext" class="primary">Avanti</button>
           </div>
         </div>
       </section>

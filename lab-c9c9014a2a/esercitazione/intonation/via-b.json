@@ -1,0 +1,803 @@
+{
+ "nota": "Intonation, livelli 2 e 3, Via B: tagli dalla mappa delle battute, riprovati sul suono con programmi; nessuno ha ascoltato. Scritto da scripts/repertorio/intonation_l23_taglio.py dall’ordine docs/repertorio/lotti/intonation-l2-l3-via-b.yaml. Niente entra nell’app finché Sandro non ascolta.",
+ "frammenti": [
+  {
+   "riga": "into.l2.1.musica",
+   "uso": "ascolto",
+   "brano": "Haydn, Quartetto op. 64 n. 5, III Menuet",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Haydn_StringQuartetInDMajorOp.64/JosephHaydn-StringQuartetInDOp.645H363Lark-03-MenuettoAllegretto.flac",
+   "battute": "1–8",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      263,
+      271
+     ],
+     [
+      263,
+      271
+     ],
+     [
+      272,
+      306
+     ],
+     [
+      272,
+      306
+     ],
+     [
+      307,
+      321
+     ],
+     [
+      307,
+      321
+     ],
+     [
+      322,
+      332
+     ],
+     [
+      322,
+      332
+     ],
+     [
+      263,
+      271
+     ],
+     [
+      272,
+      306
+     ]
+    ],
+    "croma": 0.758,
+    "salti": 0.038
+   },
+   "riprova": {
+    "croma": 0.66,
+    "margine": 0.221,
+    "margine_largo": 0.251,
+    "attacchi_entro_70ms": 0.73,
+    "scarto_ms": 11
+   },
+   "tagliato": "public/rhythm/allodola-3.mp3",
+   "misura": {
+    "nota": "re6",
+    "battuta": 6,
+    "parte": 0,
+    "attacco_nel_sorgente_s": 6.72,
+    "fine_nel_sorgente_s": 7.15,
+    "dura_s": 0.43,
+    "file_comincia_nel_sorgente_s": 0.66,
+    "attacco_nel_file_s": 6.06,
+    "fine_nel_file_s": 6.49,
+    "somiglianza_attacchi": 0.97,
+    "somiglianza_suono": 0.989,
+    "fine_e": "attacco della nota dopo nella stessa parte"
+   },
+   "pronto": true,
+   "problemi": []
+  },
+  {
+   "riga": "into.l2.2.musica",
+   "uso": "ascolto",
+   "brano": "Mendelssohn, Quartetto op. 80, III",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
+   "battute": "98–101",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      627,
+      747
+     ]
+    ],
+    "croma": 0.724,
+    "salti": 0.017
+   },
+   "riprova": {
+    "croma": 0.7,
+    "margine": 0.03,
+    "margine_largo": 0.117,
+    "attacchi_entro_70ms": 0.58,
+    "scarto_ms": 10
+   },
+   "fine": "prima dell’attacco della battuta 102, sfumando",
+   "file": "intonation/into-l2-2-musica.mp3",
+   "da_s": 385.088,
+   "a_s": 400.786,
+   "dura_s": 15.7,
+   "dissolvenza_finale_s": 0.08,
+   "livello": {
+    "guadagno_db": 2.7,
+    "lufs": -16.7,
+    "picco_dbtp": -2.3,
+    "breve_max_lufs": -11.9
+   },
+   "bordi": {
+    "primi_5ms_db": -16.1,
+    "ultimi_5ms_db": -49.7,
+    "suono_arriva_s": 0.0,
+    "durata_s": 15.7
+   },
+   "pronto": false,
+   "problemi": [
+    "il passo tagliato non si riconosce con certezza nella partitura (allineamento non certo)"
+   ],
+   "nota": "il violoncello ribatte il la♭2 (98–99), poi sale la♭2–la♭3 in crome (100–101); chiudere sfumando sul la♭3, prima della 102. Da ascoltare: il violoncello si sente sotto gli altri tre?"
+  },
+  {
+   "riga": "into.l2.3.musica",
+   "uso": "ascolto",
+   "brano": "Haydn, Quartetto op. 64 n. 5 «L'allodola», I",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Haydn_StringQuartetInDMajorOp.64/JosephHaydn-StringQuartetInDOp.645H363Lark-01-AllegroModerato.flac",
+   "battute": "118–121",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      58
+     ],
+     [
+      0,
+      58
+     ],
+     [
+      59,
+      178
+     ]
+    ],
+    "croma": 0.79,
+    "salti": 0.021
+   },
+   "riprova": {
+    "croma": 0.7,
+    "margine": 0.171,
+    "margine_largo": 0.236,
+    "attacchi_entro_70ms": 0.81,
+    "scarto_ms": -54
+   },
+   "fine": "prima dell’attacco della battuta 122",
+   "file": "intonation/into-l2-3-musica.mp3",
+   "da_s": 271.032,
+   "a_s": 276.712,
+   "dura_s": 5.68,
+   "dissolvenza_finale_s": 0.25,
+   "livello": {
+    "guadagno_db": 5.4,
+    "lufs": -16.0,
+    "picco_dbtp": -3.2,
+    "breve_max_lufs": -14.9
+   },
+   "bordi": {
+    "primi_5ms_db": -13.4,
+    "ultimi_5ms_db": -70.7,
+    "suono_arriva_s": 0.0,
+    "durata_s": 5.68
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "il violoncello scende re4–re3 in minime; chiudere con la fine della 121: alla 122 continua a scendere"
+  },
+  {
+   "riga": "into.l3.1.musica",
+   "uso": "ascolto",
+   "brano": "Bach, Il clavicembalo ben temperato, Libro I",
+   "incisione": "Kimiko Ishizaka",
+   "licenza": "CC0",
+   "partitura": "Mutopia",
+   "sorgente": "https://archive.org/download/bach-well-tempered-clavier-book-1/Kimiko%20Ishizaka%20-%20Bach-%20Well-Tempered%20Clavier%2C%20Book%201%20-%2001%20Prelude%20No.%201%20in%20C%20major%2C%20BWV%20846.flac",
+   "battute": "Preludio 1, 1–4",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      33
+     ]
+    ],
+    "croma": 0.801,
+    "salti": 0.062
+   },
+   "riprova": {
+    "croma": 0.7,
+    "margine": 0.191,
+    "margine_largo": 0.247,
+    "attacchi_entro_70ms": 0.92,
+    "scarto_ms": 0
+   },
+   "fine": "prima dell’attacco della battuta 5",
+   "file": "intonation/into-l3-1-musica.mp3",
+   "da_s": 1.25,
+   "a_s": 18.547,
+   "dura_s": 17.3,
+   "dissolvenza_finale_s": 0.25,
+   "livello": {
+    "guadagno_db": 16.0,
+    "lufs": -16.0,
+    "picco_dbtp": -2.6,
+    "breve_max_lufs": -13.5
+   },
+   "bordi": {
+    "primi_5ms_db": -50.3,
+    "ultimi_5ms_db": -76.0,
+    "suono_arriva_s": 0.19,
+    "durata_s": 17.3
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "stesso taglio di core.g2.3.cambio: un file solo"
+  },
+  {
+   "riga": "into.l3.3.musica",
+   "uso": "ascolto",
+   "brano": "Haydn, Quartetto op. 64 n. 5, III Menuet",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Haydn_StringQuartetInDMajorOp.64/JosephHaydn-StringQuartetInDOp.645H363Lark-03-MenuettoAllegretto.flac",
+   "battute": "26 (dal terzo quarto)–29",
+   "verifica": "F",
+   "allineamento": {
+    "forma": [
+     [
+      263,
+      271
+     ],
+     [
+      263,
+      271
+     ],
+     [
+      272,
+      306
+     ],
+     [
+      272,
+      306
+     ],
+     [
+      307,
+      321
+     ],
+     [
+      307,
+      321
+     ],
+     [
+      322,
+      332
+     ],
+     [
+      322,
+      332
+     ],
+     [
+      263,
+      271
+     ],
+     [
+      272,
+      306
+     ]
+    ],
+    "croma": 0.758,
+    "salti": 0.038
+   },
+   "riprova": {
+    "croma": 0.72,
+    "margine": 0.256,
+    "margine_largo": 0.314,
+    "attacchi_entro_70ms": 0.9,
+    "scarto_ms": -5
+   },
+   "fine": "prima dell’attacco della battuta 30",
+   "file": "intonation/into-l3-3-musica.mp3",
+   "da_s": 41.814,
+   "a_s": 45.678,
+   "dura_s": 3.86,
+   "dissolvenza_finale_s": 0.25,
+   "livello": {
+    "guadagno_db": 13.4,
+    "lufs": -16.0,
+    "picco_dbtp": -4.3,
+    "breve_max_lufs": -15.8
+   },
+   "bordi": {
+    "primi_5ms_db": -15.4,
+    "ultimi_5ms_db": -74.9,
+    "suono_arriva_s": 0.0,
+    "durata_s": 3.86
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "soli i due violini, un bicordo per quarto; chiudere prima della 30, dove rientrano tutti. Confina con le battute 16–26 dell'Audition di Rhythm (rh-haydn-op64n5-iii): partire dopo"
+  },
+  {
+   "riga": "into.l3.3.ancora",
+   "uso": "ascolto",
+   "brano": "Mozart, Quartetto K 465, IV",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-04-AllegroVolto.flac",
+   "battute": "55–61",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      467,
+      603
+     ],
+     [
+      604,
+      839
+     ],
+     [
+      840,
+      889
+     ]
+    ],
+    "croma": 0.767,
+    "salti": 0.029
+   },
+   "riprova": {
+    "croma": 0.73,
+    "margine": 0.326,
+    "margine_largo": 0.385,
+    "attacchi_entro_70ms": 0.47,
+    "scarto_ms": 9
+   },
+   "fine": "prima dell’attacco della battuta 62",
+   "file": "intonation/into-l3-3-ancora.mp3",
+   "da_s": 44.895,
+   "a_s": 50.544,
+   "dura_s": 5.65,
+   "dissolvenza_finale_s": 0.25,
+   "livello": {
+    "guadagno_db": 10.4,
+    "lufs": -16.0,
+    "picco_dbtp": -2.1,
+    "breve_max_lufs": -14.6
+   },
+   "bordi": {
+    "primi_5ms_db": -29.7,
+    "ultimi_5ms_db": -62.1,
+    "suono_arriva_s": 0.05,
+    "durata_s": 5.65
+   },
+   "pronto": false,
+   "problemi": [
+    "il passo tagliato non si riconosce con certezza nella partitura (allineamento non certo)"
+   ],
+   "nota": "soli i due violini. Il Maestro aveva scritto «III»: nel III a queste battute suonano tutti e quattro. Secondo ascolto, in riserva"
+  },
+  {
+   "riga": "into.l3.4.musica",
+   "uso": "ascolto",
+   "brano": "Dvořák, Quartetto op. 51, I",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
+   "battute": "195–202",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      71
+     ],
+     [
+      4,
+      71
+     ],
+     [
+      72,
+      205
+     ]
+    ],
+    "croma": 0.785,
+    "salti": 0.026
+   },
+   "riprova": {
+    "croma": 0.74,
+    "margine": 0.112,
+    "margine_largo": 0.133,
+    "attacchi_entro_70ms": 0.67,
+    "scarto_ms": -79
+   },
+   "fine": "fine del file",
+   "file": "intonation/into-l3-4-musica.mp3",
+   "da_s": 642.052,
+   "a_s": 675.0,
+   "dura_s": 32.95,
+   "dissolvenza_finale_s": 1.0,
+   "livello": {
+    "guadagno_db": 9.0,
+    "lufs": -16.3,
+    "picco_dbtp": -1.6,
+    "breve_max_lufs": -12.0
+   },
+   "bordi": {
+    "primi_5ms_db": -22.3,
+    "ultimi_5ms_db": -116.9,
+    "suono_arriva_s": 0.0,
+    "durata_s": 32.95
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "lasciar spegnere l'ultimo accordo per intero"
+  },
+  {
+   "riga": "into.l3.5.musica",
+   "uso": "ascolto",
+   "brano": "Bach, Il clavicembalo ben temperato, Libro I",
+   "incisione": "Kimiko Ishizaka",
+   "licenza": "CC0",
+   "partitura": "Mutopia",
+   "sorgente": "https://archive.org/download/bach-well-tempered-clavier-book-1/Kimiko%20Ishizaka%20-%20Bach-%20Well-Tempered%20Clavier%2C%20Book%201%20-%2001%20Prelude%20No.%201%20in%20C%20major%2C%20BWV%20846.flac",
+   "battute": "Preludio 1, ultime tre battute (33–35; nel corpus di music21 sono 32–34)",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      33
+     ]
+    ],
+    "croma": 0.801,
+    "salti": 0.062
+   },
+   "riprova": {
+    "croma": 0.74,
+    "margine": 0.109,
+    "margine_largo": 0.157,
+    "attacchi_entro_70ms": 0.88,
+    "scarto_ms": 0
+   },
+   "fine": "fine del file",
+   "file": "intonation/into-l3-5-musica.mp3",
+   "da_s": 141.695,
+   "a_s": 162.92,
+   "dura_s": 21.22,
+   "dissolvenza_finale_s": 1.0,
+   "livello": {
+    "guadagno_db": 13.1,
+    "lufs": -16.0,
+    "picco_dbtp": -3.1,
+    "breve_max_lufs": -12.3
+   },
+   "bordi": {
+    "primi_5ms_db": -23.2,
+    "ultimi_5ms_db": -100.4,
+    "suono_arriva_s": 0.0,
+    "durata_s": 21.23
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "lasciar spegnere l'ultimo accordo per intero"
+  },
+  {
+   "riga": "into.accordo.quartetto-1",
+   "uso": "accorda",
+   "brano": "Dvořák, Quartetto op. 51, I",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
+   "battute": "199–202",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      3
+     ],
+     [
+      4,
+      71
+     ],
+     [
+      4,
+      71
+     ],
+     [
+      72,
+      205
+     ]
+    ],
+    "croma": 0.785,
+    "salti": 0.026
+   },
+   "riprova": {
+    "croma": 0.75,
+    "margine": 0.102,
+    "margine_largo": 0.141,
+    "attacchi_entro_70ms": 0.71,
+    "scarto_ms": -80
+   },
+   "fine": "fine del file",
+   "file": "intonation/into-accordo-quartetto-1.mp3",
+   "da_s": 655.312,
+   "a_s": 675.0,
+   "dura_s": 19.69,
+   "dissolvenza_finale_s": 1.0,
+   "livello": {
+    "guadagno_db": 10.7,
+    "lufs": -16.0,
+    "picco_dbtp": -2.4,
+    "breve_max_lufs": -13.0
+   },
+   "bordi": {
+    "primi_5ms_db": -9.0,
+    "ultimi_5ms_db": -113.6,
+    "suono_arriva_s": 0.0,
+    "durata_s": 19.69
+   },
+   "misure": {
+    "accordatura_incisione_cent": 16.0,
+    "accordatura_sul_tratto_dell_accordo_cent": 17.0,
+    "accordo_in_partitura_midi": [
+     39,
+     55,
+     58,
+     63
+    ],
+    "attacco_accordo_s": 10.78,
+    "ultimo_attacco_s": 15.29,
+    "tenuto_in_partitura_fino_s": 19.69,
+    "udibile_fino_s": 19.49,
+    "durata_accordo_s": 8.71,
+    "durata_dall_ultimo_attacco_s": 4.2,
+    "note": [
+     {
+      "nota": "mi♭4",
+      "midi": 63,
+      "parte": 0,
+      "cent": 1.8,
+      "dispersione_cent": 2.3,
+      "fotogrammi": 155,
+      "di": 155,
+      "attenzione": "la frequenza coincide con armonico 4 del 39: la misura le mescola"
+     },
+     {
+      "nota": "si♭3",
+      "midi": 58,
+      "parte": 1,
+      "cent": 3.2,
+      "dispersione_cent": 1.8,
+      "fotogrammi": 155,
+      "di": 155,
+      "attenzione": "la frequenza coincide con armonico 3 del 39: la misura le mescola"
+     },
+     {
+      "nota": "sol3",
+      "midi": 55,
+      "parte": 2,
+      "cent": -11.7,
+      "dispersione_cent": 6.8,
+      "fotogrammi": 151,
+      "di": 155
+     }
+    ],
+    "come": "tempi in secondi dall’inizio del file tagliato; udibile = fino a 40 dB sotto il livello del primo mezzo secondo dopo l’ultimo attacco; altezze: mediana sul tratto tenuto (dopo l’ultimo attacco +0,15 s), in cent dal temperato accordato sull’incisione"
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "accordo finale mi♭2 sol3 si♭3 mi♭4 dalla seconda metà della 201. Misure: mi♭4 (vl I), si♭3 (vl II), sol3 (vla). Il primo da usare: è il più lungo"
+  },
+  {
+   "riga": "into.accordo.quartetto-2",
+   "uso": "accorda",
+   "brano": "Mendelssohn, Quartetto op. 80, III",
+   "incisione": "Musopen String Quartet",
+   "licenza": "pubblico dominio",
+   "partitura": "OpenScore (CC0)",
+   "sorgente": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
+   "battute": "116–120",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      627,
+      747
+     ]
+    ],
+    "croma": 0.724,
+    "salti": 0.017
+   },
+   "riprova": {
+    "croma": 0.72,
+    "margine": 0.089,
+    "margine_largo": 0.105,
+    "attacchi_entro_70ms": 0.43,
+    "scarto_ms": -78
+   },
+   "fine": "lasciata spegnere",
+   "file": "intonation/into-accordo-quartetto-2.mp3",
+   "da_s": 459.872,
+   "a_s": 484.729,
+   "dura_s": 24.86,
+   "dissolvenza_finale_s": 1.0,
+   "livello": {
+    "guadagno_db": 10.6,
+    "lufs": -16.1,
+    "picco_dbtp": -1.8,
+    "breve_max_lufs": -12.0
+   },
+   "bordi": {
+    "primi_5ms_db": -11.1,
+    "ultimi_5ms_db": -119.0,
+    "suono_arriva_s": 0.0,
+    "durata_s": 24.86
+   },
+   "misure": {
+    "accordatura_incisione_cent": 14.0,
+    "accordatura_sul_tratto_dell_accordo_cent": 25.0,
+    "accordo_in_partitura_midi": [
+     44,
+     51,
+     60,
+     68
+    ],
+    "attacco_accordo_s": 12.65,
+    "ultimo_attacco_s": 19.36,
+    "tenuto_in_partitura_fino_s": 24.86,
+    "udibile_fino_s": 24.56,
+    "durata_accordo_s": 11.91,
+    "durata_dall_ultimo_attacco_s": 5.2,
+    "note": [
+     {
+      "nota": "do4",
+      "midi": 60,
+      "parte": 1,
+      "cent": -4.6,
+      "dispersione_cent": 6.8,
+      "fotogrammi": 198,
+      "di": 198
+     },
+     {
+      "nota": "la♭4",
+      "midi": 68,
+      "parte": 0,
+      "cent": 10.6,
+      "dispersione_cent": 2.9,
+      "fotogrammi": 192,
+      "di": 198,
+      "attenzione": "la frequenza coincide con armonico 4 del 44: la misura le mescola"
+     },
+     {
+      "nota": "mi♭3",
+      "midi": 51,
+      "parte": 2,
+      "cent": 6.0,
+      "dispersione_cent": 2.6,
+      "fotogrammi": 111,
+      "di": 198
+     }
+    ],
+    "come": "tempi in secondi dall’inizio del file tagliato; udibile = fino a 40 dB sotto il livello del primo mezzo secondo dopo l’ultimo attacco; altezze: mediana sul tratto tenuto (dopo l’ultimo attacco +0,15 s), in cent dal temperato accordato sull’incisione"
+   },
+   "pronto": false,
+   "problemi": [
+    "il passo tagliato non si riconosce con certezza nella partitura (allineamento non certo)"
+   ],
+   "nota": "accordo la♭2 mi♭3 do4 la♭4 dalla 119, ribattuto e poi tenuto; la nota dell'allievo entra alla 119. Misure: do4 (vl II), la♭4 (vl I), mi♭3 (vla)"
+  },
+  {
+   "riga": "into.accordo.pianoforte",
+   "uso": "accorda",
+   "brano": "Bach, Il clavicembalo ben temperato, Libro I",
+   "incisione": "Kimiko Ishizaka",
+   "licenza": "CC0",
+   "partitura": "Mutopia",
+   "sorgente": "https://archive.org/download/bach-well-tempered-clavier-book-1/Kimiko%20Ishizaka%20-%20Bach-%20Well-Tempered%20Clavier%2C%20Book%201%20-%2001%20Prelude%20No.%201%20in%20C%20major%2C%20BWV%20846.flac",
+   "battute": "Preludio 1, ultime tre battute",
+   "verifica": "MF",
+   "allineamento": {
+    "forma": [
+     [
+      0,
+      33
+     ]
+    ],
+    "croma": 0.801,
+    "salti": 0.062
+   },
+   "riprova": {
+    "croma": 0.74,
+    "margine": 0.109,
+    "margine_largo": 0.157,
+    "attacchi_entro_70ms": 0.88,
+    "scarto_ms": 0
+   },
+   "fine": "fine del file",
+   "file": "intonation/into-accordo-pianoforte.mp3",
+   "da_s": 141.695,
+   "a_s": 162.92,
+   "dura_s": 21.22,
+   "dissolvenza_finale_s": 1.0,
+   "livello": {
+    "guadagno_db": 13.1,
+    "lufs": -16.0,
+    "picco_dbtp": -3.1,
+    "breve_max_lufs": -12.3
+   },
+   "bordi": {
+    "primi_5ms_db": -23.2,
+    "ultimi_5ms_db": -100.4,
+    "suono_arriva_s": 0.0,
+    "durata_s": 21.23
+   },
+   "misure": {
+    "accordatura_incisione_cent": 11.0,
+    "accordatura_sul_tratto_dell_accordo_cent": 13.0,
+    "accordo_in_partitura_midi": [
+     36,
+     48,
+     64,
+     67,
+     72
+    ],
+    "attacco_accordo_s": 10.21,
+    "ultimo_attacco_s": 10.21,
+    "tenuto_in_partitura_fino_s": 21.22,
+    "udibile_fino_s": 21.22,
+    "durata_accordo_s": 11.02,
+    "durata_dall_ultimo_attacco_s": 11.02,
+    "note": [
+     {
+      "nota": "do5",
+      "midi": 72,
+      "parte": null,
+      "cent": -1.4,
+      "dispersione_cent": 1.3,
+      "fotogrammi": 383,
+      "di": 448,
+      "attenzione": "la frequenza coincide con armonico 8 del 36, armonico 4 del 48: la misura le mescola"
+     },
+     {
+      "nota": "sol4",
+      "midi": 67,
+      "parte": null,
+      "cent": -0.2,
+      "dispersione_cent": 1.5,
+      "fotogrammi": 398,
+      "di": 448,
+      "attenzione": "la frequenza coincide con armonico 6 del 36, armonico 3 del 48: la misura le mescola"
+     },
+     {
+      "nota": "mi4",
+      "midi": 64,
+      "parte": null,
+      "cent": -17.5,
+      "dispersione_cent": 2.4,
+      "fotogrammi": 386,
+      "di": 448,
+      "attenzione": "la frequenza coincide con armonico 5 del 36: la misura le mescola"
+     }
+    ],
+    "come": "tempi in secondi dall’inizio del file tagliato; udibile = fino a 40 dB sotto il livello del primo mezzo secondo dopo l’ultimo attacco; altezze: mediana sul tratto tenuto (dopo l’ultimo attacco +0,15 s), in cent dal temperato accordato sull’incisione"
+   },
+   "pronto": true,
+   "problemi": [],
+   "nota": "stesso taglio di into.l3.5.musica. Accordo do2 do3 mi4 sol4 do5. Misure: do5, sol4, mi4; durata utile prima che il suono si spenga"
+  }
+ ]
+}
