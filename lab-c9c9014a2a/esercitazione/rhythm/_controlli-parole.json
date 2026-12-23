@@ -1,0 +1,47 @@
+{
+ "anacrusi": {
+  "presa": "anacrusi_2.mp3",
+  "durata_s": 0.661,
+  "attacchi_trovati": 0
+ },
+ "due": {
+  "presa": "due_0.mp3",
+  "durata_s": 0.418,
+  "attacchi_trovati": 1
+ },
+ "due-esclamato": {
+  "presa": "due-esclamato_1.mp3",
+  "durata_s": 0.418,
+  "attacchi_trovati": 1
+ },
+ "quattro": {
+  "presa": "quattro_2.mp3",
+  "durata_s": 0.551,
+  "attacchi_trovati": 0
+ },
+ "taa": {
+  "presa": "taa_2.mp3",
+  "durata_s": 1.167,
+  "attacchi_trovati": 0
+ },
+ "tre": {
+  "presa": "tre_2.mp3",
+  "durata_s": 0.447,
+  "attacchi_trovati": 1
+ },
+ "tre-esclamato": {
+  "presa": "tre-esclamato_2.mp3",
+  "durata_s": 0.423,
+  "attacchi_trovati": 1
+ },
+ "un": {
+  "presa": "un_0.mp3",
+  "durata_s": 0.377,
+  "attacchi_trovati": 1
+ },
+ "uno": {
+  "presa": "uno_1.mp3",
+  "durata_s": 0.464,
+  "attacchi_trovati": 1
+ }
+}
