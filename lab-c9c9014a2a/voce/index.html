@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Voice · prova tecnica · Parnassum M∂ster</title>
+    <script type="module" crossorigin src="./assets/voce-BF7dEuo0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/voce-Cw2Qjb1p.css">
+  </head>
+  <body>
+    <!-- Voice, prova tecnica (Sandro, 24 dic. 2026, 15:54): solo laboratorio, nessun voto, nessun audio salvato. -->
+    <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
+    <main id="app">
+      <section class="screen vl" id="vl">
+        <header class="top"><span class="brand">Voice · prova tecnica</span><span id="vlStep"></span></header>
+        <h2 id="vlTitle"></h2>
+        <p id="vlText" class="intro-text"></p>
+        <div id="vlVoices" class="vl-voices" role="group" aria-label="La tua voce"></div>
+        <canvas id="vlTrace" class="vl-trace" aria-hidden="true"></canvas>
+        <p id="vlMsg" class="status" role="status"></p>
+        <div id="vlOut" class="vl-out"></div>
+        <textarea id="vlReport" class="vl-report" readonly hidden aria-label="Rapporto"></textarea>
+        <div class="vl-foot">
+          <button id="vlAgain" hidden>Rifai</button>
+          <button id="vlMain" class="primary"></button>
+          <button id="vlSkip" hidden>Salta</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
