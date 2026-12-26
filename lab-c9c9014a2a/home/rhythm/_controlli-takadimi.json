@@ -1,0 +1,649 @@
+{
+ "ta": {
+  "sente": "ta",
+  "ok": true,
+  "da": "voice-ta-di-72",
+  "altezza": 57.013896587944885,
+  "dur": 0.37
+ },
+ "ta-di-72": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.27,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.67,
+  "accento": [
+   4.1,
+   10.9
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-76": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.19,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.65,
+  "accento": [
+   4.2,
+   10.9
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-80": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.11,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.63,
+  "accento": [
+   4.1,
+   10.9
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-84": {
+  "sente": "tad",
+  "ok": false,
+  "vot": 32,
+  "stira": 1.26,
+  "altezza": 59.9,
+  "da": "qo2/tadi_l-0.wav",
+  "dur": 0.74,
+  "accento": [
+   2.5,
+   4.5
+  ],
+  "clic": [
+   [
+    0.036,
+    3.6
+   ],
+   [
+    0.04,
+    3.0
+   ]
+  ],
+  "fondo": [
+   -84,
+   -76
+  ]
+ },
+ "ta-di-88": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 2.58,
+  "altezza": 58.5,
+  "da": "qo2/tadi_v-2.wav",
+  "dur": 0.69,
+  "accento": [
+   1.3,
+   10.4
+  ],
+  "clic": [],
+  "fondo": [
+   -86,
+   -77
+  ]
+ },
+ "ta-di-92": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.08,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.58,
+  "accento": [
+   4.2,
+   10.8
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-96": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.15,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.57,
+  "accento": [
+   4.2,
+   10.8
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-100": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.21,
+  "altezza": 58.3,
+  "da": "qo2/tadi_l-2.wav",
+  "dur": 0.55,
+  "accento": [
+   4.2,
+   10.7
+  ],
+  "clic": [
+   [
+    0.052,
+    2.9
+   ],
+   [
+    0.056,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -75
+  ]
+ },
+ "ta-di-104": {
+  "sente": "ta'adi",
+  "ok": false,
+  "vot": 17,
+  "stira": 2.61,
+  "altezza": 56.2,
+  "da": "qo2/tadi_v-2.wav",
+  "dur": 0.6,
+  "accento": [
+   0.7,
+   8.8
+  ],
+  "clic": [],
+  "fondo": [
+   -81,
+   -74
+  ]
+ },
+ "ta-di-108": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.95,
+  "altezza": 58.5,
+  "da": "qo2/tadi_v-2.wav",
+  "dur": 0.59,
+  "accento": [
+   1.3,
+   10.3
+  ],
+  "clic": [],
+  "fondo": [
+   -86,
+   -77
+  ]
+ },
+ "ta-di-112": {
+  "sente": "tadi",
+  "ok": true,
+  "vot": 21,
+  "stira": 1.85,
+  "altezza": 58.5,
+  "da": "qo2/tadi_v-2.wav",
+  "dur": 0.57,
+  "accento": [
+   1.4,
+   10.3
+  ],
+  "clic": [],
+  "fondo": [
+   -86,
+   -77
+  ]
+ },
+ "ta-ki-da-72": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 27,
+  "stira": 2.47,
+  "altezza": 59.2,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.86,
+  "accento": [
+   2.9,
+   4.0
+  ],
+  "clic": [
+   [
+    0.044,
+    3.1
+   ]
+  ],
+  "fondo": [
+   -180,
+   -180
+  ]
+ },
+ "ta-ki-da-76": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 20,
+  "stira": 2.57,
+  "altezza": 58.0,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.82,
+  "accento": [
+   1.9,
+   3.9
+  ],
+  "clic": [],
+  "fondo": [
+   -85,
+   -180
+  ]
+ },
+ "ta-ki-da-80": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 20,
+  "stira": 2.59,
+  "altezza": 58.0,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.78,
+  "accento": [
+   1.9,
+   3.5
+  ],
+  "clic": [],
+  "fondo": [
+   -85,
+   -180
+  ]
+ },
+ "ta-ki-da-84": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 20,
+  "stira": 2.88,
+  "altezza": 58.0,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.74,
+  "accento": [
+   1.9,
+   3.1
+  ],
+  "clic": [],
+  "fondo": [
+   -85,
+   -180
+  ]
+ },
+ "ta-ki-da-88": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 20,
+  "stira": 3.22,
+  "altezza": 58.0,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.71,
+  "accento": [
+   1.8,
+   2.7
+  ],
+  "clic": [],
+  "fondo": [
+   -85,
+   -180
+  ]
+ },
+ "ta-ki-da-92": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 27,
+  "stira": 3.77,
+  "altezza": 59.2,
+  "da": "qo2/takida_l-2.wav",
+  "dur": 0.68,
+  "accento": [
+   2.6,
+   2.4
+  ],
+  "clic": [
+   [
+    0.044,
+    3.1
+   ]
+  ],
+  "fondo": [
+   -180,
+   -180
+  ]
+ },
+ "ta-ki-da-96": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 29,
+  "stira": 3.17,
+  "altezza": 59.7,
+  "da": "qo/takida_acd-0.wav",
+  "dur": 0.66,
+  "accento": [
+   3.1,
+   5.0
+  ],
+  "clic": [],
+  "fondo": [
+   -180,
+   -180
+  ]
+ },
+ "ta-ki-da-100": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 22,
+  "stira": 3.42,
+  "altezza": 55.4,
+  "da": "qo2/takida_v-3.wav",
+  "dur": 0.63,
+  "accento": [
+   1.7,
+   3.8
+  ],
+  "clic": [
+   [
+    0.052,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -83
+  ]
+ },
+ "ta-ki-da-104": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 22,
+  "stira": 3.23,
+  "altezza": 55.4,
+  "da": "qo2/takida_v-3.wav",
+  "dur": 0.61,
+  "accento": [
+   1.9,
+   3.7
+  ],
+  "clic": [
+   [
+    0.052,
+    2.7
+   ]
+  ],
+  "fondo": [
+   -85,
+   -83
+  ]
+ },
+ "ta-ki-da-108": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 36,
+  "stira": 2.7,
+  "altezza": 58.8,
+  "da": "qo/takida_acc-0.wav",
+  "dur": 0.59,
+  "accento": [
+   4.4,
+   4.9
+  ],
+  "clic": [],
+  "fondo": [
+   -68,
+   -71
+  ]
+ },
+ "ta-ki-da-112": {
+  "sente": "takida",
+  "ok": true,
+  "vot": 36,
+  "stira": 2.95,
+  "altezza": 58.8,
+  "da": "qo/takida_acc-0.wav",
+  "dur": 0.57,
+  "accento": [
+   4.5,
+   4.8
+  ],
+  "clic": [],
+  "fondo": [
+   -68,
+   -71
+  ]
+ },
+ "ta-ka-di-mi-76": {
+  "sente": "takaldiimy",
+  "ok": false,
+  "vot": 23,
+  "stira": 2.18,
+  "altezza": 58.1,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.82,
+  "scatto": 2.98,
+  "fondo": [
+   -81,
+   -180
+  ]
+ },
+ "ta-ka-di-mi-80": {
+  "sente": "takardim",
+  "ok": false,
+  "vot": 23,
+  "stira": 2.0,
+  "altezza": 58.1,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.78,
+  "scatto": 2.98,
+  "fondo": [
+   -81,
+   -180
+  ]
+ },
+ "ta-ka-di-mi-84": {
+  "sente": "takardidimi",
+  "ok": false,
+  "vot": 23,
+  "stira": 1.91,
+  "altezza": 58.1,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.74,
+  "scatto": 2.98,
+  "fondo": [
+   -81,
+   -180
+  ]
+ },
+ "ta-ka-di-mi-88": {
+  "sente": "takadimi",
+  "ok": true,
+  "vot": 23,
+  "stira": 2.09,
+  "altezza": 58.1,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.71,
+  "scatto": 2.98,
+  "fondo": [
+   -81,
+   -180
+  ]
+ },
+ "ta-ka-di-mi-92": {
+  "sente": "takadim",
+  "ok": false,
+  "vot": 26,
+  "stira": 1.96,
+  "altezza": 57.3,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.68,
+  "scatto": 4.82,
+  "fondo": [
+   -81,
+   -81
+  ]
+ },
+ "ta-ka-di-mi-96": {
+  "sente": "takadim",
+  "ok": false,
+  "vot": 26,
+  "stira": 1.88,
+  "altezza": 57.3,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.65,
+  "scatto": 4.82,
+  "fondo": [
+   -81,
+   -81
+  ]
+ },
+ "ta-ka-di-mi-100": {
+  "sente": "takadim",
+  "ok": false,
+  "vot": 26,
+  "stira": 2.08,
+  "altezza": 57.3,
+  "da": "qo/takadimi_l-0.wav",
+  "dur": 0.63,
+  "scatto": 4.82,
+  "fondo": [
+   -81,
+   -81
+  ]
+ },
+ "say-uno": {
+  "sente": "uno",
+  "ok": true,
+  "altezza": 58.2,
+  "dur": 0.45,
+  "vot": 15,
+  "da": "qo/conta_a-0.wav"
+ },
+ "say-due": {
+  "sente": "due",
+  "ok": true,
+  "altezza": 56.7,
+  "dur": 0.4,
+  "vot": -59,
+  "da": "qo/conta_a-0.wav"
+ },
+ "say-tre": {
+  "sente": "tre",
+  "ok": true,
+  "altezza": 56.5,
+  "dur": 0.35,
+  "vot": 29,
+  "da": "qo/conta_a-4.wav"
+ },
+ "say-quattro": {
+  "sente": "quattro",
+  "ok": true,
+  "altezza": 56.2,
+  "dur": 0.5,
+  "vot": -7,
+  "da": "qo/conta_a-2.wav"
+ },
+ "say-due-esclamato": {
+  "sente": "due",
+  "ok": true,
+  "altezza": 58.5,
+  "dur": 0.43,
+  "vot": -62,
+  "da": "qo/esc-2.wav"
+ },
+ "say-tre-esclamato": {
+  "sente": "tre",
+  "ok": true,
+  "altezza": 60.9,
+  "dur": 0.32,
+  "vot": 33,
+  "da": "qo/esc-2.wav"
+ },
+ "say-un": {
+  "sente": "un",
+  "ok": true,
+  "altezza": 56.3,
+  "dur": 0.37,
+  "vot": 5,
+  "da": "qo/un-4.wav"
+ },
+ "say-taa": {
+  "sente": "ta",
+  "ok": true,
+  "da": "voice-ta-di-72",
+  "altezza": 57.12273920232775,
+  "dur": 1.03
+ }
+}

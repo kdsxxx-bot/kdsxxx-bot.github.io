@@ -1,0 +1,7 @@
+Pianoforte dell'Audition (questione 111; Sandro, 15 dic. 2026, 11:13: «Pianoforte scelgo il B»).
+Salamander Grand Piano V3, di Alexander Holm, licenza CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Fonte: campioni interi originali (FLAC, dinamica v9) da https://github.com/sfzinstruments/SalamanderGrandPiano.
+Ridotti con scripts/repertorio/riduci_pianoforte.py: do, re diesis, fa diesis, la da do1 a do7 (trasporto massimo
+1,5 semitoni), altezza misurata e accordata sul temperato (la = 440), livelli relativi conservati, coda di 4–9 s con
+dissolvenza, mp3 mono 96 kbps. Misure: docs/repertorio/pianoforte-audition-misure.json.
+Il resto dell'app usa ancora il pianoforte di public/piano/salamander/ (la scelta per l'app la fa Sandro più avanti).

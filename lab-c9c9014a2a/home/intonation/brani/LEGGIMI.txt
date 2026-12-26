@@ -1,0 +1,6 @@
+Melodie, passi di coro e note di legni per Intonation, tutti intatti: la nota spostata la fa l'app (src/platform/shiftNote.ts). Resi il 22 dic. 2026
+sul server con scripts/repertorio/server/intonation_note.py; tempi e note in src/core/intonationPassages.ts.
+melodia-*: Jeffrey Yunek e Benjamin Wadsworth, Free Music Dictations, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), estratti tagliati.
+coro-112: William Marsh, «There is a land of pure delight», ed. Edmund Gooch, pubblico dominio (CPDL); coro-165: Luca Marenzio, «Ahi, dispietata morte!»,
+ed. Marcos Mato, pubblico dominio (CPDL). Voci sintetiche di PawChorale 1.0.0; estratti tagliati, soprano separato dalle altre tre voci.
+legno-*: VS Chamber Orchestra: Community Edition, Versilian Studios, CC0 1.0.

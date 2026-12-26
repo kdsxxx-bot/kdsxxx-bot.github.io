@@ -1,0 +1,1 @@
+function s(r,i=250){const t=r.filter(n=>Number.isFinite(n)&&Math.abs(n)<=i).sort((n,l)=>n-l);if(t.length<4)return null;const e=t.length>>1,o=t.length%2?t[e]:(t[e-1]+t[e])/2;return Math.round(o)}export{s as c};
