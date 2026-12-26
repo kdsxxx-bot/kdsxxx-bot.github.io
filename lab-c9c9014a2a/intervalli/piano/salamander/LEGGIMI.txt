@@ -1,0 +1,4 @@
+Campioni del pianoforte: Salamander Grand Piano V3, di Alexander Holm, licenza CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). Copia dei file MP3 ridotti del progetto Tone.js
+(https://github.com/Tonejs/audio, cartella salamander), portati nell'app perché il visore delle pagine Claude
+non carica suoni da altri siti (capitolato del laboratorio, passo 0, punto 4).
