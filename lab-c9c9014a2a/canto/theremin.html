@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it" data-subject="intonation">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f3ebdd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <title>Theremin · Intonation</title>
+    <script type="module" crossorigin src="./assets/theremin-DifS5Egq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theremin-DvV4LYh4.js">
+    <link rel="stylesheet" crossorigin href="./assets/theremin-D4AYJOsK.css">
+  </head>
+  <body>
+    <main id="app" class="tm">
+      <!-- Theremin a mani, esercizio libero di Intonation (Sandro, 23 nov. sera; fuori dalla prova dal 26 nov.). -->
+      <section id="tStart" class="screen">
+        <header class="top">
+          <span class="steps">Theremin</span>
+          <button class="icon" data-close aria-label="Chiudi">✕</button>
+        </header>
+        <div class="intro-card">
+          <h2>Suona con le mani</h2>
+          <div class="intro-text">
+            <p>Appoggia l'iPhone in verticale davanti a te, a un braccio di distanza, con la fotocamera frontale verso di te.</p>
+            <p>La <strong>mano destra</strong> dà l'altezza: più in alto, più acuto. La <strong>mano sinistra</strong> dà il volume: più in alto, più forte; chiusa a <strong>pugno</strong> tace. Se sei mancino, puoi scambiarle.</p>
+            <p>Sul <strong>bordone</strong> senti una nota: trovala con la mano e <strong>resta fermo</strong> un secondo e mezzo: un anello si chiude e la nota vale come risposta. Non serve togliere le mani né fare altri gesti.</p>
+            <p>In <strong>Allenamento</strong> due cerchi ti guidano: quello fermo è la nota giusta, l'altro è la tua. Portalo al centro.</p>
+            <p>L'<strong>estensione</strong> è di un'ottava; puoi sceglierne due, o tre in «Suona libero». Più ottave, meno spazio per ogni nota.</p>
+            <p>Lo stesso theremin c'è in Riprodurre: «Accorda con» → Theremin.</p>
+            <p>Il video resta sul telefono: non si salva e non esce.</p>
+          </div>
+        </div>
+        <div class="home-bottom">
+          <button id="tGo" class="primary ascend">Accendi la fotocamera</button>
+          <p id="tStartMsg" class="tm-msg"></p>
+        </div>
+      </section>
+
+      <section id="tPlay" class="screen" hidden>
+        <header class="top">
+          <span id="tTitle" class="steps">Theremin</span>
+          <button class="icon" data-close aria-label="Chiudi">✕</button>
+        </header>
+        <div class="seg tm-seg" id="tHand" aria-label="Mano dell'altezza"><button data-v="right" aria-pressed="true">Altezza a destra</button><button data-v="left" aria-pressed="false">Mancino</button></div>
+        <div class="seg tm-seg" id="tOct" aria-label="Estensione"><button data-v="1" aria-pressed="true">1 ottava</button><button data-v="2" aria-pressed="false">2 ottave</button><button data-v="3" aria-pressed="false">3 ottave</button></div>
+        <div class="seg tm-seg" id="tMode"><button data-v="find" aria-pressed="true">Trova la nota</button><button data-v="train" aria-pressed="false">Allenamento</button><button data-v="free" aria-pressed="false">Suona libero</button></div>
+        <p id="tPrompt" class="tm-prompt"></p>
+        <div class="tm-stage">
+          <video id="tVideo" playsinline muted autoplay></video>
+          <canvas id="tCanvas"></canvas>
+          <p id="tHint" class="tm-hint" hidden>Trovata? Resta fermo: vale come risposta</p>
+          <div id="tHold" class="tm-hold" aria-hidden="true" hidden></div>
+          <div id="tAim" class="tm-aim" aria-hidden="true" hidden><i class="tm-aim-ref"></i><i class="tm-aim-note"></i></div>
+          <p id="tHands" class="tm-hands"></p>
+        </div>
+        <p id="tVerdict" class="tm-verdict"></p>
+        <button id="tSound" class="primary ascend tm-sound" hidden>🔊 Tocca per il suono</button>
+        <div class="row-btns tm-btns">
+          <button id="tAgain">▶ Riascolta</button>
+          <button id="tNext" class="primary">Nuova nota →</button>
+        </div>
+        <p id="tDiag" class="tm-diag"></p>
+      </section>
+    </main>
+  </body>
+</html>
