@@ -1,4 +1,4 @@
-import{m as b}from"./zoom-CzHviRTs.js";import{q as p,t as m,l as y,u as d,v as g,w as v}from"./sheet-CHmDYvD5.js";import{s as x}from"./progress-BFHjeU7x.js";import"./scales-BLq4PITl.js";import"./subjects-D8pMB-o0.js";import"./preload-helper-YME7Xqpc.js";const q="bozze/",k=`
+import{m as b}from"./zoom-CzHviRTs.js";import{q as p,t as m,l as y,u as d,v as g,w as v}from"./sheet-BVRKUtUS.js";import{s as x}from"./progress-BFHjeU7x.js";import"./scales-BLq4PITl.js";import"./subjects-D8pMB-o0.js";import"./preload-helper-YME7Xqpc.js";const q="bozze/",k=`
   <header class="top">
     <span class="steps-label"></span>
     <span class="draft-tag">bozza</span>
