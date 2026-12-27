@@ -1,0 +1,7 @@
+Note vere tenute, in ciclo, per Intonation. Pronte il 22 dic. 2026; nell'app dal 22 dic. 2026, in tutti i livelli.
+Violoncello solo senza vibrato: Karoryfer x bigcat cello (suona Kamila Borowiak). https://github.com/sfzinstruments/karoryfer-bigcat.cello
+Organo a canne, registro dolce (do2, mib2, fa#2 dalla pedaliera): Versilian Community Sample Library. https://github.com/sgossner/VCSL
+Clarinetto: VS Chamber Orchestra: Community Edition (VSCO 2 CE), Versilian Studios. https://github.com/sgossner/VSCO-2-CE
+Licenza di tutte e tre: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), letta il 22 dic. 2026 nei file LICENSE.
+Trattamento: altezza portata sul temperato (la = 440) con la velocità di lettura, volume lento spianato, giunta in dissolvenza, mp3 mono 96 kbps.
+Si rifanno con scripts/repertorio/campioni_tenuti.py. In tenuti.json: per ogni nota i file e l'inizio e la fine del ciclo, in secondi.

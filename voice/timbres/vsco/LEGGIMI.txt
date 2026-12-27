@@ -1,0 +1,5 @@
+VS Chamber Orchestra: Community Edition (VSCO 2 CE), Versilian Studios (Sam Gossner, Simon Dalzell).
+Licenza: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/), letta il 15 dic. 2026
+nel file LICENSE di https://github.com/sgossner/VSCO-2-CE.
+Campioni ridotti per Parnassum con scripts/repertorio/riduci_campioni.py: una dinamica, altezza misurata e
+accordata sulla nota temperata, 2,5 s con dissolvenza, mp3 mono 64 kbps.
