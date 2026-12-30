@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Voice</title><meta name="robots" content="noindex">
-    <script type="module" crossorigin src="./assets/intonation-BuDuzwxE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/intonation-ZpeJrJ_5.css">
+    <script type="module" crossorigin src="./assets/intonation-QdR4UX8t.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/intonation-CaCdH4wL.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -73,8 +73,8 @@
 
       <!-- Voice, la stanza del canto (Sandro, 24 e 26 dic. 2026; grafica H): elenco, la tua voce, esercizio, registrazioni -->
       <section id="iVoice" class="screen voice" hidden>
-        <p class="v-prompt">In ordine, oppure quello che vuoi</p>
-        <div id="iVoiceOrder" class="seg v-order" role="group" aria-label="Come si procede"><button data-v="ordine">In ordine</button><button data-v="scelgo">Scelgo io</button></div>
+        <p class="v-prompt">Segui il percorso, oppure scegli tu</p>
+        <div id="iVoiceOrder" class="seg v-order" role="group" aria-label="Come si procede"><button data-v="ordine">Percorso</button><button data-v="scelgo">Scelgo io</button></div>
         <ol id="iVoiceList" class="v-list"></ol>
         <div class="v-foot">
           <button id="iVoiceMine"><span>La tua voce</span><small id="iVoiceMineNow"></small></button>
@@ -87,8 +87,10 @@
         <button id="iVoiceFind" class="primary">Trovala cantando</button>
       </section>
       <section id="iVoiceEx" class="screen voice" hidden>
+        <p id="iVoiceWhere" class="v-where"></p>
         <p id="iVoicePrompt" class="v-prompt" aria-live="polite"></p>
-        <div class="v-again"><button id="iVoiceAgain" class="v-chip" hidden>Riascoltati</button><button id="iVoiceAll" class="v-chip" hidden>Registrazioni</button></div>
+        <div id="iVoiceRow" class="v-fila" role="img" hidden></div>
+        <div class="v-again"><button id="iVoiceAgain" class="v-chip" hidden>Riascoltati</button><button id="iVoiceAll" class="v-chip" hidden>Registrazioni</button><button id="iVoiceSkip" class="v-chip" hidden>Salta</button></div>
         <div id="iVoiceStage" class="v-stage" data-noswipe><canvas id="iVoiceCanvas" role="img" aria-label="In alto il cerchio con la nota; sotto la linea della voce, su fasce chiare e scure come i tasti del pianoforte"></canvas></div>
         <div class="v-transport">
           <button id="iVoiceHear"></button>
