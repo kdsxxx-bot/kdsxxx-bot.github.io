@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#1d2230" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <title>Parnassum M∂ster Voice</title><meta name="robots" content="noindex">
-    <script type="module" crossorigin src="./assets/intonation-99ShRWI5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/intonation-CFXKO6qu.css">
+    <script type="module" crossorigin src="./assets/intonation-B4R1qmHm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/intonation-CCDlqqaw.css">
   </head>
   <body>
     <button id="audioTap" class="audio-tap" hidden>🔇 Tocca qui per riattivare l’audio</button>
@@ -74,8 +74,11 @@
       <!-- Voice, la stanza del canto (Sandro, 24 e 26 dic. 2026; grafica H): elenco, la tua voce, esercizio, registrazioni -->
       <section id="iVoice" class="screen voice" hidden>
         <p class="v-prompt">Segui il percorso, oppure scegli tu</p>
-        <div id="iVoiceOrder" class="seg v-order" role="group" aria-label="Come si procede"><button data-v="ordine">Percorso</button><button data-v="scelgo">Scelgo io</button></div>
+        <div id="iVoiceOrder" class="seg v-order" role="group" aria-label="Come si procede"><button data-v="ordine">Guidata</button><button data-v="scelgo">Libera</button></div>
+        <div id="iVoiceSeq" class="seg v-order" role="group" aria-label="Sequenza" aria-describedby="iVoiceSeqWhat"><button data-v="cromatica">Cromatica</button><button data-v="scala">Scala</button><button data-v="accordo">Accordo</button></div>
+        <p id="iVoiceSeqWhat" class="v-where"></p>
         <ol id="iVoiceList" class="v-list"></ol>
+        <div id="iVoiceFlow" class="seg v-order" role="group" aria-label="Fra una prova e l’altra"><button data-v="auto">Auto</button><button data-v="manual">Manuale</button></div>
         <div class="v-foot">
           <button id="iVoiceMine"><span>La tua voce</span><small id="iVoiceMineNow"></small></button>
           <button id="iVoiceTakes"><span>Registrazioni</span><small id="iVoiceTakesN"></small></button>
